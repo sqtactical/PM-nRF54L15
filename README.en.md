@@ -31,7 +31,8 @@ With an nRF54L15 and an on-board programmer, or an nRF54LM20A and native USB.
 - ⚡ **USB‑C sunk into the board**, as on the Pro Micro.
 - 🔋 **LiPo charging** at 100 mA, or about 470 mA by closing a solder jumper (batteries of 500 mAh or more and a 1 A USB port). There are also [versions without a charger](#-pick-a-variant).
 - 🛠️ **Meant to be flashed over USB**: on the nRF54L15 boards, a second chip acts as SWD programmer and serial port.
-- 📏 **Flat bottom side**, with no components.
+- 🚀 **[MaxMicro](#-maxmicro-charging-up-to-2-a)**: versions that charge at up to 2 A.
+- 📏 **Flat bottom side**, with no components, except on the MaxMicro.
 
 ## 🔀 Pick a variant
 
@@ -43,6 +44,21 @@ With an nRF54L15 and an on-board programmer, or an nRF54LM20A and native USB.
 | [**Rev F**](nrf54lm20a-chip/README.en.md) | nRF54LM20A, bare chip | Native | None yet | 48 | [F-NC](nrf54lm20a-chip-sin-cargador/README.en.md), 42 |
 
 **If in doubt, use rev D.** The versions without a charger have the same pins and the same firmware: B+ and B- still power the board, but **USB does not charge the battery**.
+
+### ⚡ MaxMicro: charging up to 2 A
+
+<img src="maxmicro-ch32v203/docs/caras.png" alt="Both sides of the MaxMicro rev D, with the charger underneath" width="70%">
+
+The same boards with a switching charger on the bottom side: **0.5 A by default, and 1 A or 2 A with a jumper**. Size, pins and firmware do not change.
+
+| Board | Based on | Chip | Parts |
+|---|---|---|---|
+| [**MaxMicro D**](maxmicro-ch32v203/README.en.md) | [Rev D](ch32v203/README.en.md) | nRF54L15 and CH32V203 | 36 |
+| [**MaxMicro C.2**](maxmicro-stm32c071/README.en.md) | [Rev C.2](stm32c071/README.en.md) | nRF54L15 and STM32C071 | 35 |
+| [**MaxMicro E**](maxmicro-nrf54lm20a/README.en.md) | [Rev E](nrf54lm20a/README.en.md) | nRF54LM20A module | 33 |
+| [**MaxMicro F**](maxmicro-nrf54lm20a-chip/README.en.md) | [Rev F](nrf54lm20a-chip/README.en.md) | bare nRF54LM20A | 54 |
+
+In return, they have parts **on both sides** and stick out 1 to 1.5 mm underneath. At 2 A you need a battery of 2000 mAh or more and a 3 A USB charger.
 
 ### 🔌 With a second USB chip: nRF54L15
 
@@ -154,12 +170,14 @@ The STM32C071 variant is flashed the same way, but it needs [its firmware](stm32
 ## 🚧 What's left
 
 - [x] Schematic and board for all four variants, with and without charger
+- [x] MaxMicro: all four, with an up to 2 A charger
 - [x] Gerbers, BOM and CPL
 - [x] [Meshtastic and Jentastic](firmware/README.en.md) variant for rev D and C.2: it builds
 - [x] Bootloader for rev D and C.2: it builds
 - [x] [STM32C071 firmware](stm32c071/firmware/README.en.md): passes its tests in a simulator
 - [ ] Build and test the first board, and the firmware on it
 - [ ] Firmware and bootloader for rev E and F
+- [ ] Measure charging, heat and noise on the MaxMicro
 - [ ] Tune the rev F RF network with an analyser
 - [ ] Port OxiMesh ([plan, in Spanish](firmware/oximesh-plan.md))
 
@@ -171,6 +189,7 @@ stm32c071/   STM32 variant (rev C.2)
 nrf54lm20a-chip/   Bare nRF54LM20A, native USB (rev F)
 nrf54lm20a/   nRF54LM20A on a Minew module, native USB (rev E)
 *-sin-cargador/   The same boards, without the battery charger
+maxmicro-*/   The same boards, with an up to 2 A charger underneath
   ├─ hardware/      KiCad 10 project
   ├─ fabricacion/   Gerbers, BOM, CPL and schematic PDF
   ├─ easyeda/       File to import into EasyEDA Pro

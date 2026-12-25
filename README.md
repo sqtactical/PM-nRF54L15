@@ -31,7 +31,8 @@ Con nRF54L15 y programador integrado, o con nRF54LM20A y USB nativo.
 - ⚡ **USB‑C empotrado** en la placa, como en los Pro Micro.
 - 🔋 **Carga LiPo** a 100 mA, o a unos 470 mA uniendo un puente (baterías de 500 mAh o más y USB de 1 A). También hay [versiones sin cargador](#-elige-variante).
 - 🛠️ **Pensadas para grabarse por USB**: en las del nRF54L15, un segundo chip hace de programador SWD y de puerto serie.
-- 📏 **Cara inferior plana**, sin componentes.
+- 🚀 **[MaxMicro](#-maxmicro-carga-de-hasta-2-a)**: versiones con carga de hasta 2 A.
+- 📏 **Cara inferior plana**, sin componentes, salvo en las MaxMicro.
 
 ## 🔀 Elige variante
 
@@ -43,6 +44,21 @@ Con nRF54L15 y programador integrado, o con nRF54LM20A y USB nativo.
 | [**Rev F**](nrf54lm20a-chip/) | nRF54LM20A, chip desnudo | Nativo | Todavía no hay | 48 | [F-NC](nrf54lm20a-chip-sin-cargador/), 42 |
 
 **Si dudas, usa la rev D.** Las versiones sin cargador tienen los mismos pines y el mismo firmware: B+ y B- siguen alimentando la placa, pero **el USB no carga la batería**.
+
+### ⚡ MaxMicro: carga de hasta 2 A
+
+<img src="maxmicro-ch32v203/docs/caras.png" alt="Las dos caras de la MaxMicro rev D, con el cargador por debajo" width="70%">
+
+Las mismas placas con un cargador conmutado en la cara inferior: **0,5 A de fábrica, y 1 A o 2 A con un puente**. No cambian el tamaño, los pines ni el firmware.
+
+| Placa | Base | Chip | Piezas |
+|---|---|---|---|
+| [**MaxMicro D**](maxmicro-ch32v203/) | [Rev D](ch32v203/) | nRF54L15 y CH32V203 | 36 |
+| [**MaxMicro C.2**](maxmicro-stm32c071/) | [Rev C.2](stm32c071/) | nRF54L15 y STM32C071 | 35 |
+| [**MaxMicro E**](maxmicro-nrf54lm20a/) | [Rev E](nrf54lm20a/) | nRF54LM20A en módulo | 33 |
+| [**MaxMicro F**](maxmicro-nrf54lm20a-chip/) | [Rev F](nrf54lm20a-chip/) | nRF54LM20A, chip desnudo | 54 |
+
+A cambio, llevan piezas **por las dos caras** y sobresalen entre 1 y 1,5 mm por debajo. A 2 A hacen falta una batería de 2000 mAh o más y un cargador USB de 3 A.
 
 ### 🔌 Con segundo chip USB: nRF54L15
 
@@ -154,12 +170,14 @@ La variante STM32C071 se graba igual, pero primero hay que ponerle [su firmware]
 ## 🚧 Qué falta
 
 - [x] Esquema y placa de las cuatro variantes, con y sin cargador
+- [x] MaxMicro: las cuatro, con cargador de hasta 2 A
 - [x] Gerbers, BOM y CPL
 - [x] Variante de [Meshtastic y Jentastic](firmware/) para las rev D y C.2: compila
 - [x] Cargador de arranque para las rev D y C.2: compila
 - [x] [Firmware del STM32C071](stm32c071/firmware/README.md): pasa las pruebas en un simulador
 - [ ] Fabricar y probar la primera placa, y el firmware en ella
 - [ ] Firmware y cargador de arranque para las rev E y F
+- [ ] Medir la carga, el calor y el ruido de las MaxMicro
 - [ ] Ajustar la RF de la rev F con un analizador
 - [ ] Portar OxiMesh ([plan](firmware/oximesh-plan.md))
 
@@ -171,6 +189,7 @@ stm32c071/   Variante con STM32 (rev C.2)
 nrf54lm20a-chip/   nRF54LM20A desnudo, USB nativo (rev F)
 nrf54lm20a/   nRF54LM20A en módulo Minew, USB nativo (rev E)
 *-sin-cargador/   Las mismas, sin cargador de batería
+maxmicro-*/   Las mismas, con cargador de hasta 2 A por debajo
   ├─ hardware/      Proyecto de KiCad 10
   ├─ fabricacion/   Gerbers, BOM, CPL y esquema en PDF
   ├─ easyeda/       Archivo para importar en EasyEDA Pro

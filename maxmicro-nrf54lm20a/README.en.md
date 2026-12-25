@@ -1,0 +1,59 @@
+[← Back to start](../README.en.md) · [🇪🇸 Español](README.md)
+
+# MaxMicro rev E: nRF54LM20A module
+
+![Both sides of the board](docs/caras.png)
+
+This is [rev E](../nrf54lm20a/README.en.md) with a **switching charger of up to 2 A** on the bottom side. Same size and same 24 pins.
+
+- **Charging**: 0.5 A by default, 1 A or 2 A by closing a jumper.
+- **Firmware**: there is none yet, as with rev E. The pins are the same.
+- **Parts**: 33, assembled **on both sides**. The bottom is no longer flat: parts stick out 1 to 1.5 mm.
+- **Status**: passes ERC and DRC with no errors. **Not built or tested.**
+
+## Choosing the current
+
+The jumpers are on the bottom side. Close them with a blob of solder.
+
+| Current | Jumper | Minimum battery | USB charger |
+|---|---|---|---|
+| **0.5 A** (default) | None | 500 mAh | 5 V, 1 A |
+| **1 A** | `1A` | 1000 mAh | 5 V, 2 A |
+| **2 A** | `2A` | 2000 mAh | 5 V, 3 A |
+
+If you close both, 2 A wins. Always check the charging current your battery accepts.
+
+> [!WARNING]
+> - The board **does not measure battery temperature**. Do not charge at 0 °C or below, or leave it charging at 2 A unattended.
+> - **There is no reverse polarity protection.** Use a protected single-cell LiPo.
+> - The board gets warm at 2 A: about 1 W is lost. Do not put it in an unventilated case.
+
+## How it works
+
+- **Charger**: ETA6003, switching at 3 MHz, up to 4.2 V. If the USB port cannot supply enough, it lowers the current by itself.
+- **Red LED**: shows the charging status.
+- **On battery without USB**, the board is powered through a diode, as in rev E.
+- **RAW** takes 5.5 V at most and does not charge the battery.
+- **Noise**: the charger only switches while USB is connected. It sits at the USB end, away from the antenna, but its effect on the radio has not been measured.
+
+The 2 A path was calculated on the actual board copper: under 10 mΩ per section and 0.7 A at most per via. These are calculations, not measurements.
+
+## Pinout
+
+![Pinout](docs/pinout.en.png)
+
+Programming and the test pads are the same as in [rev E](../nrf54lm20a/README.en.md).
+
+## Manufacturing
+
+Use `fabricacion/gerbers.zip`, `BOM.csv` and `CPL.csv`: 4 layers, 1.6 mm, 1 oz outer copper.
+
+- Order assembly **on both sides**.
+- Check the rotation of the charger, **U4**, in the preview. I could not compare it with the LCSC footprint.
+- Also read the [checks before ordering](../ch32v203/README.en.md#check-before-ordering).
+
+For EasyEDA Pro, import `easyeda/importar-en-easyeda.zip`.
+
+## Regenerate
+
+Run `tools\build_sch.ps1` and then `tools\check.ps1`. The charger block is in `tools/design.py`: `POURS`, `CHGV` and `FIXB`.
