@@ -7,7 +7,7 @@
 This is the [bare-chip board](../nrf54lm20a-chip/README.en.md) **without the battery charger**, for nodes powered over USB or RAW, or whose battery is charged elsewhere. It has 42 parts to assemble instead of 48.
 
 - **Same as the original**: pins, chip, RF, antenna and USB. Both will share the same firmware.
-- **Removed**: the MCP73831 charger (U4), its resistors (R5, R10), the charge LED (LED2, R7), C4 and the `300mA` jumper (JP1).
+- **Removed**: the MCP73831 charger (U4), its resistors (R5, R10), the charge LED (LED2, R7), C4 and the `470mA` jumper (JP1).
 - **Status**: passes ERC and DRC with no errors. **Not built or tested.**
 
 > [!CAUTION]

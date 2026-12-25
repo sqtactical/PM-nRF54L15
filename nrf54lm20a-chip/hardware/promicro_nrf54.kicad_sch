@@ -5838,18 +5838,6 @@
 		)
 		(uuid "9b3097bf-fefe-5cc8-9217-115f09f3142f")
 	)
-	(text "ALIMENTACION: LDO 3V3, CARGADOR LIPO 100/300 mA"
-		(exclude_from_sim no)
-		(at 235 30 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left)
-		)
-		(uuid "a0502d2d-d877-5d6d-b956-bfe844fabdc3")
-	)
 	(text "nRF54LM20A (USB NATIVO)"
 		(exclude_from_sim no)
 		(at 85 22 0)
@@ -5873,6 +5861,18 @@
 			(justify left)
 		)
 		(uuid "bd458d32-9223-5a76-ac35-8c3496818959")
+	)
+	(text "ALIMENTACION: LDO 3V3, CARGADOR LIPO 100/470 mA"
+		(exclude_from_sim no)
+		(at 235 30 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "d01eb5ab-e496-5b19-929b-0f9691cca4f1")
 	)
 	(no_connect
 		(at 132.08 73.66)
@@ -7944,7 +7944,7 @@
 			)
 		)
 	)
-	(global_label "PROG_300"
+	(global_label "PROG_470"
 		(shape passive)
 		(at 320.04 116.84 270)
 		(effects
@@ -7966,7 +7966,7 @@
 			)
 		)
 	)
-	(global_label "PROG_300"
+	(global_label "PROG_470"
 		(shape passive)
 		(at 342.9 110.49 180)
 		(effects
@@ -11840,7 +11840,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "5.1k"
+		(property "Value" "2.7k"
 			(at 322.58 111.76 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11894,7 +11894,7 @@
 				)
 			)
 		)
-		(property "Supplier Part" "C25905"
+		(property "Supplier Part" "C25885"
 			(at 320.04 110.49 0)
 			(hide yes)
 			(show_name no)
@@ -17413,7 +17413,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "300mA"
+		(property "Value" "470mA"
 			(at 342.9 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)

@@ -7,7 +7,7 @@
 Es la [variante nRF54LM20A](../nrf54lm20a/README.md) **sin el cargador de batería**, para nodos que se alimentan por USB o RAW, o que cargan la batería por fuera. Se montan 21 piezas en vez de 27.
 
 - **Igual que la original**: pines, módulo, pistas de señal y USB. El firmware será el mismo para las dos.
-- **Fuera**: el cargador MCP73831 (U4), sus resistencias (R5, R10), el LED de carga (LED2, R7), C4 y el puente `300mA` (JP1).
+- **Fuera**: el cargador MCP73831 (U4), sus resistencias (R5, R10), el LED de carga (LED2, R7), C4 y el puente `470mA` (JP1).
 - **Estado**: pasa ERC y DRC sin errores. **No fabricada ni probada.**
 
 ## Alimentación

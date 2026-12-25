@@ -160,7 +160,7 @@ for i, net in enumerate([] if EASY else ["VBUS", "VSYS", "GND"]):
     body += wire(x, y, x, round(y + 2.54, 2), "flg" + net)
     if net == "GND": npwr += 1; body += inst("power:GND", f"#PWR{npwr:03d}", "GND", x, round(y + 2.54, 2), hide=True)[0]
     else: body += f'\t(global_label "{net}" (shape passive) (at {x} {round(y + 2.54, 2)} 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "{uid("flgl" + net)}"))\n'
-for t, x, y in [("USB-C Y PROTECCION ESD", 15, 22), ("MODULO nRF54LM20A (USB NATIVO)", 85, 22), ("CONECTOR PRO MICRO", 165, 22), ("ALIMENTACION: LDO 3V3, CARGADOR LIPO 100/300 mA", 235, 30),
+for t, x, y in [("USB-C Y PROTECCION ESD", 15, 22), ("MODULO nRF54LM20A (USB NATIVO)", 85, 22), ("CONECTOR PRO MICRO", 165, 22), ("ALIMENTACION: LDO 3V3, CARGADOR LIPO 100/470 mA", 235, 30),
                 ("LEDS", 160, 128), ("DIVISOR BATERIA Y DESACOPLOS", 235, 135), ("PADS DE PRUEBA Y BATERIA", 165, 220),
                 ("DESCARGA VBUS", 22, 190)]:
     body += f'\t(text "{t}" (exclude_from_sim no) (at {x} {y} 0) (effects (font (size 2 2) (bold yes)) (justify left)) (uuid "{uid("t" + t)}"))\n'

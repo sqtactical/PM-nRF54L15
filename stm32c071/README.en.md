@@ -49,7 +49,7 @@ Internal nRF pins: LED on P2.00 (active high), battery/2 on P1.04 (AIN0), consol
 ## Power
 
 - Single-cell LiPo on **B+** (above RAW) and **B-** (above 006). **No reverse polarity protection**: use protected batteries.
-- **Charges at 100 mA** by default. Closing the `300mA` jumper (JP1, bottom side) raises it to about 296 mA, only for batteries of 300 mAh or more.
+- **Charges at 100 mA** by default. Closing the `470mA` jumper (JP1, bottom side) raises it to about 470 mA, only for batteries of 500 mAh or more and with a USB port rated for 1 A or more. If the charger gets hot, it lowers the current by itself.
 - RAW takes 5.5 V at most. It charges from USB only, not from RAW.
 
 ## Manufacturing

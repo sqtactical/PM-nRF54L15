@@ -5445,6 +5445,18 @@
 		)
 		(uuid "22f8988b-a789-54c0-b803-50f2028c3af4")
 	)
+	(text "ALIMENTACION: LDO 3V3, CARGADOR LIPO 100/470 mA"
+		(exclude_from_sim no)
+		(at 235 30 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "6e8f9b5f-2750-5450-b3f0-3cb950e8c76e")
+	)
 	(text "PADS DE PRUEBA Y BATERIA"
 		(exclude_from_sim no)
 		(at 165 220 0)
@@ -5456,18 +5468,6 @@
 			(justify left)
 		)
 		(uuid "76307ab7-df69-5130-a513-337b56aad734")
-	)
-	(text "ALIMENTACION: LDO 3V3, CARGADOR LIPO 100/300 mA"
-		(exclude_from_sim no)
-		(at 235 30 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left)
-		)
-		(uuid "76c497dd-61d2-5d8f-a881-fb4eb589e04d")
 	)
 	(text "MODULO nRF54L15"
 		(exclude_from_sim no)
@@ -8843,7 +8843,7 @@
 			)
 		)
 	)
-	(global_label "PROG_300"
+	(global_label "PROG_470"
 		(shape passive)
 		(at 342.9 110.49 180)
 		(effects
@@ -10251,7 +10251,7 @@
 			)
 		)
 	)
-	(global_label "PROG_300"
+	(global_label "PROG_470"
 		(shape passive)
 		(at 320.04 116.84 270)
 		(effects
@@ -11875,7 +11875,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "5.1k"
+		(property "Value" "2.7k"
 			(at 322.58 111.76 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11929,7 +11929,7 @@
 				)
 			)
 		)
-		(property "Supplier Part" "C25905"
+		(property "Supplier Part" "C25885"
 			(at 320.04 110.49 0)
 			(hide yes)
 			(show_name no)
@@ -16539,7 +16539,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "300mA"
+		(property "Value" "470mA"
 			(at 342.9 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)

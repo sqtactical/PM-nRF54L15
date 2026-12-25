@@ -91,7 +91,7 @@ def place():
         elif n in STRAIGHT: text(b, s, 9 - m * 6.22, y, BS, 0.7, 90, 0.12)
         else: text(b, s, 9 - m * 5.6, y - (0.3 if i == 11 else 0), BS, 0.75, -45 * m, 0.13)
     plate(b, "ProMicro", 5, 10.6, 13, 12.75, 1.02, BS); plate(b, "nRF54LM20", 5, 12.9, 13, 15.05, 0.88, BS)
-    text(b, "300mA", 6.0, 10.1, BS, 0.7, 0, 0.11)
+    text(b, "470mA", 6.0, 10.1, BS, 0.7, 0, 0.11)
     text(b, "rev F", 9, 25.2, BS, 0.9); text(b, "VCC = 3.3V", 9, 26.7, BS, 0.8)
     for ly in (FS, BS): text(b, "B+", 16.62, 2.52, ly, 0.7, 0, 0.12); text(b, "B-", 1.38, 2.52, ly, 0.7, 0, 0.12)
     for s, x, y in (("DIO", 5.4, 22.25), ("CLK", 10.7, 20.75)): text(b, s, x, y, BS, 0.7, 0, 0.11)

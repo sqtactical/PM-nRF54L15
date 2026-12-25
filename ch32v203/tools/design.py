@@ -75,8 +75,8 @@ COMPS = [
  two("R3", "Device:R", "10k", R4, "BOOT0", "GND", (35, 185), (3.4, 17.4, 0, "F")),
  two("JP2", "Jumper:SolderJumper_2_Open", "BOOT", "Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm", "BOOT0", "VUSB_3V3", (35, 145), (10.9, 20.0, 0, "B"), "(puente para grabar el CH32)"),
  two("R5", "Device:R", "10k", R4, "PROG", "GND", (290, 110), (5.95, 13.0, 90, "F")),
- two("R10", "Device:R", "5.1k", R4, "PROG", "PROG_300", (320, 110), (3.4, 13.85, 0, "F")),
- two("JP1", "Jumper:SolderJumper_2_Open", "300mA", "Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm", "PROG_300", "GND", (350, 110), (4.8, 17.95, 0, "B"), "(puente de soldadura)"),
+ two("R10", "Device:R", "2.7k", R4, "PROG", "PROG_470", (320, 110), (3.4, 13.85, 0, "F")),
+ two("JP1", "Jumper:SolderJumper_2_Open", "470mA", "Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm", "PROG_470", "GND", (350, 110), (4.8, 17.95, 0, "B"), "(puente de soldadura)"),
  two("R6", "Device:R", "1k", R4, "LED_USER", "LED_USER_A", (165, 145), (3.4, 18.8, 0, "F")),
  two("R7", "Device:R", "1k", R4, "VBUS", "LED_CHG_A", (215, 145), (3.4, 16.05, 180, "F")),
  # LED: K=1, A=2
@@ -101,7 +101,7 @@ for ref, net, x, sx in (("J3", "VBAT", 16.62, 255), ("J4", "GND", 1.38, 270)):
                       fp=LIB + ":BatHole", mpn="(agujero)", sch=(sx, 235), pcb=(x, 1.25, 0, "F"), nets={"1": net}))
 # Referencias LCSC para el montaje
 LCSC = {"U1": "C54582385", "U2": "C5142280", "U6": "C2673275", "U7": "C2861750", "Q1": "C20512", "C10": "C52923", "C11": "C1525", "U3": "C2861750", "U4": "C411870", "U5": "C15999", "D1": "C509936", "D2": "C323857",
-        "J1": "C2906290", "LED1": "C965793", "LED2": "C25503345", "R1": "C25905", "R2": "C25905", "R10": "C25905", "R3": "C25744",
+        "J1": "C2906290", "LED1": "C965793", "LED2": "C25503345", "R1": "C25905", "R2": "C25905", "R10": "C25885", "R3": "C25744",
         "R5": "C25744", "R6": "C11702", "R7": "C11702", "C1": "C19666", "C2": "C19666", "C4": "C19666",
         "C3": "C19702", "C5": "C19702", "C6": "C1525", "C7": "C1525", "C8": "C1525"}
 EASY = os.environ.get("EASY") == "1"   # variante para importar en EasyEDA: sin PWR_FLAG ni redes "unconnected-"

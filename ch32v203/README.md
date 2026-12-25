@@ -67,7 +67,7 @@ El CH32 solo se alimenta del USB. Con batería queda apagado, y U6 y Q1 lo separ
 ## Alimentación
 
 - Batería LiPo de una celda en **B+** (encima de RAW) y **B-** (encima de 006). **Sin protección contra polaridad inversa**: usa baterías con protección.
-- **Carga a 100 mA** de fábrica. Con el puente `300mA` (JP1, cara inferior) sube a unos 296 mA, solo para baterías de 300 mAh o más.
+- **Carga a 100 mA** de fábrica. Con el puente `470mA` (JP1, cara inferior) sube a unos 470 mA, solo para baterías de 500 mAh o más y con un puerto USB de 1 A o más. Si el cargador se calienta, él mismo baja la corriente.
 - Solo carga desde el USB, no desde RAW.
 
 ## Fabricación

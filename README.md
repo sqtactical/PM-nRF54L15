@@ -27,7 +27,7 @@ Placa compatible pin a pin para nodos Meshtastic, con USB‑C, carga LiPo y prog
 - 🔌 **Mismo hueco que el Pro Micro nRF52840** (nice!nano, SuperMini): filas a 15,24 mm y las funciones de la variante `nrf52_promicro_diy_tcxo`, la de las placas [fakeTec](https://github.com/sqtactical/FakeTec_2.4G).
 - 🧠 **nRF54L15** en un módulo Ebyte E73, con conector IPEX o con antena integrada.
 - ⚡ **USB‑C empotrado** en la placa, como en los Pro Micro.
-- 🔋 **Carga LiPo** a 100 mA, o a unos 300 mA uniendo un puente. También hay [versiones sin cargador](#-sin-cargador-de-batería).
+- 🔋 **Carga LiPo** a 100 mA, o a unos 470 mA uniendo un puente. También hay [versiones sin cargador](#-sin-cargador-de-batería).
 - 🛠️ **Pensada para grabarse por USB**: un segundo chip hace de programador SWD y de puerto serie.
 - 📏 **Cara inferior plana**, sin componentes.
 

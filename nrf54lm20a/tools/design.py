@@ -67,8 +67,8 @@ COMPS = [
  two("R2", "Device:R", "5.1k", R4, "CC2", "GND", (90, 165), (7.075, 8.9, 90, "F")),
  two("R3", "Device:R", "100k", R4, "VBUS", "GND", (35, 200), (10.5, 11.7, 90, "F"), "descarga VBUS: la fuga de D1 no simula un USB conectado"),
  two("R5", "Device:R", "10k", R4, "PROG", "GND", (290, 110), (5.95, 13.0, 90, "F")),
- two("R10", "Device:R", "5.1k", R4, "PROG", "PROG_300", (320, 110), (3.4, 13.85, 0, "F")),
- two("JP1", "Jumper:SolderJumper_2_Open", "300mA", "Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm", "PROG_300", "GND", (350, 110), (4.8, 17.95, 0, "B"), "(puente de soldadura)"),
+ two("R10", "Device:R", "2.7k", R4, "PROG", "PROG_470", (320, 110), (3.4, 13.85, 0, "F")),
+ two("JP1", "Jumper:SolderJumper_2_Open", "470mA", "Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm", "PROG_470", "GND", (350, 110), (4.8, 17.95, 0, "B"), "(puente de soldadura)"),
  two("R6", "Device:R", "1k", R4, "LED_USER", "LED_USER_A", (165, 145), (3.4, 18.8, 0, "F")),
  two("R7", "Device:R", "1k", R4, "VBUS", "LED_CHG_A", (215, 145), (3.4, 16.05, 180, "F")),
  two("R8", "Device:R", "1M", R4, "VBAT", "BAT_SENSE", (240, 150), (6.4, 17.5, 0, "F")),
@@ -94,7 +94,7 @@ for ref, net, x, sx in (("J3", "VBAT", 16.62, 255), ("J4", "GND", 1.38, 270)):
                       fp=LIB + ":BatHole", mpn="(agujero)", sch=(sx, 235), pcb=(x, 1.25, 0, "F"), nets={"1": net}))
 # Referencias LCSC para el montaje
 LCSC = {"U3": "C2861750", "U4": "C411870", "U5": "C15999", "D1": "C509936", "D2": "C323857",
-        "J1": "C2906290", "LED1": "C965793", "LED2": "C25503345", "R1": "C25905", "R2": "C25905", "R10": "C25905", "R3": "C25741", 
+        "J1": "C2906290", "LED1": "C965793", "LED2": "C25503345", "R1": "C25905", "R2": "C25905", "R10": "C25885", "R3": "C25741", 
         "R5": "C25744", "R6": "C11702", "R7": "C11702", "R8": "C26083", "R9": "C26083", "C1": "C19666", "C2": "C19666", "C4": "C19666",
         "C3": "C19702", "C5": "C19702", "C6": "C1525", "C7": "C52923", "C8": "C1525", "C9": "C1525"}
 EASY = os.environ.get("EASY") == "1"   # variante para importar en EasyEDA: sin PWR_FLAG ni redes "unconnected-"

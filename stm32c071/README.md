@@ -49,7 +49,7 @@ Internos del nRF: LED P2.00 (activo alto), batería/2 en P1.04 (AIN0), consola c
 ## Alimentación
 
 - Batería LiPo de una celda en **B+** (encima de RAW) y **B-** (encima de 006). **Sin protección contra polaridad inversa**: usa baterías con protección.
-- **Carga a 100 mA** de fábrica. Con el puente `300mA` (JP1, cara inferior) sube a unos 296 mA, solo para baterías de 300 mAh o más.
+- **Carga a 100 mA** de fábrica. Con el puente `470mA` (JP1, cara inferior) sube a unos 470 mA, solo para baterías de 500 mAh o más y con un puerto USB de 1 A o más. Si el cargador se calienta, él mismo baja la corriente.
 - RAW admite 5,5 V como máximo. Solo carga desde el USB, no desde RAW.
 
 ## Fabricación

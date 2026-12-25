@@ -7,7 +7,7 @@
 Es la [variante STM32C071](../stm32c071/README.md) **sin el cargador de batería**, para nodos que se alimentan por USB o RAW, o que cargan la batería por fuera. Se montan 23 piezas en vez de 29.
 
 - **Igual que la original**: pines, pistas de señal, chip USB y firmware. Vale la misma compilación.
-- **Fuera**: el cargador MCP73831 (U4), sus resistencias (R5, R10), el LED de carga (LED2, R7), C4 y el puente `300mA` (JP1).
+- **Fuera**: el cargador MCP73831 (U4), sus resistencias (R5, R10), el LED de carga (LED2, R7), C4 y el puente `470mA` (JP1).
 - **Estado**: pasa ERC y DRC sin errores. **No fabricada ni probada.**
 
 ## Alimentación

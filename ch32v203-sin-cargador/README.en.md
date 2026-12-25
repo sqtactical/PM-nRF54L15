@@ -7,7 +7,7 @@
 This is the [CH32V203 variant](../ch32v203/README.en.md) **without the battery charger**, for nodes powered over USB or RAW, or whose battery is charged elsewhere. It has 24 parts to assemble instead of 30.
 
 - **Same as the original**: pins, signal routing, USB chip and firmware. The same build works.
-- **Removed**: the MCP73831 charger (U4), its resistors (R5, R10), the charge LED (LED2, R7), C4 and the `300mA` jumper (JP1).
+- **Removed**: the MCP73831 charger (U4), its resistors (R5, R10), the charge LED (LED2, R7), C4 and the `470mA` jumper (JP1).
 - **Status**: passes ERC and DRC with no errors. **Not built or tested.**
 
 ## Power

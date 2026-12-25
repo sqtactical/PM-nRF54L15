@@ -81,7 +81,7 @@ La zona de la antena, abajo a la izquierda, no lleva cobre en ninguna capa salvo
 ## Alimentación
 
 - Batería LiPo de una celda en **B+** y **B-**. **Sin protección contra polaridad inversa**: usa baterías con protección.
-- **Carga a 100 mA** de fábrica. Con el puente `300mA` (JP1, cara inferior) sube a unos 296 mA, solo para baterías de 300 mAh o más.
+- **Carga a 100 mA** de fábrica. Con el puente `470mA` (JP1, cara inferior) sube a unos 470 mA, solo para baterías de 500 mAh o más y con un puerto USB de 1 A o más. Si el cargador se calienta, él mismo baja la corriente.
 - RAW admite 5,5 V como máximo. Solo carga desde el USB, no desde RAW.
 
 ## Fabricación

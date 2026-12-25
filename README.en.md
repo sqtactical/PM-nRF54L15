@@ -27,7 +27,7 @@ Pin-compatible board for Meshtastic nodes, with USB‑C, LiPo charging and an on
 - 🔌 **Same footprint as the Pro Micro nRF52840** (nice!nano, SuperMini): rows 15.24 mm apart and the pin functions of the `nrf52_promicro_diy_tcxo` variant, the one used by [fakeTec](https://github.com/sqtactical/FakeTec_2.4G) boards.
 - 🧠 **nRF54L15** in an Ebyte E73 module, with an IPEX connector or a built-in antenna.
 - ⚡ **USB‑C sunk into the board**, as on the Pro Micro.
-- 🔋 **LiPo charging** at 100 mA, or about 300 mA by closing a solder jumper. There are also [versions without a charger](#-without-the-battery-charger).
+- 🔋 **LiPo charging** at 100 mA, or about 470 mA by closing a solder jumper. There are also [versions without a charger](#-without-the-battery-charger).
 - 🛠️ **Meant to be flashed over USB**: a second chip acts as SWD programmer and serial port.
 - 📏 **Flat bottom side**, with no components.
 
