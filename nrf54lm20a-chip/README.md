@@ -9,7 +9,7 @@ El **nRF54LM20A** (nRF54L20) soldado directamente en la placa, **sin módulo**. 
 - **Chip**: nRF54LM20A-QGAA, QFN52 de 6 × 6 mm.
 - **Pines**: los mismos 24 por fuera que el resto de variantes.
 - **Estado**: pasa ERC y DRC sin errores. **No fabricada ni probada.**
-- **Firmware**: **todavía no hay para esta placa.**
+- **Firmware**: [Meshtastic y Jentastic](../firmware/README.md#nrf54lm20a-rev-e-y-f) **compilan, sin probar**. El de las otras variantes no sirve.
 
 > [!CAUTION]
 > **La radio Bluetooth de esta placa está sin ajustar.** Nordic aún no publica el circuito de RF para el encapsulado QFN52 ([respuesta de Nordic](https://devzone.nordicsemi.com/f/nordic-q-a/128973/nrf54lm20x-qfn-package-reference-design/570388)). Los valores son los del CSP98, el otro encapsulado del mismo chip, y son solo un punto de partida. Hay que medir y ajustar la red y la antena con un analizador de redes. Tampoco tiene certificación de radio, como sí puede tener un módulo.
@@ -76,7 +76,7 @@ La zona de la antena, abajo a la izquierda, no lleva cobre en ninguna capa salvo
 ## Programación
 
 1. **La primera vez hace falta una sonda SWD** (J-Link, CMSIS-DAP o una placa de desarrollo de Nordic), en los pads `DIO` y `CLK` de la cara inferior, más GND y VCC.
-2. Con un cargador de arranque USB grabado, lo demás iría por USB. Existe el [nRF54_Bootloader](https://github.com/andyshinn/nRF54_Bootloader), sin adaptar ni probar aquí.
+2. Esa primera grabación ya incluye el cargador de arranque. Lo demás va por USB: [pasos](../firmware/README.md#nrf54lm20a-rev-e-y-f).
 
 ## Alimentación
 

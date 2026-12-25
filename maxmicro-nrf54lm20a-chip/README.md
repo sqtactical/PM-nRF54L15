@@ -7,7 +7,7 @@
 Es la [rev F](../nrf54lm20a-chip/README.md) con un **cargador conmutado de hasta 2 A** en la cara inferior. Mide lo mismo y tiene los mismos 24 pines.
 
 - **Carga**: 0,5 A de fábrica, 1 A o 2 A uniendo un puente.
-- **Firmware**: todavía no hay, igual que en la rev F. Los pines son los mismos.
+- **Firmware**: [el mismo que el de la rev F](../firmware/README.md#nrf54lm20a-rev-e-y-f), que compila pero está sin probar.
 - **Piezas**: 54, montadas **por las dos caras**. La inferior ya no es plana: sobresale entre 1 y 1,5 mm.
 - **Estado**: pasa ERC y DRC sin errores. **No fabricada ni probada.**
 

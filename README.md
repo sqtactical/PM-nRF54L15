@@ -40,8 +40,8 @@ Con nRF54L15 y programador integrado, o con nRF54LM20A y USB nativo.
 |---|---|---|---|---|---|
 | ⭐ [**Rev D**](ch32v203/) | nRF54L15, módulo E73 | CH32V203 | Compila, sin probar | 30 | [D-NC](ch32v203-sin-cargador/), 24 |
 | [**Rev C.2**](stm32c071/) | nRF54L15, módulo E73 | STM32C071 | Compila, sin probar | 29 | [C.2-NC](stm32c071-sin-cargador/), 23 |
-| [**Rev E**](nrf54lm20a/) | nRF54LM20A, módulo Minew | Nativo | Todavía no hay | 27 | [E-NC](nrf54lm20a-sin-cargador/), 21 |
-| [**Rev F**](nrf54lm20a-chip/) | nRF54LM20A, chip desnudo | Nativo | Todavía no hay | 48 | [F-NC](nrf54lm20a-chip-sin-cargador/), 42 |
+| [**Rev E**](nrf54lm20a/) | nRF54LM20A, módulo Minew | Nativo | Compila, sin probar | 27 | [E-NC](nrf54lm20a-sin-cargador/), 21 |
+| [**Rev F**](nrf54lm20a-chip/) | nRF54LM20A, chip desnudo | Nativo | Compila, sin probar | 48 | [F-NC](nrf54lm20a-chip-sin-cargador/), 42 |
 
 **Si dudas, usa la rev D.** Las versiones sin cargador tienen los mismos pines y el mismo firmware: B+ y B- siguen alimentando la placa, pero **el USB no carga la batería**.
 
@@ -93,7 +93,7 @@ El **nRF54LM20A** (nRF54L20) ya lleva USB, así que no hace falta un segundo chi
 | Tamaño | 18 × 33 mm | La antena sobresale 4,2 mm |
 | Dónde se compra | DigiKey, Farnell o TME; no está en LCSC | Minew; sin existencias en LCSC |
 
-**Ninguna tiene firmware todavía**, y la primera grabación necesita una sonda SWD externa. Si quieres algo más avanzado hoy, elige una de las del nRF54L15.
+[Meshtastic y Jentastic](firmware/README.md) **compilan para las dos, sin probar**, y la primera grabación necesita una sonda SWD externa. Se apoyan en soporte aún sin integrar en Meshtastic: si quieres algo más avanzado hoy, elige una de las placas con nRF54L15.
 
 ## 📌 Pinout
 
@@ -165,7 +165,7 @@ Con la variante CH32V203:
 
 Los pasos completos y los riesgos conocidos están en el [README de la variante](ch32v203/README.md#programación).
 
-La variante STM32C071 se graba igual, pero primero hay que ponerle [su firmware](stm32c071/firmware/README.md#grabarlo). Las rev E y F necesitan una **sonda SWD externa** la primera vez y todavía no tienen firmware.
+La variante STM32C071 se graba igual, pero primero hay que ponerle [su firmware](stm32c071/firmware/README.md#grabarlo). Las rev E y F necesitan una **sonda SWD externa** la primera vez; después se actualizan por USB ([pasos](firmware/README.md#nrf54lm20a-rev-e-y-f)).
 
 ## 🚧 Qué falta
 
@@ -175,8 +175,8 @@ La variante STM32C071 se graba igual, pero primero hay que ponerle [su firmware]
 - [x] Variante de [Meshtastic y Jentastic](firmware/) para las rev D y C.2: compila
 - [x] Cargador de arranque para las rev D y C.2: compila
 - [x] [Firmware del STM32C071](stm32c071/firmware/README.md): pasa las pruebas en un simulador
+- [x] Meshtastic, Jentastic y cargador de arranque para las rev E y F: compilan
 - [ ] Fabricar y probar la primera placa, y el firmware en ella
-- [ ] Firmware y cargador de arranque para las rev E y F
 - [ ] Medir la carga, el calor y el ruido de las MaxMicro
 - [ ] Ajustar la RF de la rev F con un analizador
 - [ ] Portar OxiMesh ([plan](firmware/oximesh-plan.md))

@@ -7,7 +7,7 @@
 This is [rev E](../nrf54lm20a/README.en.md) with a **switching charger of up to 2 A** on the bottom side. Same size and same 24 pins.
 
 - **Charging**: 0.5 A by default, 1 A or 2 A by closing a jumper.
-- **Firmware**: there is none yet, as with rev E. The pins are the same.
+- **Firmware**: [the same as rev E](../firmware/README.en.md#nrf54lm20a-rev-e-and-f), which builds but is untested.
 - **Parts**: 33, assembled **on both sides**. The bottom is no longer flat: parts stick out 1 to 1.5 mm.
 - **Status**: passes ERC and DRC with no errors. **Not built or tested.**
 

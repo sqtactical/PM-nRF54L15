@@ -1,0 +1,202 @@
+diff --git a/src/boards/promicro_nrf54lm20a_chip/board.cmake b/src/boards/promicro_nrf54lm20a_chip/board.cmake
+new file mode 100644
+index 0000000..386c149
+--- /dev/null
++++ b/src/boards/promicro_nrf54lm20a_chip/board.cmake
+@@ -0,0 +1,7 @@
++set(MCU_VARIANT nrf54lm20a)
++
++# Serial DFU and UF2 over the native USB port. The USB stack does not fit in 32 KB, so the bootloader takes
++# 64 KB and the application links with nrf54lm20a_s145_v10_bl64k.ld to match.
++set(USB_DFU ON)
++set(LD_FILE ${CMAKE_CURRENT_LIST_DIR}/../../../linker/nrf54lm20a_bl64k.ld)
++add_compile_definitions(CODE_REGION_1_START=0x00010000)
+diff --git a/src/boards/promicro_nrf54lm20a_chip/board.h b/src/boards/promicro_nrf54lm20a_chip/board.h
+new file mode 100644
+index 0000000..8c5aa1c
+--- /dev/null
++++ b/src/boards/promicro_nrf54lm20a_chip/board.h
+@@ -0,0 +1,47 @@
++#ifndef _PROMICRO_NRF54LM20A_CHIP_H
++#define _PROMICRO_NRF54LM20A_CHIP_H
++
++#include "nrf_gpio.h"
++
++// PM-nRF54L15 rev F, bare nRF54LM20A: https://github.com/sqtactical/PM-nRF54L15
++
++// User LED P0.03 (active high)
++#define LEDS_NUMBER           1
++#define LED_PRIMARY_PIN       NRF_GPIO_PIN_MAP(0, 3)
++#define LED_STATE_ON          1
++
++#define NEOPIXELS_NUMBER      0
++
++// User button P0.06 (pin 100): held at reset -> DFU over USB
++#define BUTTONS_NUMBER        1
++#define BUTTON_1              NRF_GPIO_PIN_MAP(0, 6)
++#define BUTTON_DFU            BUTTON_1
++#define BUTTON_PULL           NRF_GPIO_PIN_PULLUP
++
++// Not used with USB DFU: pins 008 / 006 on UARTE20
++#define BOARD_UARTE_INSTANCE   NRF_UARTE20
++#define BOARD_UARTE_IRQHandler SERIAL20_IRQHandler
++#define TX_PIN_NUMBER         NRF_GPIO_PIN_MAP(1, 4)
++#define RX_PIN_NUMBER         NRF_GPIO_PIN_MAP(1, 5)
++#define CTS_PIN_NUMBER        0xFFFFFFFF
++#define RTS_PIN_NUMBER        0xFFFFFFFF
++
++//--------------------------------------------------------------------+
++// USB: same IDs as the nRF54LM20-DK, which the application's port finder expects
++//--------------------------------------------------------------------+
++#define USB_DESC_VID           0x239A
++#define USB_DESC_UF2_PID       0x4AFD
++#define USB_DESC_CDC_ONLY_PID  0x4AFE
++
++#define UF2_PRODUCT_NAME       "PM-nRF54LM20A-F"
++#define UF2_VOLUME_LABEL       "PM54F-BOOT "
++#define UF2_BOARD_ID           "PM-nRF54LM20A-F"
++#define UF2_INDEX_URL          "https://github.com/sqtactical/PM-nRF54L15"
++
++//--------------------------------------------------------------------+
++// BLE OTA
++//--------------------------------------------------------------------+
++#define BLEDIS_MANUFACTURER   "sqtactical"
++#define BLEDIS_MODEL          "PM-nRF54LM20A"
++
++#endif // _PROMICRO_NRF54LM20A_CHIP_H
+diff --git a/src/boards/promicro_nrf54lm20a_chip/pinconfig.c b/src/boards/promicro_nrf54lm20a_chip/pinconfig.c
+new file mode 100644
+index 0000000..90e0fe7
+--- /dev/null
++++ b/src/boards/promicro_nrf54lm20a_chip/pinconfig.c
+@@ -0,0 +1,29 @@
++#include "boards.h"
++
++__attribute__((used, section(".bootloaderConfig")))
++const uint32_t bootloaderConfig[] =
++{
++  /* CF2 START */
++  0x1e9e10f1, 0x20227a79,                       // magic
++  3, 100,                                       // used entries, total entries
++
++  204, 0x1FD000,                                // FLASH_BYTES = 0x1FD000 (2036 KB usable RRAM)
++  205, 0x80000,                                 // RAM_BYTES = 0x80000 (512 KB)
++  210, 0x20,                                    // PINS_PORT_SIZE = PA_32
++
++  0, 0, 0, 0, 0, 0, 0, 0
++  /* CF2 END */
++};
++
++// Internal load capacitors of the 32 MHz crystal, 15 pF per pin (datasheet, OSCILLATORS). There are no external ones
++void board_init2(void)
++{
++  uint32_t const trim = NRF_FICR->XOSC32MTRIM;
++  if (trim == 0xFFFFFFFF) return;
++
++  int32_t slope = trim & 0x1FF; // two's complement, 9 bits
++  if (slope > 255) slope -= 512;
++
++  int32_t const cap = (19 * (slope + 791) / 2 + (int32_t) ((trim >> 16) & 0x3FF) * 4) / 256;
++  if (cap > 0 && cap < 64) NRF_OSCILLATORS->XOSC32M.CONFIG.INTCAP = cap;
++}
+diff --git a/src/boards/promicro_nrf54lm20a_module/board.cmake b/src/boards/promicro_nrf54lm20a_module/board.cmake
+new file mode 100644
+index 0000000..386c149
+--- /dev/null
++++ b/src/boards/promicro_nrf54lm20a_module/board.cmake
+@@ -0,0 +1,7 @@
++set(MCU_VARIANT nrf54lm20a)
++
++# Serial DFU and UF2 over the native USB port. The USB stack does not fit in 32 KB, so the bootloader takes
++# 64 KB and the application links with nrf54lm20a_s145_v10_bl64k.ld to match.
++set(USB_DFU ON)
++set(LD_FILE ${CMAKE_CURRENT_LIST_DIR}/../../../linker/nrf54lm20a_bl64k.ld)
++add_compile_definitions(CODE_REGION_1_START=0x00010000)
+diff --git a/src/boards/promicro_nrf54lm20a_module/board.h b/src/boards/promicro_nrf54lm20a_module/board.h
+new file mode 100644
+index 0000000..a0e725d
+--- /dev/null
++++ b/src/boards/promicro_nrf54lm20a_module/board.h
+@@ -0,0 +1,47 @@
++#ifndef _PROMICRO_NRF54LM20A_MODULE_H
++#define _PROMICRO_NRF54LM20A_MODULE_H
++
++#include "nrf_gpio.h"
++
++// PM-nRF54L15 rev E, Minew ME54BS13 module: https://github.com/sqtactical/PM-nRF54L15
++
++// User LED P2.08 (active high)
++#define LEDS_NUMBER           1
++#define LED_PRIMARY_PIN       NRF_GPIO_PIN_MAP(2, 8)
++#define LED_STATE_ON          1
++
++#define NEOPIXELS_NUMBER      0
++
++// User button P1.23 (pin 100): held at reset -> DFU over USB
++#define BUTTONS_NUMBER        1
++#define BUTTON_1              NRF_GPIO_PIN_MAP(1, 23)
++#define BUTTON_DFU            BUTTON_1
++#define BUTTON_PULL           NRF_GPIO_PIN_PULLUP
++
++// Not used with USB DFU: pins 008 / 006 on UARTE20
++#define BOARD_UARTE_INSTANCE   NRF_UARTE20
++#define BOARD_UARTE_IRQHandler SERIAL20_IRQHandler
++#define TX_PIN_NUMBER         NRF_GPIO_PIN_MAP(1, 17)
++#define RX_PIN_NUMBER         NRF_GPIO_PIN_MAP(1, 16)
++#define CTS_PIN_NUMBER        0xFFFFFFFF
++#define RTS_PIN_NUMBER        0xFFFFFFFF
++
++//--------------------------------------------------------------------+
++// USB: same IDs as the nRF54LM20-DK, which the application's port finder expects
++//--------------------------------------------------------------------+
++#define USB_DESC_VID           0x239A
++#define USB_DESC_UF2_PID       0x4AFD
++#define USB_DESC_CDC_ONLY_PID  0x4AFE
++
++#define UF2_PRODUCT_NAME       "PM-nRF54LM20A-E"
++#define UF2_VOLUME_LABEL       "PM54E-BOOT "
++#define UF2_BOARD_ID           "PM-nRF54LM20A-E"
++#define UF2_INDEX_URL          "https://github.com/sqtactical/PM-nRF54L15"
++
++//--------------------------------------------------------------------+
++// BLE OTA
++//--------------------------------------------------------------------+
++#define BLEDIS_MANUFACTURER   "sqtactical"
++#define BLEDIS_MODEL          "PM-nRF54LM20A"
++
++#endif // _PROMICRO_NRF54LM20A_MODULE_H
+diff --git a/src/boards/promicro_nrf54lm20a_module/pinconfig.c b/src/boards/promicro_nrf54lm20a_module/pinconfig.c
+new file mode 100644
+index 0000000..90e0fe7
+--- /dev/null
++++ b/src/boards/promicro_nrf54lm20a_module/pinconfig.c
+@@ -0,0 +1,29 @@
++#include "boards.h"
++
++__attribute__((used, section(".bootloaderConfig")))
++const uint32_t bootloaderConfig[] =
++{
++  /* CF2 START */
++  0x1e9e10f1, 0x20227a79,                       // magic
++  3, 100,                                       // used entries, total entries
++
++  204, 0x1FD000,                                // FLASH_BYTES = 0x1FD000 (2036 KB usable RRAM)
++  205, 0x80000,                                 // RAM_BYTES = 0x80000 (512 KB)
++  210, 0x20,                                    // PINS_PORT_SIZE = PA_32
++
++  0, 0, 0, 0, 0, 0, 0, 0
++  /* CF2 END */
++};
++
++// Internal load capacitors of the 32 MHz crystal, 15 pF per pin (datasheet, OSCILLATORS). There are no external ones
++void board_init2(void)
++{
++  uint32_t const trim = NRF_FICR->XOSC32MTRIM;
++  if (trim == 0xFFFFFFFF) return;
++
++  int32_t slope = trim & 0x1FF; // two's complement, 9 bits
++  if (slope > 255) slope -= 512;
++
++  int32_t const cap = (19 * (slope + 791) / 2 + (int32_t) ((trim >> 16) & 0x3FF) * 4) / 256;
++  if (cap > 0 && cap < 64) NRF_OSCILLATORS->XOSC32M.CONFIG.INTCAP = cap;
++}

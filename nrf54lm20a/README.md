@@ -10,7 +10,7 @@ La misma placa, con el **nRF54LM20A** (el nombre comercial del nRF54L20). Este c
 - **Memoria**: 2 MB de flash y 512 KB de RAM.
 - **Antena**: la del módulo, que sobresale 4,2 mm por debajo de la placa. No hay versión con conector IPEX.
 - **Estado**: pasa ERC y DRC sin errores. **No fabricada ni probada.**
-- **Firmware**: **todavía no hay para esta placa.** El de las otras variantes no sirve.
+- **Firmware**: [Meshtastic y Jentastic](../firmware/README.md#nrf54lm20a-rev-e-y-f) **compilan, sin probar**. El de las otras variantes no sirve.
 
 Hay también una [versión sin cargador](../nrf54lm20a-sin-cargador/README.md).
 
@@ -40,9 +40,9 @@ La radio usa SPIM00, I2C usa TWIM30 y los dos puertos serie salen por P1. DIO1, 
 ## Programación
 
 1. **La primera vez hace falta una sonda SWD** (J-Link, CMSIS-DAP o una placa de desarrollo de Nordic). Un chip virgen no arranca por USB. Conecta `DIO`, `CLK`, GND y VCC; los dos primeros son pads de la cara inferior.
-2. Con un cargador de arranque USB grabado, lo demás iría por USB. Existe uno para este chip, el [nRF54_Bootloader](https://github.com/andyshinn/nRF54_Bootloader), pero no está adaptado ni probado aquí.
+2. Esa primera grabación ya incluye el cargador de arranque. Lo demás va por USB: [pasos](../firmware/README.md#nrf54lm20a-rev-e-y-f).
 
-El soporte de Meshtastic para el nRF54LM20 está en desarrollo, sin integrar: [#12130](https://github.com/meshtastic/firmware/pull/12130) y [#12354](https://github.com/meshtastic/firmware/pull/12354).
+El soporte del nRF54LM20 aún no está integrado en Meshtastic. El firmware de esta placa se apoya en una rama en revisión: [#12130](https://github.com/meshtastic/firmware/pull/12130).
 
 ## Alimentación
 

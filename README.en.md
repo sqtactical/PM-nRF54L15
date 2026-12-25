@@ -40,8 +40,8 @@ With an nRF54L15 and an on-board programmer, or an nRF54LM20A and native USB.
 |---|---|---|---|---|---|
 | ⭐ [**Rev D**](ch32v203/README.en.md) | nRF54L15, E73 module | CH32V203 | Builds, untested | 30 | [D-NC](ch32v203-sin-cargador/README.en.md), 24 |
 | [**Rev C.2**](stm32c071/README.en.md) | nRF54L15, E73 module | STM32C071 | Builds, untested | 29 | [C.2-NC](stm32c071-sin-cargador/README.en.md), 23 |
-| [**Rev E**](nrf54lm20a/README.en.md) | nRF54LM20A, Minew module | Native | None yet | 27 | [E-NC](nrf54lm20a-sin-cargador/README.en.md), 21 |
-| [**Rev F**](nrf54lm20a-chip/README.en.md) | nRF54LM20A, bare chip | Native | None yet | 48 | [F-NC](nrf54lm20a-chip-sin-cargador/README.en.md), 42 |
+| [**Rev E**](nrf54lm20a/README.en.md) | nRF54LM20A, Minew module | Native | Builds, untested | 27 | [E-NC](nrf54lm20a-sin-cargador/README.en.md), 21 |
+| [**Rev F**](nrf54lm20a-chip/README.en.md) | nRF54LM20A, bare chip | Native | Builds, untested | 48 | [F-NC](nrf54lm20a-chip-sin-cargador/README.en.md), 42 |
 
 **If in doubt, use rev D.** The versions without a charger have the same pins and the same firmware: B+ and B- still power the board, but **USB does not charge the battery**.
 
@@ -93,7 +93,7 @@ The **nRF54LM20A** (nRF54L20) has USB built in, so no second chip is needed. The
 | Size | 18 × 33 mm | The antenna sticks out 4.2 mm |
 | Where to buy it | DigiKey, Farnell or TME; not at LCSC | Minew; out of stock at LCSC |
 
-**Neither has firmware yet**, and the first flash needs an external SWD probe. If you want something further along today, pick one of the nRF54L15 boards.
+[Meshtastic and Jentastic](firmware/README.en.md) **build for both, untested**, and the first flash needs an external SWD probe. They rely on support not yet merged into Meshtastic: if you want something further along today, pick one of the nRF54L15 boards.
 
 ## 📌 Pinout
 
@@ -165,7 +165,7 @@ With the CH32V203 variant:
 
 The full steps and known risks are in the [variant's README](ch32v203/README.en.md#programming).
 
-The STM32C071 variant is flashed the same way, but it needs [its firmware](stm32c071/firmware/README.en.md) first. Rev E and F need an **external SWD probe** the first time and have no firmware yet.
+The STM32C071 variant is flashed the same way, but it needs [its firmware](stm32c071/firmware/README.en.md) first. Rev E and F need an **external SWD probe** the first time; after that they update over USB ([steps](firmware/README.en.md#nrf54lm20a-rev-e-and-f)).
 
 ## 🚧 What's left
 
@@ -175,8 +175,8 @@ The STM32C071 variant is flashed the same way, but it needs [its firmware](stm32
 - [x] [Meshtastic and Jentastic](firmware/README.en.md) variant for rev D and C.2: it builds
 - [x] Bootloader for rev D and C.2: it builds
 - [x] [STM32C071 firmware](stm32c071/firmware/README.en.md): passes its tests in a simulator
+- [x] Meshtastic, Jentastic and bootloader for rev E and F: they build
 - [ ] Build and test the first board, and the firmware on it
-- [ ] Firmware and bootloader for rev E and F
 - [ ] Measure charging, heat and noise on the MaxMicro
 - [ ] Tune the rev F RF network with an analyser
 - [ ] Port OxiMesh ([plan, in Spanish](firmware/oximesh-plan.md))
