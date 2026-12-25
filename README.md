@@ -4,8 +4,9 @@
 
 # 📡 PM‑nRF54L15
 
-**Un Pro Micro nRF52840, pero con nRF54L15.**<br>
-Placa compatible pin a pin para nodos Meshtastic, con USB‑C, carga LiPo y programador integrado.
+**Un Pro Micro nRF52840, pero con nRF54.**<br>
+Placas compatibles pin a pin para nodos Meshtastic, con USB‑C y carga LiPo.<br>
+Con nRF54L15 y programador integrado, o con nRF54LM20A y USB nativo.
 
 ![Estado](https://img.shields.io/badge/estado-sin%20fabricar%20ni%20probar-orange)
 ![Meshtastic](https://img.shields.io/badge/Meshtastic-compila,%20sin%20probar-yellow)
@@ -25,13 +26,25 @@ Placa compatible pin a pin para nodos Meshtastic, con USB‑C, carga LiPo y prog
 ## ✨ Qué ofrece
 
 - 🔌 **Mismo hueco que el Pro Micro nRF52840** (nice!nano, SuperMini): filas a 15,24 mm y las funciones de la variante `nrf52_promicro_diy_tcxo`, la de las placas [fakeTec](https://github.com/sqtactical/FakeTec_2.4G).
-- 🧠 **nRF54L15** en un módulo Ebyte E73, con conector IPEX o con antena integrada.
+- 🧠 **nRF54L15** en un módulo Ebyte E73, o **nRF54LM20A** (nRF54L20), en módulo o con el chip desnudo.
+- 📶 **Antena integrada o IPEX**: según el módulo E73 que montes, o con una resistencia en la [rev F](nrf54lm20a-chip/README.md#elegir-antena-cerámica-o-ipex).
 - ⚡ **USB‑C empotrado** en la placa, como en los Pro Micro.
-- 🔋 **Carga LiPo** a 100 mA, o a unos 470 mA uniendo un puente. También hay [versiones sin cargador](#-sin-cargador-de-batería).
-- 🛠️ **Pensada para grabarse por USB**: un segundo chip hace de programador SWD y de puerto serie.
+- 🔋 **Carga LiPo** a 100 mA, o a unos 470 mA uniendo un puente (baterías de 500 mAh o más y USB de 1 A). También hay [versiones sin cargador](#-elige-variante).
+- 🛠️ **Pensadas para grabarse por USB**: en las del nRF54L15, un segundo chip hace de programador SWD y de puerto serie.
 - 📏 **Cara inferior plana**, sin componentes.
 
 ## 🔀 Elige variante
+
+| Placa | Chip | USB | Firmware de Meshtastic | Piezas | Sin cargador |
+|---|---|---|---|---|---|
+| ⭐ [**Rev D**](ch32v203/) | nRF54L15, módulo E73 | CH32V203 | Compila, sin probar | 30 | [D-NC](ch32v203-sin-cargador/), 24 |
+| [**Rev C.2**](stm32c071/) | nRF54L15, módulo E73 | STM32C071 | Compila, sin probar | 29 | [C.2-NC](stm32c071-sin-cargador/), 23 |
+| [**Rev E**](nrf54lm20a/) | nRF54LM20A, módulo Minew | Nativo | Todavía no hay | 27 | [E-NC](nrf54lm20a-sin-cargador/), 21 |
+| [**Rev F**](nrf54lm20a-chip/) | nRF54LM20A, chip desnudo | Nativo | Todavía no hay | 48 | [F-NC](nrf54lm20a-chip-sin-cargador/), 42 |
+
+**Si dudas, usa la rev D.** Las versiones sin cargador tienen los mismos pines y el mismo firmware: B+ y B- siguen alimentando la placa, pero **el USB no carga la batería**.
+
+### 🔌 Con segundo chip USB: nRF54L15
 
 <img src="docs/variantes.png" alt="Las dos variantes, CH32V203 y STM32C071" width="100%">
 
@@ -49,20 +62,11 @@ El nRF54L15 no tiene USB, así que hace falta un segundo chip. Eso es lo que cam
 
 ¹ Precio unitario en JLCPCB el 25/12/2026.
 
-**Si dudas, usa la CH32V203.** Su firmware ya lo usa más gente. La STM32C071 no necesita puentes para grabarse y su firmware es de este proyecto.
-
-### 🔋 Sin cargador de batería
-
-Si no vas a cargar la batería desde la placa, cada variante tiene una versión sin esa parte, con los mismos pines y el mismo firmware:
-
-| | [**CH32V203 sin cargador**](ch32v203-sin-cargador/) | [**STM32C071 sin cargador**](stm32c071-sin-cargador/) |
-|---|---|---|
-| Revisión | D-NC | C.2-NC |
-| Piezas a montar | 24 en vez de 30 | 23 en vez de 29 |
-
-B+ y B- siguen alimentando la placa, pero **el USB no carga la batería**.
+El firmware de la CH32V203 ya lo usa más gente. La STM32C071 no necesita puentes para grabarse y su firmware es de este proyecto.
 
 ### 🆕 Con USB nativo: nRF54LM20A
+
+<img src="nrf54lm20a-chip/docs/caras.png" alt="Las dos caras de la rev F, con el nRF54LM20A desnudo" width="70%">
 
 El **nRF54LM20A** (nRF54L20) ya lleva USB, así que no hace falta un segundo chip. Hay dos placas:
 
@@ -71,8 +75,7 @@ El **nRF54LM20A** (nRF54L20) ya lleva USB, así que no hace falta un segundo chi
 | Qué lleva | nRF54LM20A-QGAA, antena cerámica o IPEX | Módulo Minew ME54BS13 |
 | Radio Bluetooth | **Sin ajustar**: hay que medirla | La del módulo |
 | Tamaño | 18 × 33 mm | La antena sobresale 4,2 mm |
-| Piezas a montar | 48 | 27 |
-| Sin cargador | [Rev F-NC](nrf54lm20a-chip-sin-cargador/), 42 piezas | [Rev E-NC](nrf54lm20a-sin-cargador/), 21 piezas |
+| Dónde se compra | DigiKey, Farnell o TME; no está en LCSC | Minew; sin existencias en LCSC |
 
 **Ninguna tiene firmware todavía**, y la primera grabación necesita una sonda SWD externa. Si quieres algo más avanzado hoy, elige una de las del nRF54L15.
 
@@ -82,7 +85,7 @@ El **nRF54LM20A** (nRF54L20) ya lleva USB, así que no hace falta un segundo chi
 
 El recuadro de color es el nombre en el Pro Micro nRF52840 (`006` = P0.06, `104` = P1.04). Debajo de cada función está el pin real del nRF54L15.
 
-Por fuera todas las variantes son iguales. Por dentro, entre las dos del nRF54L15 cambian estos pines, así que **cada una necesita su propia compilación**:
+Por fuera todas las variantes son iguales. Los pines internos de las rev E y F están en su propio README. Por dentro, entre las dos del nRF54L15 cambian estos pines, así que **cada una necesita su propia compilación**:
 
 | Señal | CH32V203 | STM32C071 |
 |---|---|---|
@@ -94,13 +97,15 @@ Por fuera todas las variantes son iguales. Por dentro, entre las dos del nRF54L1
 <details>
 <summary><b>Diferencias con un Pro Micro nRF52840</b></summary>
 
-- Faltan los 3 pads centrales (101, 102 y 107): ahí va el módulo. Afecta a la pantalla E‑ink y al encoder de algunas placas.
+- Faltan los 3 pads centrales (101, 102 y 107): ese sitio lo ocupan el módulo o el chip. Afecta a la pantalla E‑ink y al encoder de algunas placas.
 - VCC está siempre encendido. En el original se puede cortar con P0.13.
 - RAW admite 5,5 V como máximo, y ningún pin de señal admite 5 V.
 
 </details>
 
 ## 🧩 Cómo funciona
+
+En las rev D y C.2. En las E y F el USB va directo al nRF54LM20A.
 
 ```mermaid
 flowchart LR
@@ -127,7 +132,9 @@ Cada variante tiene su carpeta `fabricacion/`:
 ¿Usas EasyEDA Pro? Importa `easyeda/importar-en-easyeda.zip` como proyecto de KiCad.
 
 > [!IMPORTANT]
-> - El módulo E73 hay que reservarlo antes en JLCPCB con «Pre-order».
+> - Rev D y C.2: el módulo E73 hay que reservarlo antes en JLCPCB con «Pre-order».
+> - Rev E y F: el módulo Minew o el nRF54LM20A hay que comprarlos aparte y enviarlos al montador.
+> - Rev F: la radio está sin ajustar. Lee su [aviso](nrf54lm20a-chip/README.md) antes de pedirla.
 > - Revisa las rotaciones en la previsualización del montaje.
 > - Imprime la placa a escala 1:1 y compárala con tu módulo y tu Pro Micro.
 > - El plano del conector USB recomienda placa de 0,8 mm; aquí se usa 1,6 mm. Pide una muestra.
@@ -142,15 +149,16 @@ Con la variante CH32V203:
 
 Los pasos completos y los riesgos conocidos están en el [README de la variante](ch32v203/README.md#programación).
 
+La variante STM32C071 se graba igual, pero primero hay que ponerle [su firmware](stm32c071/firmware/README.md#grabarlo). Las rev E y F necesitan una **sonda SWD externa** la primera vez y todavía no tienen firmware.
+
 ## 🚧 Qué falta
 
-- [x] Esquema y placa de las dos variantes
+- [x] Esquema y placa de las cuatro variantes, con y sin cargador
 - [x] Gerbers, BOM y CPL
-- [x] Variante de [Meshtastic y Jentastic](firmware/) para esta placa: compila
-- [x] Cargador de arranque con los pines de esta placa: compila
+- [x] Variante de [Meshtastic y Jentastic](firmware/) para las rev D y C.2: compila
+- [x] Cargador de arranque para las rev D y C.2: compila
 - [x] [Firmware del STM32C071](stm32c071/firmware/README.md): pasa las pruebas en un simulador
 - [ ] Fabricar y probar la primera placa, y el firmware en ella
-- [x] Esquema y placa de las rev E y F (nRF54LM20A)
 - [ ] Firmware y cargador de arranque para las rev E y F
 - [ ] Ajustar la RF de la rev F con un analizador
 - [ ] Portar OxiMesh ([plan](firmware/oximesh-plan.md))

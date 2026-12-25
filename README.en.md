@@ -4,8 +4,9 @@
 
 # 📡 PM‑nRF54L15
 
-**A Pro Micro nRF52840, but with an nRF54L15.**<br>
-Pin-compatible board for Meshtastic nodes, with USB‑C, LiPo charging and an on-board programmer.
+**A Pro Micro nRF52840, but with an nRF54.**<br>
+Pin-compatible boards for Meshtastic nodes, with USB‑C and LiPo charging.<br>
+With an nRF54L15 and an on-board programmer, or an nRF54LM20A and native USB.
 
 ![Status](https://img.shields.io/badge/status-not%20built%20or%20tested-orange)
 ![Meshtastic](https://img.shields.io/badge/Meshtastic-builds,%20untested-yellow)
@@ -25,13 +26,25 @@ Pin-compatible board for Meshtastic nodes, with USB‑C, LiPo charging and an on
 ## ✨ What you get
 
 - 🔌 **Same footprint as the Pro Micro nRF52840** (nice!nano, SuperMini): rows 15.24 mm apart and the pin functions of the `nrf52_promicro_diy_tcxo` variant, the one used by [fakeTec](https://github.com/sqtactical/FakeTec_2.4G) boards.
-- 🧠 **nRF54L15** in an Ebyte E73 module, with an IPEX connector or a built-in antenna.
+- 🧠 **nRF54L15** in an Ebyte E73 module, or **nRF54LM20A** (nRF54L20), as a module or a bare chip.
+- 📶 **Built-in antenna or IPEX**: set by the E73 module you fit, or by one resistor on [rev F](nrf54lm20a-chip/README.en.md#choosing-the-ceramic-antenna-or-ipex).
 - ⚡ **USB‑C sunk into the board**, as on the Pro Micro.
-- 🔋 **LiPo charging** at 100 mA, or about 470 mA by closing a solder jumper. There are also [versions without a charger](#-without-the-battery-charger).
-- 🛠️ **Meant to be flashed over USB**: a second chip acts as SWD programmer and serial port.
+- 🔋 **LiPo charging** at 100 mA, or about 470 mA by closing a solder jumper (batteries of 500 mAh or more and a 1 A USB port). There are also [versions without a charger](#-pick-a-variant).
+- 🛠️ **Meant to be flashed over USB**: on the nRF54L15 boards, a second chip acts as SWD programmer and serial port.
 - 📏 **Flat bottom side**, with no components.
 
 ## 🔀 Pick a variant
+
+| Board | Chip | USB | Meshtastic firmware | Parts | Without charger |
+|---|---|---|---|---|---|
+| ⭐ [**Rev D**](ch32v203/README.en.md) | nRF54L15, E73 module | CH32V203 | Builds, untested | 30 | [D-NC](ch32v203-sin-cargador/README.en.md), 24 |
+| [**Rev C.2**](stm32c071/README.en.md) | nRF54L15, E73 module | STM32C071 | Builds, untested | 29 | [C.2-NC](stm32c071-sin-cargador/README.en.md), 23 |
+| [**Rev E**](nrf54lm20a/README.en.md) | nRF54LM20A, Minew module | Native | None yet | 27 | [E-NC](nrf54lm20a-sin-cargador/README.en.md), 21 |
+| [**Rev F**](nrf54lm20a-chip/README.en.md) | nRF54LM20A, bare chip | Native | None yet | 48 | [F-NC](nrf54lm20a-chip-sin-cargador/README.en.md), 42 |
+
+**If in doubt, use rev D.** The versions without a charger have the same pins and the same firmware: B+ and B- still power the board, but **USB does not charge the battery**.
+
+### 🔌 With a second USB chip: nRF54L15
 
 <img src="docs/variantes.png" alt="The two variants, CH32V203 and STM32C071" width="100%">
 
@@ -49,20 +62,11 @@ The nRF54L15 has no USB, so it needs a second chip. That chip is what differs be
 
 ¹ Unit price at JLCPCB on 25 December 2026.
 
-**If in doubt, use the CH32V203.** More people already use its firmware. The STM32C071 needs no jumpers to be flashed, and its firmware is part of this project.
-
-### 🔋 Without the battery charger
-
-If you won't charge the battery from the board, each variant has a version without that part, with the same pins and the same firmware:
-
-| | [**CH32V203 without charger**](ch32v203-sin-cargador/README.en.md) | [**STM32C071 without charger**](stm32c071-sin-cargador/README.en.md) |
-|---|---|---|
-| Revision | D-NC | C.2-NC |
-| Parts to assemble | 24 instead of 30 | 23 instead of 29 |
-
-B+ and B- still power the board, but **USB does not charge the battery**.
+More people already use the CH32V203's firmware. The STM32C071 needs no jumpers to be flashed, and its firmware is part of this project.
 
 ### 🆕 With native USB: nRF54LM20A
+
+<img src="nrf54lm20a-chip/docs/caras.png" alt="Both sides of rev F, with the bare nRF54LM20A" width="70%">
 
 The **nRF54LM20A** (nRF54L20) has USB built in, so no second chip is needed. There are two boards:
 
@@ -71,8 +75,7 @@ The **nRF54LM20A** (nRF54L20) has USB built in, so no second chip is needed. The
 | What it carries | nRF54LM20A-QGAA, ceramic antenna or IPEX | Minew ME54BS13 module |
 | Bluetooth radio | **Not tuned**: it has to be measured | The module's |
 | Size | 18 × 33 mm | The antenna sticks out 4.2 mm |
-| Parts to assemble | 48 | 27 |
-| Without charger | [Rev F-NC](nrf54lm20a-chip-sin-cargador/README.en.md), 42 parts | [Rev E-NC](nrf54lm20a-sin-cargador/README.en.md), 21 parts |
+| Where to buy it | DigiKey, Farnell or TME; not at LCSC | Minew; out of stock at LCSC |
 
 **Neither has firmware yet**, and the first flash needs an external SWD probe. If you want something further along today, pick one of the nRF54L15 boards.
 
@@ -82,7 +85,7 @@ The **nRF54LM20A** (nRF54L20) has USB built in, so no second chip is needed. The
 
 The coloured box is the pin name on the Pro Micro nRF52840 (`006` = P0.06, `104` = P1.04). The actual nRF54L15 pin is shown below each function.
 
-All variants are identical on the outside. Inside, these pins differ between the two nRF54L15 ones, so **each one needs its own build**:
+All variants are identical on the outside. The internal pins of rev E and F are in their own READMEs. Inside, these pins differ between the two nRF54L15 ones, so **each one needs its own build**:
 
 | Signal | CH32V203 | STM32C071 |
 |---|---|---|
@@ -94,13 +97,15 @@ All variants are identical on the outside. Inside, these pins differ between the
 <details>
 <summary><b>Differences from a Pro Micro nRF52840</b></summary>
 
-- The 3 centre pads (101, 102 and 107) are missing, because the module sits there. This affects the E‑ink display and the encoder on some boards.
+- The 3 centre pads (101, 102 and 107) are missing, because the module or the chip sits there. This affects the E‑ink display and the encoder on some boards.
 - VCC is always on. On the original it can be switched off with P0.13.
 - RAW takes 5.5 V at most, and no signal pin is 5 V tolerant.
 
 </details>
 
 ## 🧩 How it works
+
+On rev D and C.2. On rev E and F, USB goes straight to the nRF54LM20A.
 
 ```mermaid
 flowchart LR
@@ -127,7 +132,9 @@ Each variant has its own `fabricacion/` folder:
 Using EasyEDA Pro? Import `easyeda/importar-en-easyeda.zip` as a KiCad project.
 
 > [!IMPORTANT]
-> - The E73 module has to be reserved at JLCPCB beforehand with "Pre-order".
+> - Rev D and C.2: the E73 module has to be reserved at JLCPCB beforehand with "Pre-order".
+> - Rev E and F: the Minew module or the nRF54LM20A has to be bought separately and sent to the assembler.
+> - Rev F: the radio is not tuned. Read its [warning](nrf54lm20a-chip/README.en.md) before ordering.
 > - Check part rotations in the assembly preview.
 > - Print the board at 1:1 scale and compare it with your module and your Pro Micro.
 > - The USB connector drawing recommends a 0.8 mm board; this one is 1.6 mm. Order a sample first.
@@ -142,15 +149,16 @@ With the CH32V203 variant:
 
 The full steps and known risks are in the [variant's README](ch32v203/README.en.md#programming).
 
+The STM32C071 variant is flashed the same way, but it needs [its firmware](stm32c071/firmware/README.en.md) first. Rev E and F need an **external SWD probe** the first time and have no firmware yet.
+
 ## 🚧 What's left
 
-- [x] Schematic and board for both variants
+- [x] Schematic and board for all four variants, with and without charger
 - [x] Gerbers, BOM and CPL
-- [x] [Meshtastic and Jentastic](firmware/README.en.md) variant for this board: it builds
-- [x] Bootloader with this board's pins: it builds
+- [x] [Meshtastic and Jentastic](firmware/README.en.md) variant for rev D and C.2: it builds
+- [x] Bootloader for rev D and C.2: it builds
 - [x] [STM32C071 firmware](stm32c071/firmware/README.en.md): passes its tests in a simulator
 - [ ] Build and test the first board, and the firmware on it
-- [x] Schematic and board for rev E and F (nRF54LM20A)
 - [ ] Firmware and bootloader for rev E and F
 - [ ] Tune the rev F RF network with an analyser
 - [ ] Port OxiMesh ([plan, in Spanish](firmware/oximesh-plan.md))
