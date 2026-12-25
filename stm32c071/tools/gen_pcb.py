@@ -72,7 +72,7 @@ def place():
         y = {1: 3.7, 13: 3.7, 2: 7.3, 14: 7.0, 3: 8.87}.get(n, y)
         text(b, s, 2.78 if n <= 12 else 15.22, y, pcbnew.B_SilkS, sz, 90, 0.13 if sz == 0.8 else 0.11)
     text(b, "300mA", 5.3, 19.5, pcbnew.B_SilkS, 0.7, 0, 0.11)
-    text(b, "PM-nRF54L15", 9, 29.4, pcbnew.B_SilkS, 0.9); text(b, "rev D  VCC=3V3", 9, 31.2, pcbnew.B_SilkS, 0.9)
+    text(b, "PM-nRF54L15", 9, 29.4, pcbnew.B_SilkS, 0.9); text(b, "rev C.2  VCC=3V3", 9, 31.2, pcbnew.B_SilkS, 0.8)
     for ly in (pcbnew.F_SilkS, pcbnew.B_SilkS): text(b, "B+", 16.62, 2.52, ly, 0.7, 0, 0.11); text(b, "B-", 1.38, 2.52, ly, 0.7, 0, 0.11)
     for s, x, y in (("DIO", 4.8, 23.1), ("CLK", 6.9, 23.1), ("SD", 8.6, 21.5), ("BT", 10.7, 21.5), ("RS", 12.8, 21.5)): text(b, s, x, y, pcbnew.B_SilkS, 0.7, 0, 0.11)
     text(b, "nRF", 5.85, 24.2, pcbnew.B_SilkS, 0.7, 0, 0.11); text(b, "STM", 10.7, 22.6, pcbnew.B_SilkS, 0.7, 0, 0.11)

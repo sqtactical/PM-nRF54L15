@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "Pro Micro nRF54L15 + USB")
-		(rev "D")
+		(rev "C.2")
 		(comment 1 "Modulo Ebyte E73 + STM32C071 como puente USB")
 	)
 	(lib_symbols

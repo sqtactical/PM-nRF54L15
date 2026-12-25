@@ -1,5 +1,7 @@
 <div align="center">
 
+**🇪🇸 Español** · [🇬🇧 English](README.en.md)
+
 # 📡 PM‑nRF54L15
 
 **Un Pro Micro nRF52840, pero con nRF54L15.**<br>
@@ -36,6 +38,7 @@ El nRF54L15 no tiene USB, así que hace falta un segundo chip. Eso es lo que cam
 
 | | ⭐ [**CH32V203**](ch32v203/) | [**STM32C071**](stm32c071/) |
 |---|---|---|
+| Revisión | D | C.2 |
 | Firmware del chip USB | **Ya existe**: [DAPLink](https://github.com/XIVN1987/DAPLink) | Hay que escribirlo |
 | Precio del chip¹ | **0,72 $** | 2,91 $ |
 | Con batería | **Apagado y aislado del nRF** | Encendido: su firmware debe dormirlo |
@@ -125,8 +128,8 @@ Los pasos completos y los riesgos conocidos están en el [README de la variante]
 ## 📁 Carpetas
 
 ```text
-ch32v203/    Variante recomendada
-stm32c071/   Variante con STM32
+ch32v203/    Variante recomendada (rev D)
+stm32c071/   Variante con STM32 (rev C.2)
   ├─ hardware/      Proyecto de KiCad 10
   ├─ fabricacion/   Gerbers, BOM, CPL y esquema en PDF
   ├─ easyeda/       Archivo para importar en EasyEDA Pro
@@ -135,12 +138,3 @@ stm32c071/   Variante con STM32
 ```
 
 <sub>Los renders usan modelos simplificados del módulo, del conector USB y de algunos chips. El color negro es solo una propuesta. Proyecto independiente, sin relación con Meshtastic, Nordic ni Ebyte.</sub>
-
----
-
-<details>
-<summary>🇬🇧 <b>In English</b></summary>
-
-A drop-in replacement for the Pro Micro nRF52840 (nice!nano / SuperMini) built around an Ebyte E73 nRF54L15 module, meant for Meshtastic DIY nodes. USB-C, LiPo charging and an on-board SWD programmer. Two variants: **CH32V203** (recommended, DAPLink firmware already exists) and **STM32C071** (USB chip firmware not written). **Not manufactured or tested yet**, and the Meshtastic variant still has to be written.
-
-</details>

@@ -1,10 +1,10 @@
-[← Volver al inicio](../README.md)
+[← Volver al inicio](../README.md) · [🇬🇧 English](README.en.md)
 
-# PM-nRF54L15 · variante STM32C071
+# PM-nRF54L15 · variante STM32C071 (rev C.2)
 
 ![Las dos caras de la placa](docs/caras.png)
 
-Misma placa y mismos pines exteriores que la [variante CH32V203](../ch32v203/README.md), con un **STM32C071G8U6** como chip USB.
+Es la rev C (STM32, USB-C empotrado y cara inferior plana) con el **pinout de Meshtastic** en vez del de Arduino. Por fuera tiene los mismos pines que la [variante CH32V203](../ch32v203/README.md); el chip USB es un **STM32C071G8U6**.
 
 - **Módulo**: E73-2G4M54LP(15) (antena PCB) o E73-2G4M08S1FX (conector IPEX). Mismos 40 pads.
 - **Estado**: diseñada y revisada con ERC/DRC. **No fabricada ni probada.**

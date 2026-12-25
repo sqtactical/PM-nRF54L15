@@ -1,6 +1,6 @@
-[← Volver al inicio](../README.md)
+[← Volver al inicio](../README.md) · [🇬🇧 English](README.en.md)
 
-# PM-nRF54L15 · variante CH32V203
+# PM-nRF54L15 · variante CH32V203 (rev D)
 
 ![Las dos caras de la placa](docs/caras.png)
 
