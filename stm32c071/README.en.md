@@ -9,7 +9,7 @@ This is rev C (STM32, sunken USB-C and a flat bottom side) with the **Meshtastic
 - **Module**: E73-2G4M54LP(15) (PCB antenna) or E73-2G4M08S1FX (IPEX connector). Same 40 pads.
 - **Status**: designed and checked with ERC/DRC. **Not built or tested.**
 - **nRF firmware**: the [Meshtastic and Jentastic](../firmware/README.en.md) variant builds, untested.
-- **The STM32 firmware is missing.** Without it there is no serial port and no programming over USB; the nRF can only be flashed with an external probe.
+- **STM32 firmware**: [written](firmware/README.en.md) and tested in a simulator, not on a board.
 
 ## Pinout (USB at the top, component side)
 
@@ -41,15 +41,10 @@ Internal nRF pins: LED on P2.00 (active high), battery/2 on P1.04 (AIN0), consol
 | PB8 | nRF nRESET, open drain |
 | PA0 | USB detection (WKUP1) |
 
-## What the firmware has to do
-
-1. USB ↔ serial bridge (CDC) and CMSIS-DAP programmer.
-2. Put the STM32 into Shutdown when there is no USB and wake it through PA0. It is always powered, so it drains the battery if it does not sleep.
-
 ## Programming
 
-- **STM32**: with empty memory it boots into USB DFU and is flashed with STM32CubeProgrammer. If you reset it before flashing, disconnect battery and USB before trying again. The `SD`, `BT` and `RS` pads on the bottom side are SWDIO, BOOT0 and NRST.
-- **nRF54L15**: with an external probe on the `DIO` and `CLK` pads, or over USB once the CMSIS-DAP firmware exists.
+- **STM32**: with empty memory it boots into USB DFU and is flashed with STM32CubeProgrammer ([steps](firmware/README.en.md#flash-it)). If you reset it before flashing, disconnect battery and USB before trying again. The `SD`, `BT` and `RS` pads on the bottom side are SWDIO, BOOT0 and NRST.
+- **nRF54L15**: over USB, once the STM32 is flashed, or with an external probe on the `DIO` and `CLK` pads.
 
 ## Power
 

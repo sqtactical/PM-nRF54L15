@@ -51,7 +51,7 @@ For Jentastic, change the repository, branch, commit and patch.
 - The button is polled: the Arduino core only has interrupts on port P1.
 - On the CH32V203, the battery is read on pin 031 and needs the divider on the carrier board.
 - Jentastic's "Oxi Backup" is not available on the nRF54L15.
-- The STM32C071 firmware does not exist yet. Without it, that board has no USB console and is flashed with an external SWD probe.
+- The [STM32C071 firmware](../stm32c071/firmware/README.en.md), for that board's USB chip, is also untested on hardware.
 
 ## What to test first
 

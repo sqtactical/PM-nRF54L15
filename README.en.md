@@ -40,16 +40,16 @@ The nRF54L15 has no USB, so it needs a second chip. That chip is what differs be
 | | ⭐ [**CH32V203**](ch32v203/README.en.md) | [**STM32C071**](stm32c071/README.en.md) |
 |---|---|---|
 | Revision | D | C.2 |
-| USB chip firmware | **Already exists**: [DAPLink](https://github.com/XIVN1987/DAPLink) | Has to be written |
+| USB chip firmware | **Already exists**: [DAPLink](https://github.com/XIVN1987/DAPLink) | [Our own](stm32c071/firmware/README.en.md), untested on a board |
 | Chip price¹ | **$0.72** | $2.91 |
-| On battery | **Off and isolated from the nRF** | On: its firmware has to put it to sleep |
+| On battery | **Off and isolated from the nRF** | Its firmware powers it down |
 | Battery reading | Divider on the carrier board (pin 031) | Pin 031, plus a divider on this board |
 | Parts to assemble | 30 | **29** |
 | First flash of the USB chip | `BOOT` jumper + USB | Straight over USB, while its memory is empty |
 
 ¹ Unit price at JLCPCB on 25 December 2026.
 
-**If in doubt, use the CH32V203.** The STM32C071 makes sense if you would rather write your own firmware for the USB chip.
+**If in doubt, use the CH32V203.** More people already use its firmware. The STM32C071 needs no jumpers to be flashed, and its firmware is part of this project.
 
 ### 🔋 Without the battery charger
 
@@ -134,9 +134,9 @@ The full steps and known risks are in the [variant's README](ch32v203/README.en.
 - [x] Gerbers, BOM and CPL
 - [x] [Meshtastic and Jentastic](firmware/README.en.md) variant for this board: it builds
 - [x] Bootloader with this board's pins: it builds
+- [x] [STM32C071 firmware](stm32c071/firmware/README.en.md): passes its tests in a simulator
 - [ ] Build and test the first board, and the firmware on it
 - [ ] Port OxiMesh ([plan, in Spanish](firmware/oximesh-plan.md))
-- [ ] STM32C071 firmware
 
 ## 📁 Folders
 

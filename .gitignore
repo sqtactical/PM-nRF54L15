@@ -11,3 +11,6 @@
 **/tools/__pycache__/
 **/docs/top.png
 **/docs/bottom.png
+
+# PlatformIO
+.pio/

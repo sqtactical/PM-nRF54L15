@@ -40,16 +40,16 @@ El nRF54L15 no tiene USB, así que hace falta un segundo chip. Eso es lo que cam
 | | ⭐ [**CH32V203**](ch32v203/) | [**STM32C071**](stm32c071/) |
 |---|---|---|
 | Revisión | D | C.2 |
-| Firmware del chip USB | **Ya existe**: [DAPLink](https://github.com/XIVN1987/DAPLink) | Hay que escribirlo |
+| Firmware del chip USB | **Ya existe**: [DAPLink](https://github.com/XIVN1987/DAPLink) | [Propio](stm32c071/firmware/README.md), sin probar en placa |
 | Precio del chip¹ | **0,72 $** | 2,91 $ |
-| Con batería | **Apagado y aislado del nRF** | Encendido: su firmware debe dormirlo |
+| Con batería | **Apagado y aislado del nRF** | Su firmware lo apaga |
 | Lectura de batería | Divisor de la placa base (pin 031) | Pin 031 y divisor propio en la placa |
 | Piezas a montar | 30 | **29** |
 | Primera grabación del chip USB | Puente `BOOT` + USB | USB directo, con la memoria vacía |
 
 ¹ Precio unitario en JLCPCB el 25/12/2026.
 
-**Si dudas, usa la CH32V203.** La STM32C071 tiene sentido si prefieres escribir tu propio firmware para el chip USB.
+**Si dudas, usa la CH32V203.** Su firmware ya lo usa más gente. La STM32C071 no necesita puentes para grabarse y su firmware es de este proyecto.
 
 ### 🔋 Sin cargador de batería
 
@@ -134,9 +134,9 @@ Los pasos completos y los riesgos conocidos están en el [README de la variante]
 - [x] Gerbers, BOM y CPL
 - [x] Variante de [Meshtastic y Jentastic](firmware/) para esta placa: compila
 - [x] Cargador de arranque con los pines de esta placa: compila
+- [x] [Firmware del STM32C071](stm32c071/firmware/README.md): pasa las pruebas en un simulador
 - [ ] Fabricar y probar la primera placa, y el firmware en ella
 - [ ] Portar OxiMesh ([plan](firmware/oximesh-plan.md))
-- [ ] Firmware del STM32C071
 
 ## 📁 Carpetas
 

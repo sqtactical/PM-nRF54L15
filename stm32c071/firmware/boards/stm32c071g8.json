@@ -1,0 +1,20 @@
+{
+  "build": {
+    "cpu": "cortex-m0plus",
+    "extra_flags": "-DSTM32C071xx",
+    "f_cpu": "48000000L",
+    "mcu": "stm32c071g8u6",
+    "ldscript": "stm32c071g8.ld"
+  },
+  "debug": { "jlink_device": "STM32C071G8", "openocd_target": "stm32c0x" },
+  "frameworks": ["cmsis"],
+  "name": "PM-nRF54L15 USB (STM32C071G8U6)",
+  "upload": {
+    "maximum_ram_size": 24576,
+    "maximum_size": 65536,
+    "protocol": "dfu",
+    "protocols": ["dfu", "stlink", "cmsis-dap", "jlink"]
+  },
+  "url": "https://github.com/sqtactical/PM-nRF54L15",
+  "vendor": "sqtactical"
+}

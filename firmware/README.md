@@ -51,7 +51,7 @@ Para Jentastic cambia el repositorio, la rama, el commit y el parche.
 - El botón se lee por sondeo: el núcleo Arduino solo tiene interrupciones en el puerto P1.
 - En la CH32V203, la batería se lee por el pin 031 y necesita el divisor de la placa base.
 - La copia «Oxi Backup» de Jentastic no está disponible en el nRF54L15.
-- El firmware del STM32C071 no existe todavía. Sin él, esa placa no tiene consola USB y se graba con una sonda SWD externa.
+- El [firmware del STM32C071](../stm32c071/firmware/README.md), el chip USB de esa placa, tampoco se ha probado en hardware.
 
 ## Qué probar primero
 

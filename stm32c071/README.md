@@ -9,7 +9,7 @@ Es la rev C (STM32, USB-C empotrado y cara inferior plana) con el **pinout de Me
 - **Módulo**: E73-2G4M54LP(15) (antena PCB) o E73-2G4M08S1FX (conector IPEX). Mismos 40 pads.
 - **Estado**: diseñada y revisada con ERC/DRC. **No fabricada ni probada.**
 - **Firmware del nRF**: la variante de [Meshtastic y Jentastic](../firmware/README.md) compila, sin probar.
-- **Falta el firmware del STM32.** Sin él no hay puerto serie ni programación por USB; el nRF solo se puede grabar con una sonda externa.
+- **Firmware del STM32**: [escrito](firmware/README.md) y probado en un simulador, no en una placa.
 
 ## Pinout (USB arriba, componentes a la vista)
 
@@ -41,15 +41,10 @@ Internos del nRF: LED P2.00 (activo alto), batería/2 en P1.04 (AIN0), consola c
 | PB8 | nRESET del nRF, en drenador abierto |
 | PA0 | Detección de USB (WKUP1) |
 
-## Qué tiene que hacer el firmware
-
-1. Puente USB ↔ serie (CDC) y programador CMSIS-DAP.
-2. Dormir el STM32 en Shutdown cuando no hay USB y despertarlo por PA0. Está siempre alimentado, así que si no se duerme gasta batería.
-
 ## Programación
 
-- **STM32**: con la memoria vacía arranca en DFU por USB y se graba con STM32CubeProgrammer. Si reinicias sin haberlo grabado, desconecta batería y USB antes de reintentar. Los pads `SD`, `BT` y `RS` de la cara inferior son SWDIO, BOOT0 y NRST.
-- **nRF54L15**: con una sonda externa en los pads `DIO` y `CLK`, o por USB cuando exista el firmware CMSIS-DAP.
+- **STM32**: con la memoria vacía arranca en DFU por USB y se graba con STM32CubeProgrammer ([pasos](firmware/README.md#grabarlo)). Si reinicias sin haberlo grabado, desconecta batería y USB antes de reintentar. Los pads `SD`, `BT` y `RS` de la cara inferior son SWDIO, BOOT0 y NRST.
+- **nRF54L15**: por USB, con el STM32 ya grabado, o con una sonda externa en los pads `DIO` y `CLK`.
 
 ## Alimentación
 
