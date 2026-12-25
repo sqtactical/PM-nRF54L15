@@ -6,7 +6,8 @@
 
 **Un Pro Micro nRF52840, pero con nRF54.**<br>
 Placas compatibles pin a pin para nodos Meshtastic, con USB‑C y carga LiPo.<br>
-Con nRF54L15 y programador integrado, o con nRF54LM20A y USB nativo.
+Con nRF54L15 y programador integrado, o con nRF54LM20A y USB nativo.<br>
+Y un nodo completo, con la radio LR2021 ya en la placa.
 
 ![Estado](https://img.shields.io/badge/estado-sin%20fabricar%20ni%20probar-orange)
 ![Meshtastic](https://img.shields.io/badge/Meshtastic-compila,%20sin%20probar-yellow)
@@ -43,8 +44,11 @@ Con nRF54L15 y programador integrado, o con nRF54LM20A y USB nativo.
 | [**Rev C.2**](stm32c071/) | nRF54L15, módulo E73 | STM32C071 | Compila, sin probar | 29 | [C.2-NC](stm32c071-sin-cargador/), 23 |
 | [**Rev E**](nrf54lm20a/) | nRF54LM20A, módulo Minew | Nativo | Compila, sin probar | 27 | [E-NC](nrf54lm20a-sin-cargador/), 21 |
 | [**Rev F**](nrf54lm20a-chip/) | nRF54LM20A, chip desnudo | Nativo | Compila, sin probar | 48 | [F-NC](nrf54lm20a-chip-sin-cargador/), 42 |
+| [**Rev G**](e80-lr2021/), con radio LR2021 | nRF54L15, módulo E73 | CH32V203 | Compila, sin probar | 36 | No hay |
 
-**Si dudas, usa la rev D.** Las versiones sin cargador tienen los mismos pines y el mismo firmware: B+ y B- siguen alimentando la placa, pero **el USB no carga la batería**.
+**Si dudas, usa la rev D.** Si no tienes placa base y quieres la radio incluida, mira la [rev G](#-nodo-con-lr2021-radio-incluida), que **no se pincha en un zócalo de Pro Micro**.
+
+Las versiones sin cargador tienen los mismos pines y el mismo firmware: B+ y B- siguen alimentando la placa, pero **el USB no carga la batería**.
 
 ### ⚡ MaxMicro: carga de hasta 2 A
 
@@ -67,7 +71,15 @@ A cambio, llevan piezas **por las dos caras** y sobresalen entre 1 y 1,5 mm por 
 
 La [**rev G**](e80-lr2021/) es la rev D con un módulo **Ebyte E80 (LR2021)** soldado en la cara inferior: 868/915 MHz y 2,4 GHz en 18 × 33 mm. Son 36 piezas y su [firmware](firmware/README.md) compila, sin probar.
 
-**No es compatible con las placas base de Pro Micro**: en vez de agujeros lleva pads arriba para soldar batería, GPS, I2C y botón.
+| | Rev D | Rev G |
+|---|---|---|
+| Radio LoRa | En la placa base | **En la propia placa**, con un IPEX por banda |
+| Conexión | Agujeros de Pro Micro | Pads arriba, para soldar cables |
+| Placa base de Pro Micro | Compatible | **No compatible** |
+| Lectura de batería | Divisor de la placa base | Divisor propio |
+| Montaje | Una cara | Dos caras; sobresale unos 3 mm por debajo |
+
+Los pads dan batería, 3,3 V, GPS, I2C, serie, botón y SWD ([pinout](e80-lr2021/README.md#pads-usb-arriba-componentes-a-la-vista)). El módulo E80 hay que comprarlo aparte y falta confirmar su conmutador de antena: lee [qué comprobar antes de pedirla](e80-lr2021/README.md#comprobar-antes-de-pedir).
 
 ### 🔌 Con segundo chip USB: nRF54L15
 
@@ -130,7 +142,7 @@ Por fuera todas las variantes son iguales, salvo el [nodo con LR2021](e80-lr2021
 
 ## 🧩 Cómo funciona
 
-En las rev D y C.2. En las E y F el USB va directo al nRF54LM20A.
+En las rev D, C.2 y G. En las D y C.2 la radio va en la placa base; en la G, en la propia placa. En las E y F el USB va directo al nRF54LM20A.
 
 ```mermaid
 flowchart LR
@@ -175,16 +187,18 @@ Con la variante CH32V203:
 
 Los pasos completos y los riesgos conocidos están en el [README de la variante](ch32v203/README.md#programación).
 
-La variante STM32C071 se graba igual, pero primero hay que ponerle [su firmware](stm32c071/firmware/README.md#grabarlo). Las rev E y F necesitan una **sonda SWD externa** la primera vez; después se actualizan por USB ([pasos](firmware/README.md#nrf54lm20a-rev-e-y-f)).
+La rev G se graba igual que la CH32V203, con su propio firmware (`promicro_nrf54l15_e80`).
+
+La variante STM32C071 también se graba igual, pero primero hay que ponerle [su firmware](stm32c071/firmware/README.md#grabarlo). Las rev E y F necesitan una **sonda SWD externa** la primera vez; después se actualizan por USB ([pasos](firmware/README.md#nrf54lm20a-rev-e-y-f)).
 
 ## 🚧 Qué falta
 
 - [x] Esquema y placa de las cuatro variantes, con y sin cargador
 - [x] MaxMicro: las cuatro, con cargador de hasta 2 A
-- [x] Rev G, el nodo con LR2021: placa y firmware, que compila
+- [x] Rev G, el nodo con LR2021: esquema y placa
 - [x] Gerbers, BOM y CPL
-- [x] Variante de [Meshtastic y Jentastic](firmware/) para las rev D y C.2: compila
-- [x] Cargador de arranque para las rev D y C.2: compila
+- [x] Variante de [Meshtastic y Jentastic](firmware/) para las rev D, C.2 y G: compila
+- [x] Cargador de arranque para las rev D, C.2 y G: compila
 - [x] [Firmware del STM32C071](stm32c071/firmware/README.md): pasa las pruebas en un simulador
 - [x] Meshtastic, Jentastic y cargador de arranque para las rev E y F: compilan
 - [ ] Fabricar y probar la primera placa, y el firmware en ella

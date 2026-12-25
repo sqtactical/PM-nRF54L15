@@ -6,7 +6,8 @@
 
 **A Pro Micro nRF52840, but with an nRF54.**<br>
 Pin-compatible boards for Meshtastic nodes, with USB‑C and LiPo charging.<br>
-With an nRF54L15 and an on-board programmer, or an nRF54LM20A and native USB.
+With an nRF54L15 and an on-board programmer, or an nRF54LM20A and native USB.<br>
+Plus a complete node, with the LR2021 radio already on the board.
 
 ![Status](https://img.shields.io/badge/status-not%20built%20or%20tested-orange)
 ![Meshtastic](https://img.shields.io/badge/Meshtastic-builds,%20untested-yellow)
@@ -43,8 +44,11 @@ With an nRF54L15 and an on-board programmer, or an nRF54LM20A and native USB.
 | [**Rev C.2**](stm32c071/README.en.md) | nRF54L15, E73 module | STM32C071 | Builds, untested | 29 | [C.2-NC](stm32c071-sin-cargador/README.en.md), 23 |
 | [**Rev E**](nrf54lm20a/README.en.md) | nRF54LM20A, Minew module | Native | Builds, untested | 27 | [E-NC](nrf54lm20a-sin-cargador/README.en.md), 21 |
 | [**Rev F**](nrf54lm20a-chip/README.en.md) | nRF54LM20A, bare chip | Native | Builds, untested | 48 | [F-NC](nrf54lm20a-chip-sin-cargador/README.en.md), 42 |
+| [**Rev G**](e80-lr2021/README.en.md), with LR2021 radio | nRF54L15, E73 module | CH32V203 | Builds, untested | 36 | None |
 
-**If in doubt, use rev D.** The versions without a charger have the same pins and the same firmware: B+ and B- still power the board, but **USB does not charge the battery**.
+**If in doubt, use rev D.** If you have no carrier board and want the radio included, see [rev G](#-node-with-lr2021-radio-included), which **does not plug into a Pro Micro socket**.
+
+The versions without a charger have the same pins and the same firmware: B+ and B- still power the board, but **USB does not charge the battery**.
 
 ### ⚡ MaxMicro: charging up to 2 A
 
@@ -67,7 +71,15 @@ In return, they have parts **on both sides** and stick out 1 to 1.5 mm underneat
 
 [**Rev G**](e80-lr2021/README.en.md) is rev D with an **Ebyte E80 (LR2021)** module soldered on the bottom side: 868/915 MHz and 2.4 GHz in 18 × 33 mm. It has 36 parts and its [firmware](firmware/README.en.md) builds, untested.
 
-**It does not fit Pro Micro carrier boards**: instead of holes it has pads on top for soldering the battery, GPS, I2C and button.
+| | Rev D | Rev G |
+|---|---|---|
+| LoRa radio | On the carrier board | **On the board itself**, with one IPEX per band |
+| Connection | Pro Micro holes | Pads on top, for soldering wires |
+| Pro Micro carrier board | Compatible | **Not compatible** |
+| Battery reading | Divider on the carrier board | Its own divider |
+| Assembly | One side | Both sides; sticks out about 3 mm underneath |
+
+The pads provide battery, 3.3 V, GPS, I2C, serial, button and SWD ([pinout](e80-lr2021/README.en.md#pads-usb-at-the-top-component-side)). The E80 module has to be bought separately and its antenna switch is still to be confirmed: read [what to check before ordering](e80-lr2021/README.en.md#check-before-ordering).
 
 ### 🔌 With a second USB chip: nRF54L15
 
@@ -130,7 +142,7 @@ All variants are identical on the outside, except the [node with LR2021](e80-lr2
 
 ## 🧩 How it works
 
-On rev D and C.2. On rev E and F, USB goes straight to the nRF54LM20A.
+On rev D, C.2 and G. On D and C.2 the radio is on the carrier board; on G it is on the board itself. On rev E and F, USB goes straight to the nRF54LM20A.
 
 ```mermaid
 flowchart LR
@@ -175,16 +187,18 @@ With the CH32V203 variant:
 
 The full steps and known risks are in the [variant's README](ch32v203/README.en.md#programming).
 
-The STM32C071 variant is flashed the same way, but it needs [its firmware](stm32c071/firmware/README.en.md) first. Rev E and F need an **external SWD probe** the first time; after that they update over USB ([steps](firmware/README.en.md#nrf54lm20a-rev-e-and-f)).
+Rev G is flashed like the CH32V203 variant, with its own firmware (`promicro_nrf54l15_e80`).
+
+The STM32C071 variant is also flashed the same way, but it needs [its firmware](stm32c071/firmware/README.en.md) first. Rev E and F need an **external SWD probe** the first time; after that they update over USB ([steps](firmware/README.en.md#nrf54lm20a-rev-e-and-f)).
 
 ## 🚧 What's left
 
 - [x] Schematic and board for all four variants, with and without charger
 - [x] MaxMicro: all four, with an up to 2 A charger
-- [x] Rev G, the node with LR2021: board and firmware, which builds
+- [x] Rev G, the node with LR2021: schematic and board
 - [x] Gerbers, BOM and CPL
-- [x] [Meshtastic and Jentastic](firmware/README.en.md) variant for rev D and C.2: it builds
-- [x] Bootloader for rev D and C.2: it builds
+- [x] [Meshtastic and Jentastic](firmware/README.en.md) variant for rev D, C.2 and G: it builds
+- [x] Bootloader for rev D, C.2 and G: it builds
 - [x] [STM32C071 firmware](stm32c071/firmware/README.en.md): passes its tests in a simulator
 - [x] Meshtastic, Jentastic and bootloader for rev E and F: they build
 - [ ] Build and test the first board, and the firmware on it
