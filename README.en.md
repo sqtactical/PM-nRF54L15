@@ -11,6 +11,7 @@ Pin-compatible board for Meshtastic nodes, with USB‑C, LiPo charging and an on
 ![Meshtastic](https://img.shields.io/badge/Meshtastic-variant%20pending-lightgrey)
 ![KiCad](https://img.shields.io/badge/KiCad-10-314CB0?logo=kicad&logoColor=white)
 ![PCB](https://img.shields.io/badge/PCB-4%20layers%20·%2018×33%20mm-2ea44f)
+[![License](https://img.shields.io/badge/license-CERN--OHL--S--2.0-blue)](LICENSE)
 
 <img src="docs/hero.png" alt="Render of the PM-nRF54L15 board seen from both ends" width="100%">
 
@@ -136,5 +137,13 @@ stm32c071/   STM32 variant (rev C.2)
   ├─ docs/          Images
   └─ tools/         Scripts that generate the schematic and the board
 ```
+
+## 📄 License
+
+Copyright © 2026 sqtactical. This design is released under the [CERN-OHL-S-2.0](LICENSE) license.
+
+You may use, make, modify and sell it. If you distribute boards or a modified version, you must publish the complete design under the same license and keep these notices. It comes **without any warranty**.
+
+Source location: <https://github.com/sqtactical/PM-nRF54L15>
 
 <sub>The renders use simplified models for the module, the USB connector and some chips. Black is only a suggestion. Independent project, not affiliated with Meshtastic, Nordic or Ebyte.</sub>

@@ -11,6 +11,7 @@ Placa compatible pin a pin para nodos Meshtastic, con USB‑C, carga LiPo y prog
 ![Meshtastic](https://img.shields.io/badge/Meshtastic-variante%20pendiente-lightgrey)
 ![KiCad](https://img.shields.io/badge/KiCad-10-314CB0?logo=kicad&logoColor=white)
 ![PCB](https://img.shields.io/badge/PCB-4%20capas%20·%2018×33%20mm-2ea44f)
+[![Licencia](https://img.shields.io/badge/licencia-CERN--OHL--S--2.0-blue)](LICENSE)
 
 <img src="docs/hero.png" alt="Render de la placa PM-nRF54L15 vista por los dos extremos" width="100%">
 
@@ -136,5 +137,13 @@ stm32c071/   Variante con STM32 (rev C.2)
   ├─ docs/          Imágenes
   └─ tools/         Scripts que generan el esquema y la placa
 ```
+
+## 📄 Licencia
+
+Copyright © 2026 sqtactical. Este diseño se publica bajo la licencia [CERN-OHL-S-2.0](LICENSE).
+
+Puedes usarlo, fabricarlo, modificarlo y venderlo. Si distribuyes placas o una versión modificada, tienes que publicar el diseño completo con la misma licencia y conservar estos avisos. Se ofrece **sin ninguna garantía**.
+
+Origen del diseño: <https://github.com/sqtactical/PM-nRF54L15>
 
 <sub>Los renders usan modelos simplificados del módulo, del conector USB y de algunos chips. El color negro es solo una propuesta. Proyecto independiente, sin relación con Meshtastic, Nordic ni Ebyte.</sub>
