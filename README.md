@@ -62,13 +62,24 @@ Si no vas a cargar la batería desde la placa, cada variante tiene una versión 
 
 B+ y B- siguen alimentando la placa, pero **el USB no carga la batería**.
 
+### 🆕 Con USB nativo: nRF54LM20A
+
+La [**rev E**](nrf54lm20a/) cambia el módulo Ebyte por un Minew ME54BS13 con **nRF54LM20A** (nRF54L20). El chip ya lleva USB, así que no hace falta el segundo. Hay versión [sin cargador](nrf54lm20a-sin-cargador/) (rev E-NC).
+
+| | Rev E | Rev E-NC |
+|---|---|---|
+| Piezas a montar | 27 | 21 |
+| Primera grabación | Con sonda SWD externa | Con sonda SWD externa |
+
+**Aún no tiene firmware**, y el módulo hay que comprárselo a Minew. Si quieres algo más avanzado hoy, elige una de las otras.
+
 ## 📌 Pinout
 
 <img src="ch32v203/docs/pinout.png" alt="Pinout de la variante CH32V203" width="100%">
 
 El recuadro de color es el nombre en el Pro Micro nRF52840 (`006` = P0.06, `104` = P1.04). Debajo de cada función está el pin real del nRF54L15.
 
-Por fuera las dos variantes son iguales. Por dentro cambian estos pines, así que **cada una necesita su propia compilación**:
+Por fuera todas las variantes son iguales. Por dentro, entre las dos del nRF54L15 cambian estos pines, así que **cada una necesita su propia compilación**:
 
 | Señal | CH32V203 | STM32C071 |
 |---|---|---|
@@ -136,6 +147,8 @@ Los pasos completos y los riesgos conocidos están en el [README de la variante]
 - [x] Cargador de arranque con los pines de esta placa: compila
 - [x] [Firmware del STM32C071](stm32c071/firmware/README.md): pasa las pruebas en un simulador
 - [ ] Fabricar y probar la primera placa, y el firmware en ella
+- [x] Esquema y placa de la rev E (nRF54LM20A)
+- [ ] Firmware y cargador de arranque para la rev E
 - [ ] Portar OxiMesh ([plan](firmware/oximesh-plan.md))
 
 ## 📁 Carpetas
@@ -143,6 +156,7 @@ Los pasos completos y los riesgos conocidos están en el [README de la variante]
 ```text
 ch32v203/    Variante recomendada (rev D)
 stm32c071/   Variante con STM32 (rev C.2)
+nrf54lm20a/   Variante con USB nativo (rev E)
 *-sin-cargador/   Las mismas, sin cargador de batería
   ├─ hardware/      Proyecto de KiCad 10
   ├─ fabricacion/   Gerbers, BOM, CPL y esquema en PDF
@@ -160,4 +174,4 @@ Puedes usarlo, fabricarlo, modificarlo y venderlo. Si distribuyes placas o una v
 
 Origen del diseño: <https://github.com/sqtactical/PM-nRF54L15>
 
-<sub>Los renders usan modelos simplificados del módulo, del conector USB y de algunos chips. El color negro es solo una propuesta. Proyecto independiente, sin relación con Meshtastic, Nordic ni Ebyte.</sub>
+<sub>Los renders usan modelos simplificados del módulo, del conector USB y de algunos chips. El color negro es solo una propuesta. Proyecto independiente, sin relación con Meshtastic, Nordic, Ebyte ni Minew.</sub>
