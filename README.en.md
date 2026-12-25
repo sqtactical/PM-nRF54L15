@@ -8,7 +8,7 @@
 Pin-compatible board for Meshtastic nodes, with USB‑C, LiPo charging and an on-board programmer.
 
 ![Status](https://img.shields.io/badge/status-not%20built%20or%20tested-orange)
-![Meshtastic](https://img.shields.io/badge/Meshtastic-variant%20pending-lightgrey)
+![Meshtastic](https://img.shields.io/badge/Meshtastic-builds,%20untested-yellow)
 ![KiCad](https://img.shields.io/badge/KiCad-10-314CB0?logo=kicad&logoColor=white)
 ![PCB](https://img.shields.io/badge/PCB-4%20layers%20·%2018×33%20mm-2ea44f)
 [![License](https://img.shields.io/badge/license-CERN--OHL--S--2.0-blue)](LICENSE)
@@ -123,7 +123,7 @@ Using EasyEDA Pro? Import `easyeda/importar-en-easyeda.zip` as a KiCad project.
 With the CH32V203 variant:
 
 1. **USB chip, once only.** Close the `BOOT` jumper, plug in USB and flash [DAPLink](https://github.com/XIVN1987/DAPLink) with WCHISPTool.
-2. **Blank nRF54L15.** Over the same USB port, flash the [Meshtastic bootloader](https://github.com/meshtastic/nRF54_Bootloader) with [pyOCD](https://github.com/pyocd/pyOCD).
+2. **Blank nRF54L15.** Over the same USB port, flash [this board's firmware](firmware/README.en.md), which already includes the bootloader, with [pyOCD](https://github.com/pyocd/pyOCD).
 3. **From then on**, over serial or Bluetooth.
 
 The full steps and known risks are in the [variant's README](ch32v203/README.en.md#programming).
@@ -132,9 +132,10 @@ The full steps and known risks are in the [variant's README](ch32v203/README.en.
 
 - [x] Schematic and board for both variants
 - [x] Gerbers, BOM and CPL
-- [ ] Build and test the first board
-- [ ] Meshtastic variant (starting point: [`xiao_nrf54l15`](https://github.com/meshtastic/firmware/tree/develop/variants/nrf54l15/xiao_nrf54l15))
-- [ ] Adapt the bootloader to this board's pins
+- [x] [Meshtastic and Jentastic](firmware/README.en.md) variant for this board: it builds
+- [x] Bootloader with this board's pins: it builds
+- [ ] Build and test the first board, and the firmware on it
+- [ ] Port OxiMesh ([plan, in Spanish](firmware/oximesh-plan.md))
 - [ ] STM32C071 firmware
 
 ## 📁 Folders
@@ -148,11 +149,12 @@ stm32c071/   STM32 variant (rev C.2)
   ├─ easyeda/       File to import into EasyEDA Pro
   ├─ docs/          Images
   └─ tools/         Scripts that generate the schematic and the board
+firmware/    Patches for Meshtastic, Jentastic and the bootloader
 ```
 
 ## 📄 License
 
-Copyright © 2026 sqtactical. This design is released under the [CERN-OHL-S-2.0](LICENSE) license.
+Copyright © 2026 sqtactical. This design is released under the [CERN-OHL-S-2.0](LICENSE) license. The patches in `firmware/` follow [each project's license](firmware/README.en.md#license).
 
 You may use, make, modify and sell it. If you distribute boards or a modified version, you must publish the complete design under the same license and keep these notices. It comes **without any warranty**.
 

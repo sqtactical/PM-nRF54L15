@@ -8,7 +8,7 @@
 Placa compatible pin a pin para nodos Meshtastic, con USB‑C, carga LiPo y programador integrado.
 
 ![Estado](https://img.shields.io/badge/estado-sin%20fabricar%20ni%20probar-orange)
-![Meshtastic](https://img.shields.io/badge/Meshtastic-variante%20pendiente-lightgrey)
+![Meshtastic](https://img.shields.io/badge/Meshtastic-compila,%20sin%20probar-yellow)
 ![KiCad](https://img.shields.io/badge/KiCad-10-314CB0?logo=kicad&logoColor=white)
 ![PCB](https://img.shields.io/badge/PCB-4%20capas%20·%2018×33%20mm-2ea44f)
 [![Licencia](https://img.shields.io/badge/licencia-CERN--OHL--S--2.0-blue)](LICENSE)
@@ -123,7 +123,7 @@ Cada variante tiene su carpeta `fabricacion/`:
 Con la variante CH32V203:
 
 1. **Chip USB, una sola vez.** Une el puente `BOOT`, conecta el USB y graba [DAPLink](https://github.com/XIVN1987/DAPLink) con WCHISPTool.
-2. **nRF54L15 virgen.** Por el mismo USB, con [pyOCD](https://github.com/pyocd/pyOCD), se graba el [cargador de Meshtastic](https://github.com/meshtastic/nRF54_Bootloader).
+2. **nRF54L15 virgen.** Por el mismo USB, con [pyOCD](https://github.com/pyocd/pyOCD), se graba el [firmware de esta placa](firmware/), que ya incluye el cargador de arranque.
 3. **A partir de ahí**, por puerto serie o Bluetooth.
 
 Los pasos completos y los riesgos conocidos están en el [README de la variante](ch32v203/README.md#programación).
@@ -132,9 +132,10 @@ Los pasos completos y los riesgos conocidos están en el [README de la variante]
 
 - [x] Esquema y placa de las dos variantes
 - [x] Gerbers, BOM y CPL
-- [ ] Fabricar y probar la primera placa
-- [ ] Variante de Meshtastic (base: [`xiao_nrf54l15`](https://github.com/meshtastic/firmware/tree/develop/variants/nrf54l15/xiao_nrf54l15))
-- [ ] Adaptar el cargador a los pines de esta placa
+- [x] Variante de [Meshtastic y Jentastic](firmware/) para esta placa: compila
+- [x] Cargador de arranque con los pines de esta placa: compila
+- [ ] Fabricar y probar la primera placa, y el firmware en ella
+- [ ] Portar OxiMesh ([plan](firmware/oximesh-plan.md))
 - [ ] Firmware del STM32C071
 
 ## 📁 Carpetas
@@ -148,11 +149,12 @@ stm32c071/   Variante con STM32 (rev C.2)
   ├─ easyeda/       Archivo para importar en EasyEDA Pro
   ├─ docs/          Imágenes
   └─ tools/         Scripts que generan el esquema y la placa
+firmware/    Parches de Meshtastic, Jentastic y el cargador de arranque
 ```
 
 ## 📄 Licencia
 
-Copyright © 2026 sqtactical. Este diseño se publica bajo la licencia [CERN-OHL-S-2.0](LICENSE).
+Copyright © 2026 sqtactical. Este diseño se publica bajo la licencia [CERN-OHL-S-2.0](LICENSE). Los parches de `firmware/` siguen la [licencia de cada proyecto](firmware/README.md#licencia).
 
 Puedes usarlo, fabricarlo, modificarlo y venderlo. Si distribuyes placas o una versión modificada, tienes que publicar el diseño completo con la misma licencia y conservar estos avisos. Se ofrece **sin ninguna garantía**.
 

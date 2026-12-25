@@ -8,6 +8,7 @@ This is rev C (STM32, sunken USB-C and a flat bottom side) with the **Meshtastic
 
 - **Module**: E73-2G4M54LP(15) (PCB antenna) or E73-2G4M08S1FX (IPEX connector). Same 40 pads.
 - **Status**: designed and checked with ERC/DRC. **Not built or tested.**
+- **nRF firmware**: the [Meshtastic and Jentastic](../firmware/README.en.md) variant builds, untested.
 - **The STM32 firmware is missing.** Without it there is no serial port and no programming over USB; the nRF can only be flashed with an external probe.
 
 ## Pinout (USB at the top, component side)

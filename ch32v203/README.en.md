@@ -9,7 +9,7 @@
 - **Module**: E73-2G4M54LP(15) (PCB antenna) or E73-2G4M08S1FX (IPEX connector). Same 40 pads.
 - **USB**: CH32V203G6U6. The nRF54L15 has no USB; this chip acts as serial port and SWD programmer (CMSIS-DAP).
 - **Sunken USB-C**, module on the opposite edge and no components on the bottom side.
-- **Status**: designed and checked with ERC/DRC. **Not built or tested. The Meshtastic variant for this board still has to be written.**
+- **Status**: designed and checked with ERC/DRC. **Not built or tested.** The [firmware](../firmware/README.en.md) builds, also untested.
 
 ## Pinout (USB at the top, component side)
 
@@ -44,23 +44,9 @@ Internal: LED on P2.00 (active high), console and DFU to the CH32 on P1.04 (nRF 
 
 ## Meshtastic firmware
 
-nRF54L15 support is in the `develop` branch of [meshtastic/firmware](https://github.com/meshtastic/firmware/tree/develop/variants/nrf54l15), not in `master` (checked on 25 December 2026). There is no variant for this board.
+This board has its own Meshtastic and Jentastic variant, `promicro_nrf54l15_ch32v203`. It builds, but it is **untested**. The patches and steps are in [firmware](../firmware/README.en.md).
 
-The best starting point is [`xiao_nrf54l15`](https://github.com/meshtastic/firmware/tree/develop/variants/nrf54l15/xiao_nrf54l15):
-
-| Signal | XIAO + LR2021 | This board |
-|---|---|---|
-| SCK / MOSI / MISO | P2.01 / P2.02 / P2.04 | same |
-| CS | P1.07 | P1.10 |
-| BUSY | P1.05 | P1.12 |
-| IRQ | P1.04 (radio DIO8) | P1.09 |
-| Radio reset | P1.06 | P2.07 |
-| Console TX / RX | P1.09 / P1.08 | P1.04 / P1.14 |
-| I2C SDA / SCL | P1.10 / P1.11 | P0.03 / P0.04 |
-
-- XIAO binaries **will not work as they are**: change those pins and rebuild.
-- `xiao_nrf54l15` is for the SX1262 and `xiao_nrf54l15_lr2021` for the LR2021 radio. Choose the one that matches yours.
-- The bootloader also needs this board's console pins.
+Binaries for other nRF54L15 boards, such as the XIAO, **will not work**: the radio, console and I2C pins differ.
 
 ## Programming
 
@@ -69,10 +55,10 @@ The best starting point is [`xiao_nrf54l15`](https://github.com/meshtastic/firmw
 **2. nRF54L15, first time.** Once the CH32 is flashed, over the same USB port with pyOCD:
 
 ```powershell
-pyocd load -t nrf54l --erase chip bootloader.hex
+pyocd load -t nrf54l --erase chip firmware.hex
 ```
 
-Then load the SoftDevice with `--erase sector`. pyOCD has an open issue about loading on the nRF54L ([#1985](https://github.com/pyocd/pyOCD/issues/1985)): if it fails, use an external probe on the `DIO` and `CLK` pads.
+`firmware.hex` is the file produced by the [build](../firmware/README.en.md#build) and includes everything. pyOCD has an open issue about loading on the nRF54L ([#1985](https://github.com/pyocd/pyOCD/issues/1985)): if it fails, use an external probe on the `DIO` and `CLK` pads.
 
 **3. Updates.** Over serial (DFU) or Bluetooth, with the [Meshtastic bootloader](https://github.com/meshtastic/nRF54_Bootloader).
 

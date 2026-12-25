@@ -1,0 +1,136 @@
+diff --git a/src/boards/promicro_nrf54l15_ch32v203/board.cmake b/src/boards/promicro_nrf54l15_ch32v203/board.cmake
+new file mode 100644
+index 0000000..85aa4d7
+--- /dev/null
++++ b/src/boards/promicro_nrf54l15_ch32v203/board.cmake
+@@ -0,0 +1 @@
++set(MCU_VARIANT nrf54l15)
+diff --git a/src/boards/promicro_nrf54l15_ch32v203/board.h b/src/boards/promicro_nrf54l15_ch32v203/board.h
+new file mode 100644
+index 0000000..7228a2a
+--- /dev/null
++++ b/src/boards/promicro_nrf54l15_ch32v203/board.h
+@@ -0,0 +1,33 @@
++#ifndef _PROMICRO_NRF54L15_CH32V203
++#define _PROMICRO_NRF54L15_CH32V203
++
++#include "nrf_gpio.h"
++
++// User LED P2.00 (active high)
++#define LEDS_NUMBER           1
++#define LED_PRIMARY_PIN       NRF_GPIO_PIN_MAP(2, 0)
++#define LED_STATE_ON          1
++
++#define NEOPIXELS_NUMBER      0
++
++// User button P0.01 (pin 100): held at reset -> serial DFU
++#define BUTTONS_NUMBER        1
++#define BUTTON_1              NRF_GPIO_PIN_MAP(0, 1)
++#define BUTTON_DFU            BUTTON_1
++#define BUTTON_PULL           NRF_GPIO_PIN_PULLUP
++
++// CH32V203 USB bridge on UARTE20 (P1 pins)
++#define BOARD_UARTE_INSTANCE   NRF_UARTE20
++#define BOARD_UARTE_IRQHandler SERIAL20_IRQHandler
++#define TX_PIN_NUMBER         NRF_GPIO_PIN_MAP(1, 4)
++#define RX_PIN_NUMBER         NRF_GPIO_PIN_MAP(1, 14)
++#define CTS_PIN_NUMBER        0xFFFFFFFF
++#define RTS_PIN_NUMBER        0xFFFFFFFF
++
++//--------------------------------------------------------------------+
++// BLE OTA
++//--------------------------------------------------------------------+
++#define BLEDIS_MANUFACTURER   "sqtactical"
++#define BLEDIS_MODEL          "PM-nRF54L15"
++
++#endif // _PROMICRO_NRF54L15_CH32V203
+diff --git a/src/boards/promicro_nrf54l15_ch32v203/pinconfig.c b/src/boards/promicro_nrf54l15_ch32v203/pinconfig.c
+new file mode 100644
+index 0000000..f08ef89
+--- /dev/null
++++ b/src/boards/promicro_nrf54l15_ch32v203/pinconfig.c
+@@ -0,0 +1,16 @@
++#include "boards.h"
++
++__attribute__((used, section(".bootloaderConfig")))
++const uint32_t bootloaderConfig[] =
++{
++  /* CF2 START */
++  0x1e9e10f1, 0x20227a79,                       // magic
++  3, 100,                                       // used entries, total entries
++
++  204, 0x180000,                                // FLASH_BYTES = 0x180000 (1.5 MB)
++  205, 0x40000,                                 // RAM_BYTES = 0x40000 (256 KB)
++  210, 0x20,                                    // PINS_PORT_SIZE = PA_32
++
++  0, 0, 0, 0, 0, 0, 0, 0
++  /* CF2 END */
++};
+diff --git a/src/boards/promicro_nrf54l15_stm32c071/board.cmake b/src/boards/promicro_nrf54l15_stm32c071/board.cmake
+new file mode 100644
+index 0000000..85aa4d7
+--- /dev/null
++++ b/src/boards/promicro_nrf54l15_stm32c071/board.cmake
+@@ -0,0 +1 @@
++set(MCU_VARIANT nrf54l15)
+diff --git a/src/boards/promicro_nrf54l15_stm32c071/board.h b/src/boards/promicro_nrf54l15_stm32c071/board.h
+new file mode 100644
+index 0000000..d3cb0ad
+--- /dev/null
++++ b/src/boards/promicro_nrf54l15_stm32c071/board.h
+@@ -0,0 +1,33 @@
++#ifndef _PROMICRO_NRF54L15_STM32C071
++#define _PROMICRO_NRF54L15_STM32C071
++
++#include "nrf_gpio.h"
++
++// User LED P2.00 (active high)
++#define LEDS_NUMBER           1
++#define LED_PRIMARY_PIN       NRF_GPIO_PIN_MAP(2, 0)
++#define LED_STATE_ON          1
++
++#define NEOPIXELS_NUMBER      0
++
++// User button P0.01 (pin 100): held at reset -> serial DFU
++#define BUTTONS_NUMBER        1
++#define BUTTON_1              NRF_GPIO_PIN_MAP(0, 1)
++#define BUTTON_DFU            BUTTON_1
++#define BUTTON_PULL           NRF_GPIO_PIN_PULLUP
++
++// STM32C071 USB bridge on UARTE20 (P1 pins)
++#define BOARD_UARTE_INSTANCE   NRF_UARTE20
++#define BOARD_UARTE_IRQHandler SERIAL20_IRQHandler
++#define TX_PIN_NUMBER         NRF_GPIO_PIN_MAP(1, 12)
++#define RX_PIN_NUMBER         NRF_GPIO_PIN_MAP(1, 11)
++#define CTS_PIN_NUMBER        0xFFFFFFFF
++#define RTS_PIN_NUMBER        0xFFFFFFFF
++
++//--------------------------------------------------------------------+
++// BLE OTA
++//--------------------------------------------------------------------+
++#define BLEDIS_MANUFACTURER   "sqtactical"
++#define BLEDIS_MODEL          "PM-nRF54L15"
++
++#endif // _PROMICRO_NRF54L15_STM32C071
+diff --git a/src/boards/promicro_nrf54l15_stm32c071/pinconfig.c b/src/boards/promicro_nrf54l15_stm32c071/pinconfig.c
+new file mode 100644
+index 0000000..f08ef89
+--- /dev/null
++++ b/src/boards/promicro_nrf54l15_stm32c071/pinconfig.c
+@@ -0,0 +1,16 @@
++#include "boards.h"
++
++__attribute__((used, section(".bootloaderConfig")))
++const uint32_t bootloaderConfig[] =
++{
++  /* CF2 START */
++  0x1e9e10f1, 0x20227a79,                       // magic
++  3, 100,                                       // used entries, total entries
++
++  204, 0x180000,                                // FLASH_BYTES = 0x180000 (1.5 MB)
++  205, 0x40000,                                 // RAM_BYTES = 0x40000 (256 KB)
++  210, 0x20,                                    // PINS_PORT_SIZE = PA_32
++
++  0, 0, 0, 0, 0, 0, 0, 0
++  /* CF2 END */
++};

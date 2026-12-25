@@ -8,6 +8,7 @@ Es la rev C (STM32, USB-C empotrado y cara inferior plana) con el **pinout de Me
 
 - **Módulo**: E73-2G4M54LP(15) (antena PCB) o E73-2G4M08S1FX (conector IPEX). Mismos 40 pads.
 - **Estado**: diseñada y revisada con ERC/DRC. **No fabricada ni probada.**
+- **Firmware del nRF**: la variante de [Meshtastic y Jentastic](../firmware/README.md) compila, sin probar.
 - **Falta el firmware del STM32.** Sin él no hay puerto serie ni programación por USB; el nRF solo se puede grabar con una sonda externa.
 
 ## Pinout (USB arriba, componentes a la vista)
