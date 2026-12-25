@@ -109,4 +109,4 @@ powershell -ExecutionPolicy Bypass -File tools\export.ps1
 
 ## EasyEDA
 
-EasyEDA cannot read KiCad 10 files. Import `easyeda/importar-en-easyeda.zip` (KiCad 9 format) and check that the LCSC part numbers match `fabricacion/BOM.csv`.
+EasyEDA cannot read KiCad 10 files. Import `easyeda/importar-en-easyeda.zip` (KiCad 9 format) and check that the LCSC part numbers match `fabricacion/BOM.csv`. EasyEDA drops some of them on import. It also draws silkscreen text smaller: increase its size by 30%.

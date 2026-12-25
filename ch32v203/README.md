@@ -108,4 +108,4 @@ powershell -ExecutionPolicy Bypass -File tools\export.ps1
 `build_pcb.ps1` borra y rehace el `.kicad_pcb`: no lo ejecutes si has editado la placa a mano. Para rehacer la placa con las pistas ya guardadas en `tools/route_out.json`, usa `tools\build_sch.ps1` y después `tools\check.ps1`.
 ## EasyEDA
 
-EasyEDA no lee KiCad 10. Importa `easyeda/importar-en-easyeda.zip` (formato KiCad 9) y comprueba que las referencias LCSC coinciden con `fabricacion/BOM.csv`.
+EasyEDA no lee KiCad 10. Importa `easyeda/importar-en-easyeda.zip` (formato KiCad 9) y comprueba que las referencias LCSC coinciden con `fabricacion/BOM.csv`. EasyEDA pierde algunas al importar. También dibuja los textos de la serigrafía más pequeños: aumenta su tamaño un 30 %.
