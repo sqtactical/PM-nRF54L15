@@ -1,0 +1,13 @@
+# KiCad
+*.kicad_prl
+*.lck
+*-backups/
+
+# Los regeneran los scripts
+**/fabricacion/gerbers/
+**/tools/netlist.xml
+**/tools/route_in.json
+**/tools/route_state_*.json
+**/tools/__pycache__/
+**/docs/top.png
+**/docs/bottom.png

@@ -1,0 +1,146 @@
+<div align="center">
+
+# 📡 PM‑nRF54L15
+
+**Un Pro Micro nRF52840, pero con nRF54L15.**<br>
+Placa compatible pin a pin para nodos Meshtastic, con USB‑C, carga LiPo y programador integrado.
+
+![Estado](https://img.shields.io/badge/estado-sin%20fabricar%20ni%20probar-orange)
+![Meshtastic](https://img.shields.io/badge/Meshtastic-variante%20pendiente-lightgrey)
+![KiCad](https://img.shields.io/badge/KiCad-10-314CB0?logo=kicad&logoColor=white)
+![PCB](https://img.shields.io/badge/PCB-4%20capas%20·%2018×33%20mm-2ea44f)
+
+<img src="docs/hero.png" alt="Render de la placa PM-nRF54L15 vista por los dos extremos" width="100%">
+
+[Variantes](#-elige-variante) · [Pinout](#-pinout) · [Fabricarla](#-fabricarla) · [Grabarla](#-grabarla) · [Qué falta](#-qué-falta)
+
+</div>
+
+> [!WARNING]
+> Es un diseño **sin fabricar ni probar**. Los esquemas y las placas pasan ERC y DRC sin errores, pero nadie ha montado una todavía. Si pides placas, empieza por pocas.
+
+## ✨ Qué ofrece
+
+- 🔌 **Mismo hueco que el Pro Micro nRF52840** (nice!nano, SuperMini): filas a 15,24 mm y las funciones de la variante `nrf52_promicro_diy_tcxo`, la de las placas [fakeTec](https://github.com/sqtactical/FakeTec_2.4G).
+- 🧠 **nRF54L15** en un módulo Ebyte E73, con conector IPEX o con antena integrada.
+- ⚡ **USB‑C empotrado** en la placa, como en los Pro Micro.
+- 🔋 **Carga LiPo** a 100 mA, o a unos 300 mA uniendo un puente.
+- 🛠️ **Pensada para grabarse por USB**: un segundo chip hace de programador SWD y de puerto serie.
+- 📏 **Cara inferior plana**, sin componentes.
+
+## 🔀 Elige variante
+
+<img src="docs/variantes.png" alt="Las dos variantes, CH32V203 y STM32C071" width="100%">
+
+El nRF54L15 no tiene USB, así que hace falta un segundo chip. Eso es lo que cambia entre las dos:
+
+| | ⭐ [**CH32V203**](ch32v203/) | [**STM32C071**](stm32c071/) |
+|---|---|---|
+| Firmware del chip USB | **Ya existe**: [DAPLink](https://github.com/XIVN1987/DAPLink) | Hay que escribirlo |
+| Precio del chip¹ | **0,72 $** | 2,91 $ |
+| Con batería | **Apagado y aislado del nRF** | Encendido: su firmware debe dormirlo |
+| Lectura de batería | Divisor de la placa base (pin 031) | Pin 031 y divisor propio en la placa |
+| Piezas a montar | 30 | **29** |
+| Primera grabación del chip USB | Puente `BOOT` + USB | USB directo, con la memoria vacía |
+
+¹ Precio unitario en JLCPCB el 25/12/2026.
+
+**Si dudas, usa la CH32V203.** La STM32C071 tiene sentido si prefieres escribir tu propio firmware para el chip USB.
+
+## 📌 Pinout
+
+<img src="ch32v203/docs/pinout.png" alt="Pinout de la variante CH32V203" width="100%">
+
+El recuadro de color es el nombre en el Pro Micro nRF52840 (`006` = P0.06, `104` = P1.04). Debajo de cada función está el pin real del nRF54L15.
+
+Por fuera las dos variantes son iguales. Por dentro cambian estos pines, así que **cada una necesita su propia compilación**:
+
+| Señal | CH32V203 | STM32C071 |
+|---|---|---|
+| Batería (pin 031) | P1.13 / AIN6 | P1.14 / AIN7 |
+| BUSY (pin 029) | P1.12 | P1.13 |
+| Consola, TX del nRF | P1.04 | P1.12 |
+| Consola, RX del nRF | P1.14 | P1.11 |
+
+<details>
+<summary><b>Diferencias con un Pro Micro nRF52840</b></summary>
+
+- Faltan los 3 pads centrales (101, 102 y 107): ahí va el módulo. Afecta a la pantalla E‑ink y al encoder de algunas placas.
+- VCC está siempre encendido. En el original se puede cortar con P0.13.
+- RAW admite 5,5 V como máximo, y ningún pin de señal admite 5 V.
+
+</details>
+
+## 🧩 Cómo funciona
+
+```mermaid
+flowchart LR
+    USB[USB-C] --> CHIP["Chip USB<br>CH32V203 o STM32C071"]
+    CHIP -- SWD --> NRF[nRF54L15]
+    CHIP -- Serie --> NRF
+    USB --> CHG[Cargador MCP73831] --> BAT[(LiPo)]
+    USB --> REG[Regulador 3,3 V]
+    BAT --> REG --> NRF
+    NRF -- SPI --> RADIO[Radio LoRa]
+    NRF --> GPS[GPS, I2C y botón]
+```
+
+## 🏭 Fabricarla
+
+Cada variante tiene su carpeta `fabricacion/`:
+
+| Archivo | Para qué |
+|---|---|
+| `gerbers.zip` | La placa: 4 capas, 1,6 mm |
+| `BOM.csv` y `CPL.csv` | El montaje, con referencias LCSC |
+| `esquema.pdf` | Ver el esquema sin KiCad |
+
+¿Usas EasyEDA Pro? Importa `easyeda/importar-en-easyeda.zip` como proyecto de KiCad.
+
+> [!IMPORTANT]
+> - El módulo E73 hay que reservarlo antes en JLCPCB con «Pre-order».
+> - Revisa las rotaciones en la previsualización del montaje.
+> - Imprime la placa a escala 1:1 y compárala con tu módulo y tu Pro Micro.
+> - El plano del conector USB recomienda placa de 0,8 mm; aquí se usa 1,6 mm. Pide una muestra.
+
+## 💾 Grabarla
+
+Con la variante CH32V203:
+
+1. **Chip USB, una sola vez.** Une el puente `BOOT`, conecta el USB y graba [DAPLink](https://github.com/XIVN1987/DAPLink) con WCHISPTool.
+2. **nRF54L15 virgen.** Por el mismo USB, con [pyOCD](https://github.com/pyocd/pyOCD), se graba el [cargador de Meshtastic](https://github.com/meshtastic/nRF54_Bootloader).
+3. **A partir de ahí**, por puerto serie o Bluetooth.
+
+Los pasos completos y los riesgos conocidos están en el [README de la variante](ch32v203/README.md#programación).
+
+## 🚧 Qué falta
+
+- [x] Esquema y placa de las dos variantes
+- [x] Gerbers, BOM y CPL
+- [ ] Fabricar y probar la primera placa
+- [ ] Variante de Meshtastic (base: [`xiao_nrf54l15`](https://github.com/meshtastic/firmware/tree/develop/variants/nrf54l15/xiao_nrf54l15))
+- [ ] Adaptar el cargador a los pines de esta placa
+- [ ] Firmware del STM32C071
+
+## 📁 Carpetas
+
+```text
+ch32v203/    Variante recomendada
+stm32c071/   Variante con STM32
+  ├─ hardware/      Proyecto de KiCad 10
+  ├─ fabricacion/   Gerbers, BOM, CPL y esquema en PDF
+  ├─ easyeda/       Archivo para importar en EasyEDA Pro
+  ├─ docs/          Imágenes
+  └─ tools/         Scripts que generan el esquema y la placa
+```
+
+<sub>Los renders usan modelos simplificados del módulo, del conector USB y de algunos chips. El color negro es solo una propuesta. Proyecto independiente, sin relación con Meshtastic, Nordic ni Ebyte.</sub>
+
+---
+
+<details>
+<summary>🇬🇧 <b>In English</b></summary>
+
+A drop-in replacement for the Pro Micro nRF52840 (nice!nano / SuperMini) built around an Ebyte E73 nRF54L15 module, meant for Meshtastic DIY nodes. USB-C, LiPo charging and an on-board SWD programmer. Two variants: **CH32V203** (recommended, DAPLink firmware already exists) and **STM32C071** (USB chip firmware not written). **Not manufactured or tested yet**, and the Meshtastic variant still has to be written.
+
+</details>

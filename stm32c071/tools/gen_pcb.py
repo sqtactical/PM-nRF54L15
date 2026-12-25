@@ -1,0 +1,109 @@
+"""PCB: 'place' coloca y exporta geometria; 'finish' importa pistas y rellena zonas."""
+import sys, os, json, uuid
+import xml.etree.ElementTree as ET
+import pcbnew
+from pcbnew import FromMM, ToMM, VECTOR2I
+from design import *
+HERE = os.path.dirname(os.path.abspath(__file__))
+W, H = 18.0, 33.0
+OX, OY = 100.0, 60.0   # esquina de la placa en la hoja
+PCB = os.path.join(ROOT, NAME + ".kicad_pcb")
+JS = os.path.join(HERE, "route_in.json"); JO = os.path.join(HERE, "route_out.json")
+def P(x, y): return VECTOR2I(FromMM(OX + x), FromMM(OY + y))
+
+def text(b, s, x, y, layer, size=0.8, rot=0, th=0.13):
+    t = pcbnew.PCB_TEXT(b); t.SetText(s); t.SetPosition(P(x, y)); t.SetLayer(layer)
+    t.SetTextSize(VECTOR2I(FromMM(size), FromMM(size))); t.SetTextThickness(FromMM(th))
+    t.SetTextAngleDegrees(rot); t.SetMirrored(layer == pcbnew.B_SilkS); b.Add(t)
+
+def poly(pad, layer):
+    ps = pcbnew.SHAPE_POLY_SET(); pad.TransformShapeToPolygon(ps, layer, 0, FromMM(0.005), pcbnew.ERROR_OUTSIDE)
+    o = ps.Outline(0)
+    return [[round(ToMM(o.CPoint(i).x) - OX, 4), round(ToMM(o.CPoint(i).y) - OY, 4)] for i in range(o.PointCount())]
+
+THERMAL = [("U4", dx, dy) for dx in (-0.5, 0.5) for dy in (-0.35, 0.35)]
+
+def place():
+    if os.path.exists(PCB): os.remove(PCB)   # lo regenera este mismo script
+    b = pcbnew.CreateEmptyBoard(); b.SetCopperLayerCount(4)
+    ds = b.GetDesignSettings(); ds.SetBoardThickness(FromMM(1.6))
+    b.SetLayerName(pcbnew.In1_Cu, "GND.Cu"); b.SetLayerName(pcbnew.In2_Cu, "3V3.Cu")
+    root = ET.parse(os.path.join(HERE, "netlist.xml")).getroot()
+    nets = {}; pinnet = {}
+    for n in root.find("nets"):
+        name = n.get("name")
+        if name.startswith("unconnected-("): name = name.replace("/", "{slash}")
+        ni = pcbnew.NETINFO_ITEM(b, name); b.Add(ni); nets[name] = ni
+        for nd in n.findall("node"): pinnet[(nd.get("ref"), nd.get("pin"))] = name
+    comps = {c.get("ref"): c for c in root.find("components")}
+    for c in COMPS:
+        lib, fpn = c["fp"].split(":")
+        path = os.path.join(ROOT, LIB + ".pretty") if lib == LIB else os.path.join(KFP, lib + ".pretty")
+        fp = pcbnew.FootprintLoad(path, fpn); fp.SetFPID(pcbnew.LIB_ID(lib, fpn))
+        x, y, rot, side = c["pcb"]; b.Add(fp)
+        fp.SetReference(c["ref"]); fp.SetValue(c["val"]); fp.SetPosition(P(x, y))
+        if side == "B": fp.Flip(fp.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
+        fp.SetOrientationDegrees(rot)
+        ts = comps[c["ref"]].find("tstamps").text.split()[0]
+        fp.SetPath(pcbnew.KIID_PATH("/" + ts)); fp.SetSheetname("/"); fp.SetSheetfile(NAME + ".kicad_sch")
+        for fld in ((("MPN", c["mpn"]),) if c["mpn"] else ()) + ((("Supplier", "LCSC"), ("Supplier Part", LCSC[c["ref"]])) if c["ref"] in LCSC else ()):
+            fp.SetField(*fld); f = fp.GetField(fld[0]); f.SetVisible(False); f.SetLayer(pcbnew.B_Fab if side == "B" else pcbnew.F_Fab)
+        r = fp.Reference(); r.SetLayer(pcbnew.B_Fab if side == "B" else pcbnew.F_Fab)
+        r.SetTextSize(VECTOR2I(FromMM(0.7), FromMM(0.7))); r.SetTextThickness(FromMM(0.1))
+        fp.Value().SetVisible(False)
+        for p in fp.Pads():
+            nn = pinnet.get((c["ref"], p.GetNumber()))
+            if nn and not (EASY and nn.startswith("unconnected-")): p.SetNet(nets[nn])
+    # contorno con muesca para el USB y alivios de fresa en las esquinas
+    xl, xr, yb, r = 9 - 4.65, 9 + 4.65, 1.6 + 4.5, 0.45
+    for a_, b_ in (((xl, 0), (0, 0)), ((0, 0), (0, H)), ((0, H), (W, H)), ((W, H), (W, 0)), ((W, 0), (xr, 0)), ((xr, 0), (xr, yb)), ((xr - 2 * r, yb), (xl + 2 * r, yb)), ((xl, yb), (xl, 0))):
+        e = pcbnew.PCB_SHAPE(b); e.SetShape(pcbnew.SHAPE_T_SEGMENT); e.SetStart(P(*a_)); e.SetEnd(P(*b_)); e.SetLayer(pcbnew.Edge_Cuts); e.SetWidth(FromMM(0.1)); b.Add(e)
+    for x0 in (xl, xr - 2 * r):
+        e = pcbnew.PCB_SHAPE(b); e.SetShape(pcbnew.SHAPE_T_ARC); e.SetArcGeometry(P(x0, yb), P(x0 + r, yb + r), P(x0 + 2 * r, yb)); e.SetLayer(pcbnew.Edge_Cuts); e.SetWidth(FromMM(0.1)); b.Add(e)
+    import math
+    ear = lambda cx: [[cx - r * math.cos(t * math.pi / 8), yb + r * math.sin(t * math.pi / 8)] for t in range(9)]
+    notch = [[xl, -1]] + ear(xl + r) + ear(xr - r) + [[xr, -1]]
+    for n, (nm, _) in HDR.items():
+        s = nm.split("/")[0]; s = s[1:] if s[0] == "D" else s
+        s = {"1": "TX1", "0": "RX0"}.get(s, s)
+        y, sz = 3.79 + 2.54 * ((n - 1) % 12), 0.7
+        if n in (1, 2, 13, 14): s = {1: "006", 2: "008", 13: "RAW", 14: "G"}[n]; sz = 0.7   # esquivan los anclajes del USB
+        if n in (3, 15): sz = 0.7; s = "G" if n == 3 else s
+        y = {1: 3.7, 13: 3.7, 2: 7.3, 14: 7.0, 3: 8.87}.get(n, y)
+        text(b, s, 2.78 if n <= 12 else 15.22, y, pcbnew.B_SilkS, sz, 90, 0.13 if sz == 0.8 else 0.11)
+    text(b, "300mA", 5.3, 19.5, pcbnew.B_SilkS, 0.7, 0, 0.11)
+    text(b, "PM-nRF54L15", 9, 29.4, pcbnew.B_SilkS, 0.9); text(b, "rev D  VCC=3V3", 9, 31.2, pcbnew.B_SilkS, 0.9)
+    for ly in (pcbnew.F_SilkS, pcbnew.B_SilkS): text(b, "B+", 16.62, 2.52, ly, 0.7, 0, 0.11); text(b, "B-", 1.38, 2.52, ly, 0.7, 0, 0.11)
+    for s, x, y in (("DIO", 4.8, 23.1), ("CLK", 6.9, 23.1), ("SD", 8.6, 21.5), ("BT", 10.7, 21.5), ("RS", 12.8, 21.5)): text(b, s, x, y, pcbnew.B_SilkS, 0.7, 0, 0.11)
+    text(b, "nRF", 5.85, 24.2, pcbnew.B_SilkS, 0.7, 0, 0.11); text(b, "STM", 10.7, 22.6, pcbnew.B_SilkS, 0.7, 0, 0.11)
+    pcbnew.SaveBoard(PCB, b, True)
+    pads = []; fps = []
+    for fp in b.GetFootprints():
+        for p in fp.Pads():
+            th = p.GetAttribute() in (pcbnew.PAD_ATTRIB_PTH, pcbnew.PAD_ATTRIB_NPTH)
+            pos = p.GetPosition(); lays = [i for i, l in ((0, pcbnew.F_Cu), (1, pcbnew.B_Cu)) if p.IsOnLayer(l)]
+            pads.append(dict(ref=fp.GetReference(), num=p.GetNumber(), net=p.GetNetname(), layers=[0, 1] if th else lays, th=th,
+                             npth=p.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH, x=ToMM(pos.x) - OX, y=ToMM(pos.y) - OY, poly=poly(p, pcbnew.B_Cu if lays == [1] else pcbnew.F_Cu)))
+    for ref, dx, dy in THERMAL:   # vias termicas en los pads expuestos (cara inferior)
+        c = next(c for c in COMPS if c["ref"] == ref); x, y = c["pcb"][0] + dx, c["pcb"][1] + dy
+        pads.append(dict(ref=ref + "tv", num="", net="GND", layers=[0, 1], th=True, npth=False, x=x, y=y, poly=[[x + 0.25 * math.cos(t * math.pi / 8), y + 0.25 * math.sin(t * math.pi / 8)] for t in range(16)]))
+    json.dump(dict(W=W, H=H, pads=pads, keepout=[0, 60, 1, 61], notch=notch), open(JS, "w"))
+    print("pads", len(pads), "nets", len(nets))
+
+def zone(b, layer, net, prio=0):
+    z = pcbnew.ZONE(b); z.SetLayer(layer); z.SetNet(b.FindNet(net)); z.SetAssignedPriority(prio)
+    o = z.Outline(); o.NewOutline()
+    for x, y in ((0.25, 0.25), (W - 0.25, 0.25), (W - 0.25, H - 0.25), (0.25, H - 0.25)): o.Append(P(x, y))
+    z.SetLocalClearance(FromMM(0.15)); z.SetMinThickness(FromMM(0.15)); z.SetThermalReliefGap(FromMM(0.2)); z.SetThermalReliefSpokeWidth(FromMM(0.25))
+    z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS); b.Add(z)
+
+def finish():
+    b = pcbnew.LoadBoard(PCB); r = json.load(open(JO)); lay = [pcbnew.F_Cu, pcbnew.B_Cu]
+    for t in r["tracks"]:
+        k = pcbnew.PCB_TRACK(b); k.SetStart(P(t["x1"], t["y1"])); k.SetEnd(P(t["x2"], t["y2"])); k.SetWidth(FromMM(t["w"])); k.SetLayer(lay[t["l"]]); k.SetNet(b.FindNet(t["net"])); b.Add(k)
+    tv = [dict(x=c["pcb"][0] + dx, y=c["pcb"][1] + dy, net="GND") for ref, dx, dy in THERMAL for c in COMPS if c["ref"] == ref]
+    for v in r["vias"] + tv:
+        k = pcbnew.PCB_VIA(b); k.SetPosition(P(v["x"], v["y"])); k.SetWidth(FromMM(0.5)); k.SetDrill(FromMM(0.3)); k.SetNet(b.FindNet(v["net"])); b.Add(k)
+    zone(b, pcbnew.F_Cu, "GND"); zone(b, pcbnew.In1_Cu, "GND"); zone(b, pcbnew.In2_Cu, "+3V3"); zone(b, pcbnew.B_Cu, "GND")
+    pcbnew.ZONE_FILLER(b).Fill(b.Zones()); pcbnew.SaveBoard(PCB, b, True); print("pistas", len(r["tracks"]), "vias", len(r["vias"]))
+{"place": place, "finish": finish}[sys.argv[1]]()
