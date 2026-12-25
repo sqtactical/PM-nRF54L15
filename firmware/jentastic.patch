@@ -3562,10 +3562,10 @@ index 0000000..6d1545c
 +};
 diff --git a/variants/nrf54l15/promicro_nrf54l15/platformio.ini b/variants/nrf54l15/promicro_nrf54l15/platformio.ini
 new file mode 100644
-index 0000000..a907c02
+index 0000000..d7f6fd7
 --- /dev/null
 +++ b/variants/nrf54l15/promicro_nrf54l15/platformio.ini
-@@ -0,0 +1,35 @@
+@@ -0,0 +1,48 @@
 +; PM-nRF54L15: Pro Micro nRF52840 drop-in with an Ebyte E73 nRF54L15 module
 +; https://github.com/sqtactical/PM-nRF54L15
 +[promicro_nrf54l15_base]
@@ -3601,12 +3601,25 @@ index 0000000..a907c02
 +extends = promicro_nrf54l15_base
 +build_flags = ${promicro_nrf54l15_base.build_flags}
 +  -DPM_NRF54L15_STM32C071
++
++# Rev G: the CH32V203 board with an Ebyte E80-900M2212S (LR2021) soldered underneath
++[env:promicro_nrf54l15_e80]
++custom_meshtastic_hw_model = 255
++custom_meshtastic_hw_model_slug = PROMICRO_NRF54L15_E80
++custom_meshtastic_architecture = nrf54l15
++custom_meshtastic_actively_supported = false
++custom_meshtastic_support_level = 3
++custom_meshtastic_display_name = PM-nRF54L15 rev G (E80 LR2021)
++extends = promicro_nrf54l15_base
++build_flags = ${promicro_nrf54l15_base.build_flags}
++  -DPM_NRF54L15_CH32V203
++  -DPM_NRF54L15_E80
 diff --git a/variants/nrf54l15/promicro_nrf54l15/rfswitch.h b/variants/nrf54l15/promicro_nrf54l15/rfswitch.h
 new file mode 100644
-index 0000000..9e68b17
+index 0000000..28f1f7d
 --- /dev/null
 +++ b/variants/nrf54l15/promicro_nrf54l15/rfswitch.h
-@@ -0,0 +1,102 @@
+@@ -0,0 +1,122 @@
 +#pragma once
 +#include "RadioLib.h"
 +
@@ -3694,6 +3707,25 @@ index 0000000..9e68b17
 +// DIO7 -> not connected (no GNSS on LR2021)
 +// DIO8 -> RF front-end power enable
 +#ifdef USE_LR2021
++#ifdef PM_NRF54L15_E80
++// Ebyte E80-900M2212S. DIO5 and DIO6 stay inside the module and are not routed on the board.
++// Same matrix as jentastic's cutretech-esp32s3-e80-lr2021, taken from the vendor SDK. Ebyte's manual
++// documents no switch at all; if the module has none, these two lines drive nothing.
++static const uint32_t lr20x0_rfswitch_dio_pins[] = {RADIOLIB_LR2021_DIO5, RADIOLIB_LR2021_DIO6, RADIOLIB_NC, RADIOLIB_NC,
++                                                    RADIOLIB_NC};
++
++static const Module::RfSwitchMode_t lr20x0_rfswitch_table[] = {
++    // clang-format off
++    // mode               DIO5  DIO6
++    {LR20x0::MODE_STBY,   {LOW,  LOW}},
++    {LR20x0::MODE_RX,     {HIGH, HIGH}},
++    {LR20x0::MODE_TX,     {LOW,  HIGH}},
++    {LR20x0::MODE_RX_HF,  {LOW,  HIGH}},
++    {LR20x0::MODE_TX_HF,  {HIGH, HIGH}},
++    END_OF_MODE_TABLE,
++    // clang-format on
++};
++#else
 +static const uint32_t lr20x0_rfswitch_dio_pins[] = {RADIOLIB_LR2021_DIO5, RADIOLIB_LR2021_DIO6, RADIOLIB_LR2021_DIO7,
 +                                                    RADIOLIB_LR2021_DIO8, RADIOLIB_NC};
 +
@@ -3708,13 +3740,14 @@ index 0000000..9e68b17
 +    END_OF_MODE_TABLE,
 +    // clang-format on
 +};
++#endif // PM_NRF54L15_E80
 +#endif
 diff --git a/variants/nrf54l15/promicro_nrf54l15/use_board_bootloader.py b/variants/nrf54l15/promicro_nrf54l15/use_board_bootloader.py
 new file mode 100644
-index 0000000..1d1e0e9
+index 0000000..8c1a82a
 --- /dev/null
 +++ b/variants/nrf54l15/promicro_nrf54l15/use_board_bootloader.py
-@@ -0,0 +1,20 @@
+@@ -0,0 +1,21 @@
 +#!/usr/bin/env python3
 +# trunk-ignore-all(ruff/F821)
 +# trunk-ignore-all(flake8/F821): For SConstruct imports
@@ -3726,7 +3759,8 @@ index 0000000..1d1e0e9
 +
 +Import("env")
 +
-+name = env["PIOENV"] + "_bootloader.hex"
++# Rev G has the USB chip and button of the CH32V203 board, so it shares its bootloader
++name = env["PIOENV"].replace("_e80", "_ch32v203") + "_bootloader.hex"
 +path = os.path.join(
 +    env.subst("$PROJECT_DIR"), "variants", "nrf54l15", "promicro_nrf54l15", "bootloader", name
 +)
@@ -3776,10 +3810,10 @@ index 0000000..4bccdc0
 +}
 diff --git a/variants/nrf54l15/promicro_nrf54l15/variant.h b/variants/nrf54l15/promicro_nrf54l15/variant.h
 new file mode 100644
-index 0000000..0c570fa
+index 0000000..3ffba71
 --- /dev/null
 +++ b/variants/nrf54l15/promicro_nrf54l15/variant.h
-@@ -0,0 +1,175 @@
+@@ -0,0 +1,190 @@
 +#pragma once
 +
 +/*
@@ -3789,6 +3823,7 @@ index 0000000..0c570fa
 + * The header follows the nrf52_promicro_diy_tcxo pinout, so the same carrier boards and radio
 + * modules fit. Two boards exist, with a different USB chip and a few different internal pins:
 + * PM_NRF54L15_CH32V203 and PM_NRF54L15_STM32C071.
++ * PM_NRF54L15_E80 (rev G) adds to the first one an Ebyte E80 LR2021 module soldered underneath, on the same pins.
 + *
 + * Arduino pin = physical GPIO: P0.n = n, P1.n = 32 + n, P2.n = 64 + n.
 + *
@@ -3890,20 +3925,26 @@ index 0000000..0c570fa
 +// Battery. The ADC range is the platform default, 0..3.6 V
 +#define BATTERY_SENSE_RESOLUTION_BITS 12
 +#ifdef PM_NRF54L15_CH32V203
-+#define BATTERY_PIN (32 + 13) // P1.13, pin 031: the divider is on the carrier board
-+#define ADC_MULTIPLIER 1.73   // as nrf52_promicro_diy_tcxo
++#define BATTERY_PIN (32 + 13) // P1.13
++#ifdef PM_NRF54L15_E80
++#define ADC_MULTIPLIER 2.0 // on-board 1:2 divider
++#else
++#define ADC_MULTIPLIER 1.73 // pin 031, divider on the carrier board: as nrf52_promicro_diy_tcxo
++#endif
 +#else
 +#define BATTERY_PIN (32 + 4) // P1.04, on-board 1:2 divider
 +#define ADC_MULTIPLIER 2.0
 +#endif
 +
-+// Radio: the driver is picked at boot, as in nrf52_promicro_diy_tcxo
++// Radio: the driver is picked at boot, as in nrf52_promicro_diy_tcxo. Rev G only has the LR2021
++#define USE_LR2021
++#ifndef PM_NRF54L15_E80
 +#define USE_LLCC68
 +#define USE_SX1262
 +#define USE_SX1268
 +#define USE_RF95
 +#define USE_LR1121
-+#define USE_LR2021
++#endif
 +
 +#define LORA_SCK PIN_SPI_SCK
 +#define LORA_MISO PIN_SPI_MISO
@@ -3911,13 +3952,16 @@ index 0000000..0c570fa
 +#define LORA_CS (32 + 10)   // P1.10
 +#define LORA_IRQ (32 + 9)   // P1.09
 +#define LORA_RESET (64 + 7) // P2.07
-+#define LORA_RXEN (64 + 3)  // P2.03
++#ifndef PM_NRF54L15_E80
++#define LORA_RXEN (64 + 3) // P2.03
++#endif
 +#ifdef PM_NRF54L15_CH32V203
 +#define LORA_BUSY (32 + 12) // P1.12
 +#else
 +#define LORA_BUSY (32 + 13) // P1.13
 +#endif
 +
++#ifndef PM_NRF54L15_E80
 +// RFM95/SX127x
 +#define LORA_DIO0 LORA_BUSY
 +#define LORA_DIO1 LORA_IRQ
@@ -3945,13 +3989,18 @@ index 0000000..0c570fa
 +#define LR1121_SPI_MISO_PIN LORA_MISO
 +#define LR11X0_DIO3_TCXO_VOLTAGE 1.8
 +#define LR11X0_DIO_AS_RF_SWITCH
++#endif // PM_NRF54L15_E80
 +
 +// LR2021, PA table in pa_table.h
 +#define LR2021_IRQ_PIN LORA_IRQ
 +#define LR2021_NRESET_PIN LORA_RESET
 +#define LR2021_BUSY_PIN LORA_BUSY
 +#define LR2021_SPI_NSS_PIN LORA_CS
++#ifdef PM_NRF54L15_E80
++#define LR2021_DIO3_TCXO_VOLTAGE 2.2 // as Ebyte's demo
++#else
 +#define LR2021_DIO3_TCXO_VOLTAGE 1.8
++#endif
 +#define LR2021_DIO_AS_RF_SWITCH
 +#define LR2021_IRQ_DIO_NUM 9
 +#define LR2021_CUSTOM_PA_TABLE

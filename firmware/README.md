@@ -19,6 +19,7 @@ Cada placa necesita su compilación, porque cambian la consola, BUSY y la bater�
 |---|---|---|
 | Rev D, CH32V203 | nRF54L15 | `promicro_nrf54l15_ch32v203` |
 | Rev C.2, STM32C071 | nRF54L15 | `promicro_nrf54l15_stm32c071` |
+| Rev G, nodo con E80 LR2021 | nRF54L15 | `promicro_nrf54l15_e80` |
 | Rev E, módulo Minew | nRF54LM20A | `promicro_nrf54lm20a_module` |
 | Rev F, chip desnudo | nRF54LM20A | `promicro_nrf54lm20a_chip` |
 
@@ -56,7 +57,7 @@ Para Jentastic cambia el repositorio, la rama, el commit y el parche.
 
 ## Qué incluye
 
-- Los pines y las radios de `nrf52_promicro_diy_tcxo`: SX1262, SX1268, LLCC68, RF95, LR1121 y LR2021, detectadas al arrancar.
+- Los pines y las radios de `nrf52_promicro_diy_tcxo`: SX1262, SX1268, LLCC68, RF95, LR1121 y LR2021, detectadas al arrancar. La rev G solo lleva LR2021.
 - GPS en su propio puerto serie. La consola USB y los pines 006/008 quedan libres para lo suyo.
 - En Jentastic, además, la causa de reinicio, la identificación del chip y el comando `FS` adaptados a los dos chips.
 
@@ -65,6 +66,7 @@ Para Jentastic cambia el repositorio, la rama, el commit y el parche.
 - En el nRF54L15 usa el oscilador RC de 32 kHz, como el Pro Micro original. Gasta algo más que un cristal.
 - En el nRF54L15 el botón se lee por sondeo: el núcleo Arduino solo tiene interrupciones en el puerto P1.
 - En la CH32V203, la batería se lee por el pin 031 y necesita el divisor de la placa base.
+- En la rev G, la tabla del conmutador de antena del E80 viene de Jentastic y está sin confirmar: el manual de Ebyte no la da.
 - La copia «Oxi Backup» de Jentastic no está disponible en ninguno de los dos chips.
 - El [firmware del STM32C071](../stm32c071/firmware/README.md), el chip USB de esa placa, tampoco se ha probado en hardware.
 

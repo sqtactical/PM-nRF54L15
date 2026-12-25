@@ -19,6 +19,7 @@ Each board needs its own build, because the console, BUSY and battery pins diffe
 |---|---|---|
 | Rev D, CH32V203 | nRF54L15 | `promicro_nrf54l15_ch32v203` |
 | Rev C.2, STM32C071 | nRF54L15 | `promicro_nrf54l15_stm32c071` |
+| Rev G, node with E80 LR2021 | nRF54L15 | `promicro_nrf54l15_e80` |
 | Rev E, Minew module | nRF54LM20A | `promicro_nrf54lm20a_module` |
 | Rev F, bare chip | nRF54LM20A | `promicro_nrf54lm20a_chip` |
 
@@ -56,7 +57,7 @@ For Jentastic, change the repository, branch, commit and patch.
 
 ## What it includes
 
-- The pins and radios of `nrf52_promicro_diy_tcxo`: SX1262, SX1268, LLCC68, RF95, LR1121 and LR2021, detected at boot.
+- The pins and radios of `nrf52_promicro_diy_tcxo`: SX1262, SX1268, LLCC68, RF95, LR1121 and LR2021, detected at boot. Rev G only has the LR2021.
 - GPS on its own serial port, so the USB console and pins 006/008 keep theirs.
 - In Jentastic, also the reset reason, chip identification and `FS` command adapted to both chips.
 
@@ -65,6 +66,7 @@ For Jentastic, change the repository, branch, commit and patch.
 - On the nRF54L15 it uses the 32 kHz RC oscillator, like the original Pro Micro. It draws slightly more than a crystal.
 - On the nRF54L15 the button is polled: the Arduino core only has interrupts on port P1.
 - On the CH32V203, the battery is read on pin 031 and needs the divider on the carrier board.
+- On rev G, the E80 antenna switch table comes from Jentastic and is unconfirmed: Ebyte's manual does not give one.
 - Jentastic's "Oxi Backup" is not available on either chip.
 - The [STM32C071 firmware](../stm32c071/firmware/README.en.md), for that board's USB chip, is also untested on hardware.
 

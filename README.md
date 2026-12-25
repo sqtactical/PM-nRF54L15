@@ -32,7 +32,8 @@ Con nRF54L15 y programador integrado, o con nRF54LM20A y USB nativo.
 - 🔋 **Carga LiPo** a 100 mA, o a unos 470 mA uniendo un puente (baterías de 500 mAh o más y USB de 1 A). También hay [versiones sin cargador](#-elige-variante).
 - 🛠️ **Pensadas para grabarse por USB**: en las del nRF54L15, un segundo chip hace de programador SWD y de puerto serie.
 - 🚀 **[MaxMicro](#-maxmicro-carga-de-hasta-2-a)**: versiones con carga de hasta 2 A.
-- 📏 **Cara inferior plana**, sin componentes, salvo en las MaxMicro.
+- 📻 **[Nodo con LR2021](#-nodo-con-lr2021-radio-incluida)**: con la radio LoRa ya soldada por debajo.
+- 📏 **Cara inferior plana**, sin componentes, salvo en las MaxMicro y en el nodo con LR2021.
 
 ## 🔀 Elige variante
 
@@ -59,6 +60,14 @@ Las mismas placas con un cargador conmutado en la cara inferior: **0,5 A de fáb
 | [**MaxMicro F**](maxmicro-nrf54lm20a-chip/) | [Rev F](nrf54lm20a-chip/) | nRF54LM20A, chip desnudo | 54 |
 
 A cambio, llevan piezas **por las dos caras** y sobresalen entre 1 y 1,5 mm por debajo. A 2 A hacen falta una batería de 2000 mAh o más y un cargador USB de 3 A.
+
+### 📻 Nodo con LR2021: radio incluida
+
+<img src="e80-lr2021/docs/caras.png" alt="Las dos caras de la rev G, con el módulo LR2021 por debajo" width="70%">
+
+La [**rev G**](e80-lr2021/) es la rev D con un módulo **Ebyte E80 (LR2021)** soldado en la cara inferior: 868/915 MHz y 2,4 GHz en 18 × 33 mm. Son 36 piezas y su [firmware](firmware/README.md) compila, sin probar.
+
+**No es compatible con las placas base de Pro Micro**: en vez de agujeros lleva pads arriba para soldar batería, GPS, I2C y botón.
 
 ### 🔌 Con segundo chip USB: nRF54L15
 
@@ -101,7 +110,7 @@ El **nRF54LM20A** (nRF54L20) ya lleva USB, así que no hace falta un segundo chi
 
 El recuadro de color es el nombre en el Pro Micro nRF52840 (`006` = P0.06, `104` = P1.04). Debajo de cada función está el pin real del nRF54L15.
 
-Por fuera todas las variantes son iguales. Los pines internos de las rev E y F están en su propio README. Por dentro, entre las dos del nRF54L15 cambian estos pines, así que **cada una necesita su propia compilación**:
+Por fuera todas las variantes son iguales, salvo el [nodo con LR2021](e80-lr2021/README.md). Los pines internos de las rev E y F están en su propio README. Por dentro, entre las dos del nRF54L15 cambian estos pines, así que **cada una necesita su propia compilación**:
 
 | Señal | CH32V203 | STM32C071 |
 |---|---|---|
@@ -148,7 +157,8 @@ Cada variante tiene su carpeta `fabricacion/`:
 ¿Usas EasyEDA Pro? Importa `easyeda/importar-en-easyeda.zip` como proyecto de KiCad.
 
 > [!IMPORTANT]
-> - Rev D y C.2: el módulo E73 hay que reservarlo antes en JLCPCB con «Pre-order».
+> - Rev D, C.2 y G: el módulo E73 hay que reservarlo antes en JLCPCB con «Pre-order».
+> - Rev G: el E80 no tiene existencias en JLCPCB. Cómpralo aparte y suéldalo tú.
 > - Rev E y F: el módulo Minew o el nRF54LM20A hay que comprarlos aparte y enviarlos al montador.
 > - Rev F: la radio está sin ajustar. Lee su [aviso](nrf54lm20a-chip/README.md) antes de pedirla.
 > - Revisa las rotaciones en la previsualización del montaje.
@@ -171,6 +181,7 @@ La variante STM32C071 se graba igual, pero primero hay que ponerle [su firmware]
 
 - [x] Esquema y placa de las cuatro variantes, con y sin cargador
 - [x] MaxMicro: las cuatro, con cargador de hasta 2 A
+- [x] Rev G, el nodo con LR2021: placa y firmware, que compila
 - [x] Gerbers, BOM y CPL
 - [x] Variante de [Meshtastic y Jentastic](firmware/) para las rev D y C.2: compila
 - [x] Cargador de arranque para las rev D y C.2: compila
@@ -178,6 +189,7 @@ La variante STM32C071 se graba igual, pero primero hay que ponerle [su firmware]
 - [x] Meshtastic, Jentastic y cargador de arranque para las rev E y F: compilan
 - [ ] Fabricar y probar la primera placa, y el firmware en ella
 - [ ] Medir la carga, el calor y el ruido de las MaxMicro
+- [ ] Confirmar el conmutador de antena del E80 en la rev G
 - [ ] Ajustar la RF de la rev F con un analizador
 - [ ] Portar OxiMesh ([plan](firmware/oximesh-plan.md))
 
@@ -190,6 +202,7 @@ nrf54lm20a-chip/   nRF54LM20A desnudo, USB nativo (rev F)
 nrf54lm20a/   nRF54LM20A en módulo Minew, USB nativo (rev E)
 *-sin-cargador/   Las mismas, sin cargador de batería
 maxmicro-*/   Las mismas, con cargador de hasta 2 A por debajo
+e80-lr2021/   Rev D con radio LR2021 por debajo y pads en vez de agujeros (rev G)
   ├─ hardware/      Proyecto de KiCad 10
   ├─ fabricacion/   Gerbers, BOM, CPL y esquema en PDF
   ├─ easyeda/       Archivo para importar en EasyEDA Pro

@@ -32,7 +32,8 @@ With an nRF54L15 and an on-board programmer, or an nRF54LM20A and native USB.
 - 🔋 **LiPo charging** at 100 mA, or about 470 mA by closing a solder jumper (batteries of 500 mAh or more and a 1 A USB port). There are also [versions without a charger](#-pick-a-variant).
 - 🛠️ **Meant to be flashed over USB**: on the nRF54L15 boards, a second chip acts as SWD programmer and serial port.
 - 🚀 **[MaxMicro](#-maxmicro-charging-up-to-2-a)**: versions that charge at up to 2 A.
-- 📏 **Flat bottom side**, with no components, except on the MaxMicro.
+- 📻 **[Node with LR2021](#-node-with-lr2021-radio-included)**: with the LoRa radio already soldered underneath.
+- 📏 **Flat bottom side**, with no components, except on the MaxMicro and the node with LR2021.
 
 ## 🔀 Pick a variant
 
@@ -59,6 +60,14 @@ The same boards with a switching charger on the bottom side: **0.5 A by default,
 | [**MaxMicro F**](maxmicro-nrf54lm20a-chip/README.en.md) | [Rev F](nrf54lm20a-chip/README.en.md) | bare nRF54LM20A | 54 |
 
 In return, they have parts **on both sides** and stick out 1 to 1.5 mm underneath. At 2 A you need a battery of 2000 mAh or more and a 3 A USB charger.
+
+### 📻 Node with LR2021: radio included
+
+<img src="e80-lr2021/docs/caras.png" alt="Both sides of rev G, with the LR2021 module underneath" width="70%">
+
+[**Rev G**](e80-lr2021/README.en.md) is rev D with an **Ebyte E80 (LR2021)** module soldered on the bottom side: 868/915 MHz and 2.4 GHz in 18 × 33 mm. It has 36 parts and its [firmware](firmware/README.en.md) builds, untested.
+
+**It does not fit Pro Micro carrier boards**: instead of holes it has pads on top for soldering the battery, GPS, I2C and button.
 
 ### 🔌 With a second USB chip: nRF54L15
 
@@ -101,7 +110,7 @@ The **nRF54LM20A** (nRF54L20) has USB built in, so no second chip is needed. The
 
 The coloured box is the pin name on the Pro Micro nRF52840 (`006` = P0.06, `104` = P1.04). The actual nRF54L15 pin is shown below each function.
 
-All variants are identical on the outside. The internal pins of rev E and F are in their own READMEs. Inside, these pins differ between the two nRF54L15 ones, so **each one needs its own build**:
+All variants are identical on the outside, except the [node with LR2021](e80-lr2021/README.en.md). The internal pins of rev E and F are in their own READMEs. Inside, these pins differ between the two nRF54L15 ones, so **each one needs its own build**:
 
 | Signal | CH32V203 | STM32C071 |
 |---|---|---|
@@ -148,7 +157,8 @@ Each variant has its own `fabricacion/` folder:
 Using EasyEDA Pro? Import `easyeda/importar-en-easyeda.zip` as a KiCad project.
 
 > [!IMPORTANT]
-> - Rev D and C.2: the E73 module has to be reserved at JLCPCB beforehand with "Pre-order".
+> - Rev D, C.2 and G: the E73 module has to be reserved at JLCPCB beforehand with "Pre-order".
+> - Rev G: JLCPCB has no E80 in stock. Buy it separately and solder it yourself.
 > - Rev E and F: the Minew module or the nRF54LM20A has to be bought separately and sent to the assembler.
 > - Rev F: the radio is not tuned. Read its [warning](nrf54lm20a-chip/README.en.md) before ordering.
 > - Check part rotations in the assembly preview.
@@ -171,6 +181,7 @@ The STM32C071 variant is flashed the same way, but it needs [its firmware](stm32
 
 - [x] Schematic and board for all four variants, with and without charger
 - [x] MaxMicro: all four, with an up to 2 A charger
+- [x] Rev G, the node with LR2021: board and firmware, which builds
 - [x] Gerbers, BOM and CPL
 - [x] [Meshtastic and Jentastic](firmware/README.en.md) variant for rev D and C.2: it builds
 - [x] Bootloader for rev D and C.2: it builds
@@ -178,6 +189,7 @@ The STM32C071 variant is flashed the same way, but it needs [its firmware](stm32
 - [x] Meshtastic, Jentastic and bootloader for rev E and F: they build
 - [ ] Build and test the first board, and the firmware on it
 - [ ] Measure charging, heat and noise on the MaxMicro
+- [ ] Confirm the E80 antenna switch on rev G
 - [ ] Tune the rev F RF network with an analyser
 - [ ] Port OxiMesh ([plan, in Spanish](firmware/oximesh-plan.md))
 
@@ -190,6 +202,7 @@ nrf54lm20a-chip/   Bare nRF54LM20A, native USB (rev F)
 nrf54lm20a/   nRF54LM20A on a Minew module, native USB (rev E)
 *-sin-cargador/   The same boards, without the battery charger
 maxmicro-*/   The same boards, with an up to 2 A charger underneath
+e80-lr2021/   Rev D with an LR2021 radio underneath and pads instead of holes (rev G)
   ├─ hardware/      KiCad 10 project
   ├─ fabricacion/   Gerbers, BOM, CPL and schematic PDF
   ├─ easyeda/       File to import into EasyEDA Pro
