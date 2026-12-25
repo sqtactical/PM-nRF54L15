@@ -27,7 +27,7 @@ Placa compatible pin a pin para nodos Meshtastic, con USB‑C, carga LiPo y prog
 - 🔌 **Mismo hueco que el Pro Micro nRF52840** (nice!nano, SuperMini): filas a 15,24 mm y las funciones de la variante `nrf52_promicro_diy_tcxo`, la de las placas [fakeTec](https://github.com/sqtactical/FakeTec_2.4G).
 - 🧠 **nRF54L15** en un módulo Ebyte E73, con conector IPEX o con antena integrada.
 - ⚡ **USB‑C empotrado** en la placa, como en los Pro Micro.
-- 🔋 **Carga LiPo** a 100 mA, o a unos 300 mA uniendo un puente.
+- 🔋 **Carga LiPo** a 100 mA, o a unos 300 mA uniendo un puente. También hay [versiones sin cargador](#-sin-cargador-de-batería).
 - 🛠️ **Pensada para grabarse por USB**: un segundo chip hace de programador SWD y de puerto serie.
 - 📏 **Cara inferior plana**, sin componentes.
 
@@ -50,6 +50,17 @@ El nRF54L15 no tiene USB, así que hace falta un segundo chip. Eso es lo que cam
 ¹ Precio unitario en JLCPCB el 25/12/2026.
 
 **Si dudas, usa la CH32V203.** La STM32C071 tiene sentido si prefieres escribir tu propio firmware para el chip USB.
+
+### 🔋 Sin cargador de batería
+
+Si no vas a cargar la batería desde la placa, cada variante tiene una versión sin esa parte, con los mismos pines y el mismo firmware:
+
+| | [**CH32V203 sin cargador**](ch32v203-sin-cargador/) | [**STM32C071 sin cargador**](stm32c071-sin-cargador/) |
+|---|---|---|
+| Revisión | D-NC | C.2-NC |
+| Piezas a montar | 24 en vez de 30 | 23 en vez de 29 |
+
+B+ y B- siguen alimentando la placa, pero **el USB no carga la batería**.
 
 ## 📌 Pinout
 
@@ -131,6 +142,7 @@ Los pasos completos y los riesgos conocidos están en el [README de la variante]
 ```text
 ch32v203/    Variante recomendada (rev D)
 stm32c071/   Variante con STM32 (rev C.2)
+*-sin-cargador/   Las mismas, sin cargador de batería
   ├─ hardware/      Proyecto de KiCad 10
   ├─ fabricacion/   Gerbers, BOM, CPL y esquema en PDF
   ├─ easyeda/       Archivo para importar en EasyEDA Pro

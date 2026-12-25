@@ -1,0 +1,32 @@
+[← Volver al inicio](../README.md) · [🇬🇧 English](README.en.md)
+
+# PM-nRF54L15 · CH32V203 sin cargador (rev D-NC)
+
+![Las dos caras de la placa](docs/caras.png)
+
+Es la [variante CH32V203](../ch32v203/README.md) **sin el cargador de batería**, para nodos que se alimentan por USB o RAW, o que cargan la batería por fuera. Se montan 24 piezas en vez de 30.
+
+- **Igual que la original**: pines, pistas de señal, chip USB y firmware. Vale la misma compilación.
+- **Fuera**: el cargador MCP73831 (U4), sus resistencias (R5, R10), el LED de carga (LED2, R7), C4 y el puente `300mA` (JP1).
+- **Estado**: pasa ERC y DRC sin errores. **No fabricada ni probada.**
+
+## Alimentación
+
+- **USB**: 5 V por el conector USB-C.
+- **RAW**: 5,5 V como máximo.
+- **Batería**: B+ y B- siguen ahí y alimentan la placa a través de un diodo, pero **el USB no la carga**. Usa una LiPo de una celda con protección y cárgala por separado.
+
+> [!WARNING]
+> No hay protección contra polaridad inversa ni corte por batería baja en la placa.
+
+## Archivos
+
+- `fabricacion/`: gerbers, BOM, CPL y esquema en PDF.
+- `easyeda/importar-en-easyeda.zip`: para EasyEDA Pro.
+- `hardware/`: proyecto de KiCad 10.
+
+El pinout, la programación y las [comprobaciones antes de pedir](../ch32v203/README.md#comprobar-antes-de-pedir) son los de la [placa original](../ch32v203/README.md).
+
+## Regenerar
+
+Ejecuta `tools\build_sch.ps1` y después `tools\check.ps1`. Las pistas de `tools/route_out.json` son las de la original, sin las que iban al cargador (`tools/podar.py`).

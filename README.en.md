@@ -27,7 +27,7 @@ Pin-compatible board for Meshtastic nodes, with USB‑C, LiPo charging and an on
 - 🔌 **Same footprint as the Pro Micro nRF52840** (nice!nano, SuperMini): rows 15.24 mm apart and the pin functions of the `nrf52_promicro_diy_tcxo` variant, the one used by [fakeTec](https://github.com/sqtactical/FakeTec_2.4G) boards.
 - 🧠 **nRF54L15** in an Ebyte E73 module, with an IPEX connector or a built-in antenna.
 - ⚡ **USB‑C sunk into the board**, as on the Pro Micro.
-- 🔋 **LiPo charging** at 100 mA, or about 300 mA by closing a solder jumper.
+- 🔋 **LiPo charging** at 100 mA, or about 300 mA by closing a solder jumper. There are also [versions without a charger](#-without-the-battery-charger).
 - 🛠️ **Meant to be flashed over USB**: a second chip acts as SWD programmer and serial port.
 - 📏 **Flat bottom side**, with no components.
 
@@ -50,6 +50,17 @@ The nRF54L15 has no USB, so it needs a second chip. That chip is what differs be
 ¹ Unit price at JLCPCB on 25 December 2026.
 
 **If in doubt, use the CH32V203.** The STM32C071 makes sense if you would rather write your own firmware for the USB chip.
+
+### 🔋 Without the battery charger
+
+If you won't charge the battery from the board, each variant has a version without that part, with the same pins and the same firmware:
+
+| | [**CH32V203 without charger**](ch32v203-sin-cargador/README.en.md) | [**STM32C071 without charger**](stm32c071-sin-cargador/README.en.md) |
+|---|---|---|
+| Revision | D-NC | C.2-NC |
+| Parts to assemble | 24 instead of 30 | 23 instead of 29 |
+
+B+ and B- still power the board, but **USB does not charge the battery**.
 
 ## 📌 Pinout
 
@@ -131,6 +142,7 @@ The full steps and known risks are in the [variant's README](ch32v203/README.en.
 ```text
 ch32v203/    Recommended variant (rev D)
 stm32c071/   STM32 variant (rev C.2)
+*-sin-cargador/   The same boards, without the battery charger
   ├─ hardware/      KiCad 10 project
   ├─ fabricacion/   Gerbers, BOM, CPL and schematic PDF
   ├─ easyeda/       File to import into EasyEDA Pro

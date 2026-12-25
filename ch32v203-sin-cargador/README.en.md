@@ -1,0 +1,32 @@
+[← Back to start](../README.en.md) · [🇪🇸 Español](README.md)
+
+# PM-nRF54L15 · CH32V203 without charger (rev D-NC)
+
+![Both sides of the board](docs/caras.png)
+
+This is the [CH32V203 variant](../ch32v203/README.en.md) **without the battery charger**, for nodes powered over USB or RAW, or whose battery is charged elsewhere. It has 24 parts to assemble instead of 30.
+
+- **Same as the original**: pins, signal routing, USB chip and firmware. The same build works.
+- **Removed**: the MCP73831 charger (U4), its resistors (R5, R10), the charge LED (LED2, R7), C4 and the `300mA` jumper (JP1).
+- **Status**: passes ERC and DRC with no errors. **Not built or tested.**
+
+## Power
+
+- **USB**: 5 V from the USB-C connector.
+- **RAW**: 5.5 V at most.
+- **Battery**: B+ and B- are still there and power the board through a diode, but **USB does not charge it**. Use a protected single-cell LiPo and charge it separately.
+
+> [!WARNING]
+> The board has no reverse polarity protection and no low-battery cut-off.
+
+## Files
+
+- `fabricacion/`: gerbers, BOM, CPL and schematic PDF.
+- `easyeda/importar-en-easyeda.zip`: for EasyEDA Pro.
+- `hardware/`: KiCad 10 project.
+
+The pinout, programming steps and [checks before ordering](../ch32v203/README.en.md#check-before-ordering) are those of the [original board](../ch32v203/README.en.md).
+
+## Regenerate
+
+Run `tools\build_sch.ps1` and then `tools\check.ps1`. The tracks in `tools/route_out.json` are the original ones, minus those that went to the charger (`tools/podar.py`).
