@@ -64,14 +64,17 @@ B+ y B- siguen alimentando la placa, pero **el USB no carga la batería**.
 
 ### 🆕 Con USB nativo: nRF54LM20A
 
-La [**rev E**](nrf54lm20a/) cambia el módulo Ebyte por un Minew ME54BS13 con **nRF54LM20A** (nRF54L20). El chip ya lleva USB, así que no hace falta el segundo. Hay versión [sin cargador](nrf54lm20a-sin-cargador/) (rev E-NC).
+El **nRF54LM20A** (nRF54L20) ya lleva USB, así que no hace falta un segundo chip. Hay dos placas:
 
-| | Rev E | Rev E-NC |
+| | [**Rev F, chip desnudo**](nrf54lm20a-chip/) | [**Rev E, con módulo**](nrf54lm20a/) |
 |---|---|---|
-| Piezas a montar | 27 | 21 |
-| Primera grabación | Con sonda SWD externa | Con sonda SWD externa |
+| Qué lleva | nRF54LM20A-QGAA, antena cerámica o IPEX | Módulo Minew ME54BS13 |
+| Radio Bluetooth | **Sin ajustar**: hay que medirla | La del módulo |
+| Tamaño | 18 × 33 mm | La antena sobresale 4,2 mm |
+| Piezas a montar | 48 | 27 |
+| Sin cargador | [Rev F-NC](nrf54lm20a-chip-sin-cargador/), 42 piezas | [Rev E-NC](nrf54lm20a-sin-cargador/), 21 piezas |
 
-**Aún no tiene firmware**, y el módulo hay que comprárselo a Minew. Si quieres algo más avanzado hoy, elige una de las otras.
+**Ninguna tiene firmware todavía**, y la primera grabación necesita una sonda SWD externa. Si quieres algo más avanzado hoy, elige una de las del nRF54L15.
 
 ## 📌 Pinout
 
@@ -147,8 +150,9 @@ Los pasos completos y los riesgos conocidos están en el [README de la variante]
 - [x] Cargador de arranque con los pines de esta placa: compila
 - [x] [Firmware del STM32C071](stm32c071/firmware/README.md): pasa las pruebas en un simulador
 - [ ] Fabricar y probar la primera placa, y el firmware en ella
-- [x] Esquema y placa de la rev E (nRF54LM20A)
-- [ ] Firmware y cargador de arranque para la rev E
+- [x] Esquema y placa de las rev E y F (nRF54LM20A)
+- [ ] Firmware y cargador de arranque para las rev E y F
+- [ ] Ajustar la RF de la rev F con un analizador
 - [ ] Portar OxiMesh ([plan](firmware/oximesh-plan.md))
 
 ## 📁 Carpetas
@@ -156,7 +160,8 @@ Los pasos completos y los riesgos conocidos están en el [README de la variante]
 ```text
 ch32v203/    Variante recomendada (rev D)
 stm32c071/   Variante con STM32 (rev C.2)
-nrf54lm20a/   Variante con USB nativo (rev E)
+nrf54lm20a-chip/   nRF54LM20A desnudo, USB nativo (rev F)
+nrf54lm20a/   nRF54LM20A en módulo Minew, USB nativo (rev E)
 *-sin-cargador/   Las mismas, sin cargador de batería
   ├─ hardware/      Proyecto de KiCad 10
   ├─ fabricacion/   Gerbers, BOM, CPL y esquema en PDF

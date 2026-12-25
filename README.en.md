@@ -64,14 +64,17 @@ B+ and B- still power the board, but **USB does not charge the battery**.
 
 ### 🆕 With native USB: nRF54LM20A
 
-[**Rev E**](nrf54lm20a/README.en.md) replaces the Ebyte module with a Minew ME54BS13 carrying the **nRF54LM20A** (nRF54L20). The chip has USB built in, so the second one is not needed. There is a version [without a charger](nrf54lm20a-sin-cargador/README.en.md) (rev E-NC).
+The **nRF54LM20A** (nRF54L20) has USB built in, so no second chip is needed. There are two boards:
 
-| | Rev E | Rev E-NC |
+| | [**Rev F, bare chip**](nrf54lm20a-chip/README.en.md) | [**Rev E, with a module**](nrf54lm20a/README.en.md) |
 |---|---|---|
-| Parts to assemble | 27 | 21 |
-| First flash | With an external SWD probe | With an external SWD probe |
+| What it carries | nRF54LM20A-QGAA, ceramic antenna or IPEX | Minew ME54BS13 module |
+| Bluetooth radio | **Not tuned**: it has to be measured | The module's |
+| Size | 18 × 33 mm | The antenna sticks out 4.2 mm |
+| Parts to assemble | 48 | 27 |
+| Without charger | [Rev F-NC](nrf54lm20a-chip-sin-cargador/README.en.md), 42 parts | [Rev E-NC](nrf54lm20a-sin-cargador/README.en.md), 21 parts |
 
-**It has no firmware yet**, and the module has to be bought from Minew. If you want something further along today, pick one of the others.
+**Neither has firmware yet**, and the first flash needs an external SWD probe. If you want something further along today, pick one of the nRF54L15 boards.
 
 ## 📌 Pinout
 
@@ -147,8 +150,9 @@ The full steps and known risks are in the [variant's README](ch32v203/README.en.
 - [x] Bootloader with this board's pins: it builds
 - [x] [STM32C071 firmware](stm32c071/firmware/README.en.md): passes its tests in a simulator
 - [ ] Build and test the first board, and the firmware on it
-- [x] Schematic and board for rev E (nRF54LM20A)
-- [ ] Firmware and bootloader for rev E
+- [x] Schematic and board for rev E and F (nRF54LM20A)
+- [ ] Firmware and bootloader for rev E and F
+- [ ] Tune the rev F RF network with an analyser
 - [ ] Port OxiMesh ([plan, in Spanish](firmware/oximesh-plan.md))
 
 ## 📁 Folders
@@ -156,7 +160,8 @@ The full steps and known risks are in the [variant's README](ch32v203/README.en.
 ```text
 ch32v203/    Recommended variant (rev D)
 stm32c071/   STM32 variant (rev C.2)
-nrf54lm20a/   Native USB variant (rev E)
+nrf54lm20a-chip/   Bare nRF54LM20A, native USB (rev F)
+nrf54lm20a/   nRF54LM20A on a Minew module, native USB (rev E)
 *-sin-cargador/   The same boards, without the battery charger
   ├─ hardware/      KiCad 10 project
   ├─ fabricacion/   Gerbers, BOM, CPL and schematic PDF
