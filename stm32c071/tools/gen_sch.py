@@ -55,7 +55,7 @@ for n, (x, y) in pads.items():
     sx, sy = (0.95, 0.95) if n >= 37 else (1, 1) if corner else (1, 0.6) if abs(x) == 5.15 else (0.6, 1)
     f += f'\t(pad "{n}" smd roundrect (at {x} {y}) (size {sx} {sy}) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio {0 if n == 1 else 0.2}))\n'
 f += rect(-6, -11.2, 6, 6, "F.Fab", 0.1) + line(-6, -6, 6, -6, "F.Fab", 0.1) + rect(-6, -11.2, 6, 6, "F.CrtYd", 0.05)
-for a in ((-6, -5.75, -6, 6.1), (6, -5.75, 6, 6.1), (-6, 6.1, 6, 6.1)): f += line(*a, "F.SilkS", 0.12)
+for a in ((-6, -2.3, -6, 6.1), (6, -2.3, 6, 6.1), (-6, 6.1, 6, 6.1)): f += line(*a, "F.SilkS", 0.12)
 f += '\t(fp_circle (center -6.35 -5.15) (end -6.25 -5.15) (stroke (width 0.2) (type solid)) (fill yes) (layer "F.SilkS"))\n'
 f += ('\t(zone (net 0) (net_name "") (layers "*.Cu") (name "ANTENA") (hatch edge 0.5) (connect_pads (clearance 0)) (min_thickness 0.25)\n'
       '\t\t(keepout (tracks not_allowed) (vias not_allowed) (pads allowed) (copperpour not_allowed) (footprints allowed))\n'

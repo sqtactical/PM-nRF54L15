@@ -16,11 +16,24 @@ def text(b, s, x, y, layer, size=0.8, rot=0, th=0.13):
     t.SetTextSize(VECTOR2I(FromMM(size), FromMM(size))); t.SetTextThickness(FromMM(th))
     t.SetTextAngleDegrees(rot); t.SetMirrored(layer == pcbnew.B_SilkS); b.Add(t)
 
+def plate(b, s, x0, y0, x1, y1, size, layer):
+    """Recuadro blanco con el texto en hueco. Se hace con poligonos para que tambien lo lea EasyEDA."""
+    t = pcbnew.PCB_TEXT(b); t.SetText(s); t.SetPosition(P((x0 + x1) / 2, (y0 + y1) / 2)); t.SetLayer(layer)
+    t.SetTextSize(VECTOR2I(FromMM(size), FromMM(size))); t.SetTextThickness(FromMM(0.2)); t.SetMirrored(layer == pcbnew.B_SilkS)
+    tx = pcbnew.SHAPE_POLY_SET(); t.TransformTextToPolySet(tx, 0, FromMM(0.005), pcbnew.ERROR_INSIDE); tx.Simplify()
+    ps = pcbnew.SHAPE_POLY_SET(); ps.NewOutline()
+    for p in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)): ps.Append(P(*p))
+    ps.BooleanSubtract(tx); ps.Fracture()
+    for i in range(ps.OutlineCount()):
+        one = pcbnew.SHAPE_POLY_SET(); one.AddOutline(ps.Outline(i))
+        g = pcbnew.PCB_SHAPE(b); g.SetShape(pcbnew.SHAPE_T_POLY); g.SetPolyShape(one); g.SetLayer(layer); g.SetFilled(True); g.SetWidth(0); b.Add(g)
+
 def poly(pad, layer):
     ps = pcbnew.SHAPE_POLY_SET(); pad.TransformShapeToPolygon(ps, layer, 0, FromMM(0.005), pcbnew.ERROR_OUTSIDE)
     o = ps.Outline(0)
     return [[round(ToMM(o.CPoint(i).x) - OX, 4), round(ToMM(o.CPoint(i).y) - OY, 4)] for i in range(o.PointCount())]
 
+FX = {5: -0.2, 7: -0.15, 11: -0.2, 14: 0.24, 15: 0.24, 18: 0.24, 23: 0.2}; STRAIGHT = (6, 7, 8)   # etiquetas que esquivan componentes
 THERMAL = [("U4", dx, dy) for dx in (-0.5, 0.5) for dy in (-0.35, 0.35)] + [("U2", dx, dy) for dx in (-0.7, 0.7) for dy in (-0.7, 0.7)]
 
 def place():
@@ -63,17 +76,19 @@ def place():
     import math
     ear = lambda cx: [[cx - r * math.cos(t * math.pi / 8), yb + r * math.sin(t * math.pi / 8)] for t in range(9)]
     notch = [[xl, -1]] + ear(xl + r) + ear(xr - r) + [[xr, -1]]
+    # serigrafia al estilo del Pro Micro nRF52840: arriba, nombre bajo cada pin; abajo, a 45 grados
+    FS, BS = pcbnew.F_SilkS, pcbnew.B_SilkS
     for n, (nm, _) in HDR.items():
-        s = nm.split("/")[0]; s = s[1:] if s[0] == "D" else s
-        s = {"1": "TX1", "0": "RX0"}.get(s, s)
-        y, sz = 3.79 + 2.54 * ((n - 1) % 12), 0.7
-        if n in (1, 2, 13, 14): s = {1: "006", 2: "008", 13: "RAW", 14: "G"}[n]; sz = 0.7   # esquivan los anclajes del USB
-        if n in (3, 15): sz = 0.7; s = "G" if n == 3 else s
-        y = {1: 3.7, 13: 3.7, 2: 7.3, 14: 7.0, 3: 8.87}.get(n, y)
-        text(b, s, 2.78 if n <= 12 else 15.22, y, pcbnew.B_SilkS, sz, 90, 0.13 if sz == 0.8 else 0.11)
-    text(b, "300mA", 5.3, 19.5, pcbnew.B_SilkS, 0.7, 0, 0.11)
-    text(b, "PM-nRF54L15", 9, 29.4, pcbnew.B_SilkS, 0.9); text(b, "rev D  VCC=3V3", 9, 31.2, pcbnew.B_SilkS, 0.9)
-    for ly in (pcbnew.F_SilkS, pcbnew.B_SilkS): text(b, "B+", 16.62, 2.52, ly, 0.7, 0, 0.11); text(b, "B-", 1.38, 2.52, ly, 0.7, 0, 0.11)
+        s = nm.split("/")[0]; i = (n - 1) % 12; y = 3.79 + 2.54 * i; left = n <= 12; m = 1 if left else -1; xc = 1.38 if left else 16.62
+        if i < 11: text(b, s, xc + FX.get(n, 0), y + 1.27, FS, 0.7, 0, 0.12)
+        else: text(b, s, 2.66 if left else 15.35, y - (0.1 if left else 1.25), FS, 0.7, 90, 0.12)   # bajo el ultimo pin no hay sitio
+        if i < 2: text(b, s, xc, y + 1.27, BS, 0.7, 0, 0.12)      # junto a los anclajes del USB
+        elif n in STRAIGHT: text(b, s, 9 - m * 6.22, y, BS, 0.7, 90, 0.12)
+        else: text(b, s, 9 - m * 5.6, y - (0.3 if i == 11 else 0), BS, 0.75, -45 * m, 0.13)
+    plate(b, "ProMicro", 5, 10.6, 13, 12.75, 1.02, BS); plate(b, "nRF54L15", 5, 12.9, 13, 15.05, 1.02, BS)
+    text(b, "300mA", 5.3, 19.5, BS, 0.7, 0, 0.11)
+    text(b, "rev D", 9, 28.6, BS, 0.9); text(b, "VCC = 3.3V", 9, 30.2, BS, 0.8)
+    for ly in (FS, BS): text(b, "B+", 16.62, 2.52, ly, 0.7, 0, 0.12); text(b, "B-", 1.38, 2.52, ly, 0.7, 0, 0.12)
     for s, x, y in (("DIO", 4.8, 23.1), ("CLK", 6.9, 23.1), ("BOOT", 10.9, 21.55)): text(b, s, x, y, pcbnew.B_SilkS, 0.7, 0, 0.11)
     text(b, "nRF", 5.85, 24.2, pcbnew.B_SilkS, 0.7, 0, 0.11)
     pcbnew.SaveBoard(PCB, b, True)
