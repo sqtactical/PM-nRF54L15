@@ -27,6 +27,7 @@ En la rev G v1.0 vale lo mismo: el pad `RAW` no es para la batería.
 | `-NC` | Sin cargador de batería |
 | `-5V` | El pin RAW saca 5 V. Sin esto, RAW es la batería |
 | `-2L` | Placa de 2 capas en vez de 4 |
+| `-ECO` | Pensada para el montaje económico de JLCPCB. Solo existe la [C.2-ECO](stm32c071-economica/), siempre de 2 capas |
 | `v2.0` | La versión |
 
 En la versión, el **primer número** sube cuando cambia lo que hace algún pin: no des por hecho que puedes sustituir una por otra. El **segundo** sube con arreglos que no cambian los pines.
@@ -63,6 +64,10 @@ Al perder las dos capas interiores, la masa queda cortada por las pistas. Puede 
 La D y la G no caben en 2 capas con las piezas donde están. En la F y las MaxMicro no se ha intentado: necesitan las capas interiores para la antena o para la corriente de carga.
 
 ## Cambios
+
+### C.2-ECO v1.0 (sin fabricar ni probar)
+
+Placa nueva: la C.2 en 2 capas, con piezas básicas y USB apoyado encima. Su RAW es la batería. Su v1.0 **no tiene** el fallo de las demás v1.0.
 
 ### v2.1, solo MaxMicro (sin fabricar ni probar)
 

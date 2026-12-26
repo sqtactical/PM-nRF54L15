@@ -27,6 +27,7 @@ The same goes for rev G v1.0: its `RAW` pad is not for the battery.
 | `-NC` | No battery charger |
 | `-5V` | The RAW pin outputs 5 V. Without this, RAW is the battery |
 | `-2L` | 2-layer board instead of 4 |
+| `-ECO` | Made for JLCPCB's economic assembly. Only the [C.2-ECO](stm32c071-economica/README.en.md) exists, always with 2 layers |
 | `v2.0` | The version |
 
 In the version, the **first number** goes up when the job of any pin changes: do not assume you can swap one for the other. The **second** goes up with fixes that leave the pins alone.
@@ -63,6 +64,10 @@ Without the two inner layers, the tracks cut the ground plane into pieces. There
 D and G do not fit on 2 layers with their parts where they are. F and the MaxMicro boards were not attempted: they need the inner layers for the antenna or for the charging current.
 
 ## Changes
+
+### C.2-ECO v1.0 (not built or tested)
+
+New board: C.2 on 2 layers, with basic parts and a USB connector that sits on top. Its RAW is the battery. Its v1.0 does **not** have the fault of the other v1.0 boards.
 
 ### v2.1, MaxMicro only (not built or tested)
 

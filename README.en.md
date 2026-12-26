@@ -31,6 +31,7 @@ They plug in where your Pro Micro nRF52840 used to go.
 |---|---|
 | To replace a Pro Micro nRF52840 with no fuss | ⭐ [**Rev D**](ch32v203/README.en.md) |
 | To charge a large battery faster, at up to 2 A | [**MaxMicro D**](maxmicro-ch32v203/README.en.md) |
+| Cheap JLCPCB assembly, soldering the module myself | [**Rev C.2-ECO**](stm32c071-economica/README.en.md) |
 | A complete node, with the LoRa radio included | [**Rev G**](e80-lr2021/README.en.md). It does not plug into a Pro Micro socket |
 | Native USB, with no second chip | [**Rev E**](nrf54lm20a/README.en.md), with a module, or [**rev F**](nrf54lm20a-chip/README.en.md), with the bare chip |
 
@@ -40,6 +41,7 @@ They plug in where your Pro Micro nRF52840 used to go.
 |---|---|---|---|---|
 | ⭐ [**D**](ch32v203/README.en.md) | nRF54L15, Ebyte E73 module | CH32V203 | 100 or 470 mA | 30 |
 | [**C.2**](stm32c071/README.en.md) | nRF54L15, Ebyte E73 module | STM32C071 | 100 or 470 mA | 29 |
+| [**C.2-ECO**](stm32c071-economica/README.en.md), low cost | nRF54L15, Ebyte E73 module | STM32C071 | 100 or 400 mA | 29 |
 | [**E**](nrf54lm20a/README.en.md) | nRF54LM20A, Minew module | Native | 100 or 470 mA | 27 |
 | [**F**](nrf54lm20a-chip/README.en.md) | nRF54LM20A, bare chip | Native | 100 or 470 mA | 48 |
 | [**G**](e80-lr2021/README.en.md), with LR2021 radio | nRF54L15, Ebyte E73 module | CH32V203 | 100 or 470 mA | 36 |

@@ -31,6 +31,7 @@ Se pinchan donde iba tu Pro Micro nRF52840.
 |---|---|
 | Sustituir un Pro Micro nRF52840 sin complicarme | ⭐ [**Rev D**](ch32v203/) |
 | Cargar una batería grande más rápido, hasta 2 A | [**MaxMicro D**](maxmicro-ch32v203/) |
+| Que el montaje en JLCPCB salga barato y soldar yo el módulo | [**Rev C.2-ECO**](stm32c071-economica/) |
 | Un nodo completo, con la radio LoRa incluida | [**Rev G**](e80-lr2021/). No se pincha en un zócalo de Pro Micro |
 | USB nativo, sin un segundo chip | [**Rev E**](nrf54lm20a/), en módulo, o [**rev F**](nrf54lm20a-chip/), con el chip desnudo |
 
@@ -40,6 +41,7 @@ Se pinchan donde iba tu Pro Micro nRF52840.
 |---|---|---|---|---|
 | ⭐ [**D**](ch32v203/) | nRF54L15, módulo Ebyte E73 | CH32V203 | 100 o 470 mA | 30 |
 | [**C.2**](stm32c071/) | nRF54L15, módulo Ebyte E73 | STM32C071 | 100 o 470 mA | 29 |
+| [**C.2-ECO**](stm32c071-economica/), económica | nRF54L15, módulo Ebyte E73 | STM32C071 | 100 o 400 mA | 29 |
 | [**E**](nrf54lm20a/) | nRF54LM20A, módulo Minew | Nativo | 100 o 470 mA | 27 |
 | [**F**](nrf54lm20a-chip/) | nRF54LM20A, chip desnudo | Nativo | 100 o 470 mA | 48 |
 | [**G**](e80-lr2021/), con radio LR2021 | nRF54L15, módulo Ebyte E73 | CH32V203 | 100 o 470 mA | 36 |
