@@ -27,7 +27,7 @@ En la rev G v1.0 vale lo mismo: el pad `RAW` no es para la batería.
 | `-NC` | Sin cargador de batería |
 | `-5V` | El pin RAW saca 5 V. Sin esto, RAW es la batería |
 | `-2L` | Placa de 2 capas en vez de 4 |
-| `-ECO` | Pensada para el montaje económico de JLCPCB. La [D-ECO](ch32v203-economica/) es de 4 capas, con versión `-2L`, y la [C.2-ECO](stm32c071-economica/), de 2 |
+| `-ECO` | Pensada para el montaje económico de JLCPCB. La [D-ECO](rev-D/D-ECO/) es de 4 capas, con versión `-2L`, y la [C.2-ECO](rev-C.2/C.2-ECO/), de 2 |
 | `v2.0` | La versión |
 
 En la versión, el **primer número** sube cuando cambia lo que hace algún pin: no des por hecho que puedes sustituir una por otra. El **segundo** sube con arreglos que no cambian los pines.
@@ -51,14 +51,14 @@ Las dos llevan las mismas piezas y el mismo firmware. La rev G solo existe con l
 
 Mismas piezas, pines y firmware que la versión normal, en una placa de 2 capas, más barata de fabricar. **Experimentales: sin fabricar ni probar.** No hay `-5V` de 2 capas.
 
-| Placa | Archivos | Ten en cuenta |
-|---|---|---|
-| **D-NC-2L** | [ch32v203-sin-cargador/2capas](ch32v203-sin-cargador/2capas/) | USB a 12 Mbit/s: poco sensible al trazado |
-| **D-ECO-2L** | [ch32v203-economica/2capas](ch32v203-economica/2capas/) | USB a 12 Mbit/s: poco sensible al trazado |
-| **C.2-2L** | [stm32c071/2capas](stm32c071/2capas/) | USB a 12 Mbit/s: poco sensible al trazado |
-| **C.2-NC-2L** | [stm32c071-sin-cargador/2capas](stm32c071-sin-cargador/2capas/) | USB a 12 Mbit/s: poco sensible al trazado |
-| **E-2L** | [nrf54lm20a/2capas](nrf54lm20a/2capas/) | USB a 480 Mbit/s: **puede fallar** |
-| **E-NC-2L** | [nrf54lm20a-sin-cargador/2capas](nrf54lm20a-sin-cargador/2capas/) | USB a 480 Mbit/s: **puede fallar** |
+| Placa | Ten en cuenta |
+|---|---|
+| [**D-NC-2L**](rev-D/D-NC-2L/) | USB a 12 Mbit/s: poco sensible al trazado |
+| [**D-ECO-2L**](rev-D/D-ECO-2L/) | USB a 12 Mbit/s: poco sensible al trazado |
+| [**C.2-2L**](rev-C.2/C.2-2L/) | USB a 12 Mbit/s: poco sensible al trazado |
+| [**C.2-NC-2L**](rev-C.2/C.2-NC-2L/) | USB a 12 Mbit/s: poco sensible al trazado |
+| [**E-2L**](rev-E/E-2L/) | USB a 480 Mbit/s: **puede fallar** |
+| [**E-NC-2L**](rev-E/E-NC-2L/) | USB a 480 Mbit/s: **puede fallar** |
 
 Al perder las dos capas interiores, la masa queda cortada por las pistas. Puede haber más ruido y algo menos de alcance de radio que con 4 capas. En la E, además, las líneas USB miden unos 30 mm y solo la mitad va sobre masa. **Si dudas, fabrica la de 4 capas.**
 
@@ -80,7 +80,7 @@ Placa nueva: la C.2 en 2 capas, con piezas básicas y USB apoyado encima. Su RAW
 - Condensador nuevo (C23) a 3 mm del cargador, que antes tenía los suyos a 7 mm o más.
 - **Menos pico de tensión al enchufar el USB**: C1 pasa a 22 µF y lleva en serie una resistencia de 0,47 Ω (R25). Según el cálculo, un cable de 1 m ya encendido daba más de 7 V y ahora da unos 5,6 V.
 - MaxMicro D: condensador en la entrada del regulador del CH32 (C24).
-- MaxMicro D: **oscilador de 8 MHz para el USB** (Y1), por debajo. Para que sirva hay que grabar [nuestro DAPLink](maxmicro/ch32v203/README.md#el-oscilador-del-usb), probado solo en simulador.
+- MaxMicro D: **oscilador de 8 MHz para el USB** (Y1), por debajo. Para que sirva hay que grabar [nuestro DAPLink](maxmicro/MaxMicro-D/README.md#el-oscilador-del-usb), probado solo en simulador.
 - MaxMicro E: condensador junto a la alimentación del módulo (C24).
 - LED verde más brillante.
 
@@ -110,7 +110,7 @@ Primera publicación, sin número en la serigrafía. **No la fabriques.**
 ## Regenerar una `-5V`
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File tools\variante-5v.ps1 ch32v203
+powershell -ExecutionPolicy Bypass -File tools\variante-5v.ps1 D
 ```
 
-Rehace `ch32v203/5v/` a partir de los mismos archivos que la normal. Las pistas propias están en `tools/route_5v.json`, dentro de cada placa.
+Rehace `rev-D/D-5V/` a partir de los archivos de `rev-D/D/`. Vale cualquier nombre de placa que tenga `-5V`, por ejemplo `MaxMicro-D`. Las pistas propias están en `tools/route_5v.json`, dentro de la placa normal.

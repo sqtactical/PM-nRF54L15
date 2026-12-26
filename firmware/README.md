@@ -68,7 +68,7 @@ Para Jentastic cambia el repositorio, la rama, el commit y el parche.
 - En la CH32V203, la batería se lee por el pin 031 y necesita el divisor de la placa base.
 - En la rev G, la tabla del conmutador de antena del E80 viene de Jentastic y está sin confirmar: el manual de Ebyte no la da.
 - La copia «Oxi Backup» de Jentastic no está disponible en ninguno de los dos chips.
-- El [firmware del STM32C071](../stm32c071/firmware/README.md), el chip USB de esa placa, tampoco se ha probado en hardware.
+- El [firmware del STM32C071](../rev-C.2/C.2/firmware/README.md), el chip USB de esa placa, tampoco se ha probado en hardware.
 
 ## Qué probar primero
 

@@ -68,7 +68,7 @@ For Jentastic, change the repository, branch, commit and patch.
 - On the CH32V203, the battery is read on pin 031 and needs the divider on the carrier board.
 - On rev G, the E80 antenna switch table comes from Jentastic and is unconfirmed: Ebyte's manual does not give one.
 - Jentastic's "Oxi Backup" is not available on either chip.
-- The [STM32C071 firmware](../stm32c071/firmware/README.en.md), for that board's USB chip, is also untested on hardware.
+- The [STM32C071 firmware](../rev-C.2/C.2/firmware/README.en.md), for that board's USB chip, is also untested on hardware.
 
 ## What to test first
 

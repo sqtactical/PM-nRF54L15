@@ -2,15 +2,21 @@
 
 # MaxMicro
 
-Las placas para **nodos portátiles**: mismo tamaño y mismos pines que las normales, con un cargador de hasta 2 A en la cara inferior. La letra es la de la placa normal de la que parten.
+Para **nodos portátiles**: mismo tamaño y mismos pines que las placas normales, con un cargador de hasta 2 A en la cara inferior.
 
-| Placa | Carpeta | Basada en | Micro | USB |
-|---|---|---|---|---|
-| ⭐ [**MaxMicro D**](ch32v203/) | `ch32v203/` | [Rev D](../ch32v203/README.md) | nRF54L15, módulo Ebyte E73 | CH32V203 |
-| [**MaxMicro C.2**](stm32c071/) | `stm32c071/` | [Rev C.2](../stm32c071/README.md) | nRF54L15, módulo Ebyte E73 | STM32C071 |
-| [**MaxMicro E**](nrf54lm20a/) | `nrf54lm20a/` | [Rev E](../nrf54lm20a/README.md) | nRF54LM20A, módulo Minew | Nativo |
-| [**MaxMicro F**](nrf54lm20a-chip/) | `nrf54lm20a-chip/` | [Rev F](../nrf54lm20a-chip/README.md) | nRF54LM20A, chip desnudo | Nativo |
+<img src="MaxMicro-D/docs/caras.png" alt="Las dos caras de la MaxMicro-D" width="65%">
 
-**Si dudas, la MaxMicro D.** Dentro de cada carpeta, `5v/` tiene la versión `-5V`. [Qué significa cada versión](../VERSIONES.md).
+La letra dice en qué revisión se basa cada una, es decir, qué chips lleva. En la placa, la letra está escrita junto a la versión, por ejemplo `D v2.1`.
 
-Ninguna está fabricada ni probada.
+| Placa y carpeta | Basada en | Qué es | Carga | Capas | Piezas |
+|---|---|---|---|---|---|
+| ⭐ [**MaxMicro-D**](MaxMicro-D/) | [Rev D](../rev-D/README.md) | La normal | 0,5, 1 o 2 A | 4 | 41 |
+| [**MaxMicro-D-5V**](MaxMicro-D-5V/) | [Rev D](../rev-D/README.md) | El pin RAW saca 5 V | 0,5, 1 o 2 A | 4 | 41 |
+| [**MaxMicro-C.2**](MaxMicro-C.2/) | [Rev C.2](../rev-C.2/README.md) | La normal | 0,5, 1 o 2 A | 4 | 37 |
+| [**MaxMicro-C.2-5V**](MaxMicro-C.2-5V/) | [Rev C.2](../rev-C.2/README.md) | El pin RAW saca 5 V | 0,5, 1 o 2 A | 4 | 37 |
+| [**MaxMicro-E**](MaxMicro-E/) | [Rev E](../rev-E/README.md) | La normal | 0,5, 1 o 2 A | 4 | 36 |
+| [**MaxMicro-E-5V**](MaxMicro-E-5V/) | [Rev E](../rev-E/README.md) | El pin RAW saca 5 V | 0,5, 1 o 2 A | 4 | 36 |
+| [**MaxMicro-F**](MaxMicro-F/) | [Rev F](../rev-F/README.md) | La normal | 0,5, 1 o 2 A | 4 | 56 |
+| [**MaxMicro-F-5V**](MaxMicro-F-5V/) | [Rev F](../rev-F/README.md) | El pin RAW saca 5 V | 0,5, 1 o 2 A | 4 | 56 |
+
+**Si dudas, la MaxMicro-D.** [Qué significa cada nombre](../VERSIONES.md#cómo-se-leen-los-nombres) · Ninguna está fabricada ni probada.

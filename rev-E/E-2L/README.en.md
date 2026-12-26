@@ -1,0 +1,12 @@
+[← Rev E](../README.en.md) · [Start](../../README.en.md) · [🇪🇸 Español](README.md)
+
+# E-2L
+
+[**E**](../E/README.en.md) with **2 layers** instead of 4. Experimental. Same parts and same firmware.
+
+[What you lose compared with the 4-layer one](../../VERSIONS.en.md#2-layer-versions). If in doubt, build that one.
+
+- `fabricacion/`: gerbers, BOM, CPL and schematic PDF. Do not mix them with those of other boards.
+- `hardware/`: KiCad 10 project.
+
+For everything else, see the [E page](../E/README.en.md). Not built or tested.

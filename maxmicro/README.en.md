@@ -2,15 +2,21 @@
 
 # MaxMicro
 
-The boards for **portable nodes**: same size and same pins as the normal ones, with a charger of up to 2 A on the bottom side. The letter is that of the normal board each one is based on.
+For **portable nodes**: same size and same pins as the normal boards, with a charger of up to 2 A on the bottom side.
 
-| Board | Folder | Based on | Micro | USB |
-|---|---|---|---|---|
-| ⭐ [**MaxMicro D**](ch32v203/README.en.md) | `ch32v203/` | [Rev D](../ch32v203/README.en.md) | nRF54L15, Ebyte E73 module | CH32V203 |
-| [**MaxMicro C.2**](stm32c071/README.en.md) | `stm32c071/` | [Rev C.2](../stm32c071/README.en.md) | nRF54L15, Ebyte E73 module | STM32C071 |
-| [**MaxMicro E**](nrf54lm20a/README.en.md) | `nrf54lm20a/` | [Rev E](../nrf54lm20a/README.en.md) | nRF54LM20A, Minew module | Native |
-| [**MaxMicro F**](nrf54lm20a-chip/README.en.md) | `nrf54lm20a-chip/` | [Rev F](../nrf54lm20a-chip/README.en.md) | nRF54LM20A, bare chip | Native |
+<img src="MaxMicro-D/docs/caras.png" alt="Both sides of the MaxMicro-D" width="65%">
 
-**If in doubt, the MaxMicro D.** Inside each folder, `5v/` has the `-5V` version. [What each version means](../VERSIONS.en.md).
+The letter says which revision each one is based on, that is, which chips it has. On the board, the letter is written next to the version, for example `D v2.1`.
 
-None of them has been built or tested.
+| Board and folder | Based on | What it is | Charging | Layers | Parts |
+|---|---|---|---|---|---|
+| ⭐ [**MaxMicro-D**](MaxMicro-D/README.en.md) | [Rev D](../rev-D/README.en.md) | The normal one | 0.5, 1 or 2 A | 4 | 41 |
+| [**MaxMicro-D-5V**](MaxMicro-D-5V/README.en.md) | [Rev D](../rev-D/README.en.md) | The RAW pin outputs 5 V | 0.5, 1 or 2 A | 4 | 41 |
+| [**MaxMicro-C.2**](MaxMicro-C.2/README.en.md) | [Rev C.2](../rev-C.2/README.en.md) | The normal one | 0.5, 1 or 2 A | 4 | 37 |
+| [**MaxMicro-C.2-5V**](MaxMicro-C.2-5V/README.en.md) | [Rev C.2](../rev-C.2/README.en.md) | The RAW pin outputs 5 V | 0.5, 1 or 2 A | 4 | 37 |
+| [**MaxMicro-E**](MaxMicro-E/README.en.md) | [Rev E](../rev-E/README.en.md) | The normal one | 0.5, 1 or 2 A | 4 | 36 |
+| [**MaxMicro-E-5V**](MaxMicro-E-5V/README.en.md) | [Rev E](../rev-E/README.en.md) | The RAW pin outputs 5 V | 0.5, 1 or 2 A | 4 | 36 |
+| [**MaxMicro-F**](MaxMicro-F/README.en.md) | [Rev F](../rev-F/README.en.md) | The normal one | 0.5, 1 or 2 A | 4 | 56 |
+| [**MaxMicro-F-5V**](MaxMicro-F-5V/README.en.md) | [Rev F](../rev-F/README.en.md) | The RAW pin outputs 5 V | 0.5, 1 or 2 A | 4 | 56 |
+
+**If in doubt, MaxMicro-D.** [What each name means](../VERSIONS.en.md#how-to-read-the-names) · None has been built or tested.

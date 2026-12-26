@@ -27,7 +27,7 @@ The same goes for rev G v1.0: its `RAW` pad is not for the battery.
 | `-NC` | No battery charger |
 | `-5V` | The RAW pin outputs 5 V. Without this, RAW is the battery |
 | `-2L` | 2-layer board instead of 4 |
-| `-ECO` | Made for JLCPCB's economic assembly. The [D-ECO](ch32v203-economica/README.en.md) has 4 layers, with a `-2L` version, and the [C.2-ECO](stm32c071-economica/README.en.md) has 2 |
+| `-ECO` | Made for JLCPCB's economic assembly. The [D-ECO](rev-D/D-ECO/README.en.md) has 4 layers, with a `-2L` version, and the [C.2-ECO](rev-C.2/C.2-ECO/README.en.md) has 2 |
 | `v2.0` | The version |
 
 In the version, the **first number** goes up when the job of any pin changes: do not assume you can swap one for the other. The **second** goes up with fixes that leave the pins alone.
@@ -51,14 +51,14 @@ Both have the same parts and the same firmware. Rev G only comes with the 5 V ou
 
 Same parts, pins and firmware as the normal version, on a 2-layer board, which is cheaper to make. **Experimental: not built or tested.** There is no 2-layer `-5V`.
 
-| Board | Files | Keep in mind |
-|---|---|---|
-| **D-NC-2L** | [ch32v203-sin-cargador/2capas](ch32v203-sin-cargador/2capas/) | 12 Mbit/s USB: not very sensitive to routing |
-| **D-ECO-2L** | [ch32v203-economica/2capas](ch32v203-economica/2capas/) | 12 Mbit/s USB: not very sensitive to routing |
-| **C.2-2L** | [stm32c071/2capas](stm32c071/2capas/) | 12 Mbit/s USB: not very sensitive to routing |
-| **C.2-NC-2L** | [stm32c071-sin-cargador/2capas](stm32c071-sin-cargador/2capas/) | 12 Mbit/s USB: not very sensitive to routing |
-| **E-2L** | [nrf54lm20a/2capas](nrf54lm20a/2capas/) | 480 Mbit/s USB: **may fail** |
-| **E-NC-2L** | [nrf54lm20a-sin-cargador/2capas](nrf54lm20a-sin-cargador/2capas/) | 480 Mbit/s USB: **may fail** |
+| Board | Keep in mind |
+|---|---|
+| [**D-NC-2L**](rev-D/D-NC-2L/README.en.md) | 12 Mbit/s USB: not very sensitive to routing |
+| [**D-ECO-2L**](rev-D/D-ECO-2L/README.en.md) | 12 Mbit/s USB: not very sensitive to routing |
+| [**C.2-2L**](rev-C.2/C.2-2L/README.en.md) | 12 Mbit/s USB: not very sensitive to routing |
+| [**C.2-NC-2L**](rev-C.2/C.2-NC-2L/README.en.md) | 12 Mbit/s USB: not very sensitive to routing |
+| [**E-2L**](rev-E/E-2L/README.en.md) | 480 Mbit/s USB: **may fail** |
+| [**E-NC-2L**](rev-E/E-NC-2L/README.en.md) | 480 Mbit/s USB: **may fail** |
 
 Without the two inner layers, the tracks cut the ground plane into pieces. There may be more noise and slightly less radio range than with 4 layers. On rev E, the USB lines are also about 30 mm long and only half of that runs over ground. **If in doubt, build the 4-layer one.**
 
@@ -80,7 +80,7 @@ New board: C.2 on 2 layers, with basic parts and a USB connector that sits on to
 - New capacitor (C23) 3 mm from the charger, whose own capacitors were 7 mm away or more.
 - **Smaller voltage spike when you plug in USB**: C1 is now 22 µF with a 0.47 Ω resistor in series (R25). By calculation, a live 1 m cable used to give over 7 V and now gives about 5.6 V.
 - MaxMicro D: capacitor at the input of the CH32 regulator (C24).
-- MaxMicro D: **8 MHz oscillator for USB** (Y1), on the bottom side. For it to have any effect you must flash [our DAPLink build](maxmicro/ch32v203/README.en.md#the-usb-oscillator), only tested in a simulator.
+- MaxMicro D: **8 MHz oscillator for USB** (Y1), on the bottom side. For it to have any effect you must flash [our DAPLink build](maxmicro/MaxMicro-D/README.en.md#the-usb-oscillator), only tested in a simulator.
 - MaxMicro E: capacitor next to the module's supply pin (C24).
 - Brighter green LED.
 
@@ -110,7 +110,7 @@ First release, with no number on the silkscreen. **Do not build it.**
 ## Regenerating a `-5V` version
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File tools\variante-5v.ps1 ch32v203
+powershell -ExecutionPolicy Bypass -File tools\variante-5v.ps1 D
 ```
 
-It rebuilds `ch32v203/5v/` from the same files as the normal version. Its own tracks are in `tools/route_5v.json`, inside each board's folder.
+It rebuilds `rev-D/D-5V/` from the files in `rev-D/D/`. Any board name that has a `-5V` version works, for example `MaxMicro-D`. Its own tracks are in `tools/route_5v.json`, inside the normal board's folder.
