@@ -45,12 +45,9 @@ The 2 A path was calculated on the actual board copper: under 10 mΩ per section
 
 The CH32V203's internal clock does not meet the accuracy USB requires. This board has an 8 MHz oscillator (Y1) on the bottom side, powered only while USB is connected.
 
-**The prebuilt DAPLink does not use it**: it works as on rev D, with the internal clock. To take advantage of it you have to build DAPLink yourself:
+The official DAPLink does not use it. To take advantage of it, flash the CH32 with [`DAPLink-MaxMicro-D-Y1.bin`](firmware/DAPLink-MaxMicro-D-Y1.bin) instead of `DAPLink.bin`; the rest of the process is [the same as on rev D](../ch32v203/README.en.md#programming). If Y1 does not start, the firmware uses the internal clock, like the official one.
 
-1. In `system_ch32v20x.c`, comment out `SYSCLK_FREQ_144MHz_HSI` and enable `SYSCLK_FREQ_144MHz_HSE`.
-2. Enable external clock mode (`HSEBYP`) before turning on the HSE (`HSEON`), because Y1 is an oscillator and not a crystal.
-
-We have not built or tested this.
+**It has only been tested in a simulator**, not on a board. If it fails, flash the official one. How it is made: [firmware](firmware/README.en.md).
 
 ## Pinout
 

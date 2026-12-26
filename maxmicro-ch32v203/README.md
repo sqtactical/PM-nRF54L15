@@ -45,12 +45,9 @@ El camino de 2 A está calculado sobre el cobre de la placa: menos de 10 mΩ por
 
 El reloj interno del CH32V203 no cumple la precisión que pide el USB. Esta placa lleva por debajo un oscilador de 8 MHz (Y1), que solo se enciende con el USB conectado.
 
-**El DAPLink ya compilado no lo usa**: funciona igual que en la rev D, con el reloj interno. Para aprovecharlo hay que compilarlo:
+El DAPLink oficial no lo usa. Para aprovecharlo, graba en el CH32 [`DAPLink-MaxMicro-D-Y1.bin`](firmware/DAPLink-MaxMicro-D-Y1.bin) en lugar de `DAPLink.bin`; el resto del proceso es [el de la rev D](../ch32v203/README.md#programación). Si Y1 no arranca, el programa usa el reloj interno, como el oficial.
 
-1. En `system_ch32v20x.c`, comenta `SYSCLK_FREQ_144MHz_HSI` y activa `SYSCLK_FREQ_144MHz_HSE`.
-2. Activa el modo de reloj externo (`HSEBYP`) antes de encender el HSE (`HSEON`), porque Y1 es un oscilador y no un cristal.
-
-No lo hemos compilado ni probado.
+**Solo está probado en simulador**, no en una placa. Si falla, graba el oficial. Cómo está hecho: [firmware](firmware/README.md).
 
 ## Pinout
 

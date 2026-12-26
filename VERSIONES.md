@@ -70,7 +70,7 @@ La D y la G no caben en 2 capas con las piezas donde están. En la F y las MaxMi
 - Condensador nuevo (C23) a 3 mm del cargador, que antes tenía los suyos a 7 mm o más.
 - **Menos pico de tensión al enchufar el USB**: C1 pasa a 22 µF y lleva en serie una resistencia de 0,47 Ω (R25). Según el cálculo, un cable de 1 m ya encendido daba más de 7 V y ahora da unos 5,6 V.
 - MaxMicro D: condensador en la entrada del regulador del CH32 (C24).
-- MaxMicro D: **oscilador de 8 MHz para el USB** (Y1), por debajo. Para que sirva hay que [compilar DAPLink](maxmicro-ch32v203/README.md#el-oscilador-del-usb) con reloj externo.
+- MaxMicro D: **oscilador de 8 MHz para el USB** (Y1), por debajo. Para que sirva hay que grabar [nuestro DAPLink](maxmicro-ch32v203/README.md#el-oscilador-del-usb), probado solo en simulador.
 - MaxMicro E: condensador junto a la alimentación del módulo (C24).
 - LED verde más brillante.
 
