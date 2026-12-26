@@ -183,7 +183,7 @@ Before you order:
 3. **Print the board at 1:1 scale** and compare it with your module and your Pro Micro.
 4. **Try the USB connector on a sample**: its drawing recommends a 0.8 mm board and this one is 1.6 mm. The low-cost boards do not need this: they use another connector.
 
-For rev F, read the [warning about the radio](rev-F/F/README.en.md) first. For EasyEDA Pro, import `easyeda/importar-en-easyeda.zip`; the `-2L` versions and the low-cost boards do not include it.
+For rev F, read the [warning about the radio](rev-F/F/README.en.md) first. For EasyEDA Pro, import `easyeda/importar-en-easyeda.zip`, included with every board. D also has the [native file](rev-D/D/README.en.md#easyeda).
 
 ## 💾 Flash it
 
@@ -250,7 +250,7 @@ tools/               Script that regenerates the -5V versions
 Inside each board:
   ├─ hardware/       KiCad 10 project
   ├─ fabricacion/    Gerbers, BOM, CPL and schematic PDF
-  ├─ easyeda/        File to import into EasyEDA Pro, where there is one
+  ├─ easyeda/        File to import into EasyEDA Pro
   ├─ docs/           Images
   └─ tools/          Scripts that generate the schematic and board
                      (the -5V and -2L ones use those of their normal board)

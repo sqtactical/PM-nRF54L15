@@ -9,5 +9,6 @@ La [**C.2**](../C.2/README.md) con el pin RAW como **salida de 5 V**, en vez de 
 
 - `fabricacion/`: gerbers, BOM, CPL y esquema en PDF. No los mezcles con los de otras placas.
 - `hardware/`: proyecto de KiCad 10.
+- `easyeda/`: para importarla en EasyEDA Pro.
 
 Para todo lo demás, mira la [página de la C.2](../C.2/README.md). Sin fabricar ni probar.

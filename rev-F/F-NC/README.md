@@ -28,7 +28,7 @@ Es la [placa con el chip desnudo](../F/README.md) **sin el cargador de batería*
 ## Archivos
 
 - `fabricacion/`: gerbers, BOM, CPL y esquema en PDF.
-- `easyeda/importar-en-easyeda.zip`: para EasyEDA Pro.
+- `easyeda/importar-en-easyeda.zip`: para EasyEDA Pro. Si lo descargaste antes del 26/12/2026 a las 19:00, bájalo otra vez: el conector de antena J5 salía desplazado 0,47 mm. Los gerbers siempre han estado bien.
 - `hardware/`: proyecto de KiCad 10.
 
 El pinout, la programación y las [comprobaciones antes de pedir](../../rev-D/D/README.md#comprobar-antes-de-pedir) son los de la [placa original](../F/README.md).

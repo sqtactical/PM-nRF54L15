@@ -8,5 +8,6 @@
 
 - `fabricacion/`: gerbers, BOM, CPL and schematic PDF. Do not mix them with those of other boards.
 - `hardware/`: KiCad 10 project.
+- `easyeda/`: to import it into EasyEDA Pro.
 
 For everything else, see the [C.2 page](../C.2/README.en.md). Not built or tested.

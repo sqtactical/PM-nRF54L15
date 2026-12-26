@@ -97,6 +97,8 @@ Usa `fabricacion/gerbers.zip`, `BOM.csv` y `CPL.csv`: 4 capas, 1,6 mm, 48 piezas
 
 Para EasyEDA, importa `easyeda/importar-en-easyeda.zip` (formato KiCad 9).
 
+Si lo descargaste antes del 26/12/2026 a las 19:00, bájalo otra vez: el conector de antena J5 salía desplazado 0,47 mm. Los gerbers siempre han estado bien.
+
 ## Regenerar
 
 Ejecuta `tools\build_sch.ps1` y después `tools\check.ps1`. Para volver a trazar las pistas, `tools\build_pcb.ps1`. El par USB y la línea de antena están fijados en `tools/design.py`.

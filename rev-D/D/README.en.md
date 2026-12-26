@@ -98,4 +98,6 @@ powershell -ExecutionPolicy Bypass -File tools\export.ps1
 
 ## EasyEDA
 
-EasyEDA cannot read KiCad 10 files. Import `easyeda/importar-en-easyeda.zip` (KiCad 9 format) and check that the LCSC part numbers match `fabricacion/BOM.csv`. EasyEDA drops some of them on import. It also draws silkscreen text smaller: increase its size by 30%.
+**The easiest way:** open [`easyeda/PM-nRF54-D.epro2`](easyeda/PM-nRF54-D.epro2), the native project, in EasyEDA Pro. It already has the LCSC part numbers and full-size silkscreen text. Its DRC only reports "Import Changes" between schematic and board: do not import those changes. All 174 connections match KiCad.
+
+You can also import the KiCad project. EasyEDA cannot read KiCad 10 files, so use `easyeda/importar-en-easyeda.zip` (KiCad 9 format) and check that the LCSC part numbers match `fabricacion/BOM.csv`. EasyEDA drops some of them on import. It also draws silkscreen text smaller: increase its size by 30%.

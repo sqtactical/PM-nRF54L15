@@ -8,5 +8,6 @@ La [**C.2-NC**](../C.2-NC/README.md) con **2 capas** en vez de 4. Experimental. 
 
 - `fabricacion/`: gerbers, BOM, CPL y esquema en PDF. No los mezcles con los de otras placas.
 - `hardware/`: proyecto de KiCad 10.
+- `easyeda/`: para importarla en EasyEDA Pro.
 
 Para todo lo demás, mira la [página de la C.2-NC](../C.2-NC/README.md). Sin fabricar ni probar.

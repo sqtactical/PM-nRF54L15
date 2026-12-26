@@ -97,6 +97,8 @@ Use `fabricacion/gerbers.zip`, `BOM.csv` and `CPL.csv`: 4 layers, 1.6 mm, 48 par
 
 For EasyEDA, import `easyeda/importar-en-easyeda.zip` (KiCad 9 format).
 
+If you downloaded it before 26/12/2026 at 19:00, get it again: the J5 antenna connector was 0.47 mm out of place. The gerbers were always right.
+
 ## Regenerate
 
 Run `tools\build_sch.ps1` and then `tools\check.ps1`. To route again, use `tools\build_pcb.ps1`. The USB pair and the antenna line are fixed in `tools/design.py`.

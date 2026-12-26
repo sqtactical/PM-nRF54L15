@@ -58,7 +58,7 @@ Usa `fabricacion/gerbers.zip`, `BOM.csv` y `CPL.csv`: 4 capas, 1,6 mm, cobre ext
 - Revisa en la previsualización el giro del cargador **U4**. No pude contrastarlo con la huella de LCSC.
 - Lee también las [comprobaciones antes de pedir](../../rev-D/D/README.md#comprobar-antes-de-pedir).
 
-Para EasyEDA Pro, importa `easyeda/importar-en-easyeda.zip`.
+Para EasyEDA Pro, importa `easyeda/importar-en-easyeda.zip`. Si lo descargaste antes del 26/12/2026 a las 19:00, bájalo otra vez: el conector de antena J5 salía desplazado 0,47 mm. Los gerbers siempre han estado bien.
 
 ## Regenerar
 
