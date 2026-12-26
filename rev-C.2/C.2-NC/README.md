@@ -25,6 +25,7 @@ Es la [variante STM32C071](../C.2/README.md) **sin el cargador de batería**, pa
 ## Archivos
 
 - `fabricacion/`: gerbers, BOM, CPL y esquema en PDF.
+- [`easyeda/PM-nRF54-C.2-NC.epro2`](easyeda/PM-nRF54-C.2-NC.epro2): proyecto nativo de EasyEDA Pro.
 - `easyeda/importar-en-easyeda.zip`: para EasyEDA Pro.
 - `hardware/`: proyecto de KiCad 10.
 

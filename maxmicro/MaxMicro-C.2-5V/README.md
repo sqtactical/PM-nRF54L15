@@ -9,6 +9,6 @@ La [**MaxMicro-C.2**](../MaxMicro-C.2/README.md) con el pin RAW como **salida de
 
 - `fabricacion/`: gerbers, BOM, CPL y esquema en PDF. No los mezcles con los de otras placas.
 - `hardware/`: proyecto de KiCad 10.
-- `easyeda/`: para importarla en EasyEDA Pro.
+- `easyeda/`: proyecto nativo de EasyEDA Pro, [PM-nRF54-MaxMicro-C.2-5V.epro2](easyeda/PM-nRF54-MaxMicro-C.2-5V.epro2), y un zip para importar el de KiCad.
 
 Para todo lo demás, mira la [página de la MaxMicro-C.2](../MaxMicro-C.2/README.md). Sin fabricar ni probar.

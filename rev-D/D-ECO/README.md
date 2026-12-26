@@ -49,3 +49,7 @@ Los 40 contactos quedan debajo, así que un soldador normal no llega. Hace falta
 ## Regenerar
 
 Igual que las demás, desde esta carpeta: `tools\build_sch.ps1`, `tools\build_pcb.ps1 -NoRoute` y `tools\export.ps1`.
+
+## EasyEDA
+
+En EasyEDA Pro, abre [`easyeda/PM-nRF54-D-ECO.epro2`](easyeda/PM-nRF54-D-ECO.epro2), el proyecto nativo ([qué tener en cuenta](../D/README.md#easyeda)).

@@ -92,4 +92,4 @@ Usa las pistas guardadas en `tools/route_out.json` y rehace el `.kicad_pcb`: no 
 
 ## EasyEDA
 
-Importa `easyeda/importar-en-easyeda.zip` (formato KiCad 9) y comprueba que las referencias LCSC coinciden con `fabricacion/BOM.csv`.
+En EasyEDA Pro, abre [`easyeda/PM-nRF54-G.epro2`](easyeda/PM-nRF54-G.epro2), el proyecto nativo ([qué tener en cuenta](../../rev-D/D/README.md#easyeda)). También puedes importar `easyeda/importar-en-easyeda.zip` (formato KiCad 9) y comprueba que las referencias LCSC coinciden con `fabricacion/BOM.csv`.

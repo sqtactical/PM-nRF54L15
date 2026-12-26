@@ -95,7 +95,7 @@ Usa `fabricacion/gerbers.zip`, `BOM.csv` y `CPL.csv`: 4 capas, 1,6 mm, 48 piezas
 - Lleva piezas **0201** y un QFN de paso 0,4 mm. No es una placa para soldar a mano.
 - El par USB (90 Ω) y la línea de antena (50 Ω) están calculados con fórmulas aproximadas. Pide **impedancia controlada** o recalcúlalos con las capas de tu fabricante.
 
-Para EasyEDA, importa `easyeda/importar-en-easyeda.zip` (formato KiCad 9).
+En EasyEDA Pro, abre [`easyeda/PM-nRF54-F.epro2`](easyeda/PM-nRF54-F.epro2), el proyecto nativo ([qué tener en cuenta](../../rev-D/D/README.md#easyeda)). También puedes importar `easyeda/importar-en-easyeda.zip` (formato KiCad 9).
 
 Si lo descargaste antes del 26/12/2026 a las 19:00, bájalo otra vez: el conector de antena J5 salía desplazado 0,47 mm. Los gerbers siempre han estado bien.
 

@@ -55,7 +55,7 @@ Usa `fabricacion/gerbers.zip`, `BOM.csv` y `CPL.csv`: 4 capas, 1,6 mm, cobre ext
 - Revisa en la previsualización el giro del cargador **U4**. No pude contrastarlo con la huella de LCSC.
 - Lee también las [comprobaciones antes de pedir](../../rev-D/D/README.md#comprobar-antes-de-pedir).
 
-Para EasyEDA Pro, importa `easyeda/importar-en-easyeda.zip`.
+En EasyEDA Pro, abre [`easyeda/PM-nRF54-MaxMicro-C.2.epro2`](easyeda/PM-nRF54-MaxMicro-C.2.epro2), el proyecto nativo ([qué tener en cuenta](../../rev-D/D/README.md#easyeda)). También puedes importar `easyeda/importar-en-easyeda.zip`.
 
 ## Regenerar
 

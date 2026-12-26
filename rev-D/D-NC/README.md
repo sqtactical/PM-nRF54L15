@@ -25,6 +25,7 @@ Es la [variante CH32V203](../D/README.md) **sin el cargador de batería**, para 
 ## Archivos
 
 - `fabricacion/`: gerbers, BOM, CPL y esquema en PDF.
+- [`easyeda/PM-nRF54-D-NC.epro2`](easyeda/PM-nRF54-D-NC.epro2): proyecto nativo de EasyEDA Pro.
 - `easyeda/importar-en-easyeda.zip`: para EasyEDA Pro.
 - `hardware/`: proyecto de KiCad 10.
 

@@ -64,7 +64,7 @@ Usa `fabricacion/gerbers.zip`, `BOM.csv` y `CPL.csv`: 4 capas, 1,6 mm, 27 piezas
 > - Al lado de la pata de 3,3 V no caben condensadores. Se alimenta por el plano interno, con los condensadores encima del módulo.
 > - El par USB está calculado para unos 90 Ω con fórmulas aproximadas. Pide **impedancia controlada** o recalcúlalo con las capas de tu fabricante.
 
-Para EasyEDA, importa `easyeda/importar-en-easyeda.zip` (formato KiCad 9).
+En EasyEDA Pro, abre [`easyeda/PM-nRF54-E.epro2`](easyeda/PM-nRF54-E.epro2), el proyecto nativo ([qué tener en cuenta](../../rev-D/D/README.md#easyeda)). También puedes importar `easyeda/importar-en-easyeda.zip` (formato KiCad 9).
 
 ## Regenerar
 

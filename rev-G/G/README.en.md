@@ -92,4 +92,4 @@ It uses the tracks saved in `tools/route_out.json` and rebuilds the `.kicad_pcb`
 
 ## EasyEDA
 
-Import `easyeda/importar-en-easyeda.zip` (KiCad 9 format) and check that the LCSC part numbers match `fabricacion/BOM.csv`.
+In EasyEDA Pro, open [`easyeda/PM-nRF54-G.epro2`](easyeda/PM-nRF54-G.epro2), the native project ([what to keep in mind](../../rev-D/D/README.en.md#easyeda)). You can also import `easyeda/importar-en-easyeda.zip` (KiCad 9 format) and check that the LCSC part numbers match `fabricacion/BOM.csv`.

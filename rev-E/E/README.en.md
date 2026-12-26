@@ -64,7 +64,7 @@ Use `fabricacion/gerbers.zip`, `BOM.csv` and `CPL.csv`: 4 layers, 1.6 mm, 27 par
 > - Capacitors do not fit next to the 3.3 V pin. It is fed from the inner plane, with the capacitors above the module.
 > - The USB pair was sized for about 90 Ω with approximate formulas. Ask for **controlled impedance** or recalculate it for your manufacturer's stack-up.
 
-For EasyEDA, import `easyeda/importar-en-easyeda.zip` (KiCad 9 format).
+In EasyEDA Pro, open [`easyeda/PM-nRF54-E.epro2`](easyeda/PM-nRF54-E.epro2), the native project ([what to keep in mind](../../rev-D/D/README.en.md#easyeda)). You can also import `easyeda/importar-en-easyeda.zip` (KiCad 9 format).
 
 ## Regenerate
 

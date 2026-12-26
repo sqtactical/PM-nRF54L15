@@ -58,7 +58,7 @@ Use `fabricacion/gerbers.zip`, `BOM.csv` and `CPL.csv`: 4 layers, 1.6 mm, 1 oz o
 - Check the rotation of the charger, **U4**, in the preview. I could not compare it with the LCSC footprint.
 - Also read the [checks before ordering](../../rev-D/D/README.en.md#check-before-ordering).
 
-For EasyEDA Pro, import `easyeda/importar-en-easyeda.zip`. If you downloaded it before 26/12/2026 at 19:00, get it again: the J5 antenna connector was 0.47 mm out of place. The gerbers were always right.
+In EasyEDA Pro, open [`easyeda/PM-nRF54-MaxMicro-F.epro2`](easyeda/PM-nRF54-MaxMicro-F.epro2), the native project ([what to keep in mind](../../rev-D/D/README.en.md#easyeda)). You can also import `easyeda/importar-en-easyeda.zip`. If you downloaded it before 26/12/2026 at 19:00, get it again: the J5 antenna connector was 0.47 mm out of place. The gerbers were always right.
 
 ## Regenerate
 

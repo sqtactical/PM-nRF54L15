@@ -59,4 +59,4 @@ Internal nRF pins: LED on P2.00 (active high), battery/2 on P1.04 (AIN0), consol
 
 Same as the [CH32V203 variant](../../rev-D/D/README.en.md#manufacturing), using the files in this folder: `fabricacion/gerbers.zip`, `BOM.csv` and `CPL.csv`. Also read its [checks before ordering](../../rev-D/D/README.en.md#check-before-ordering).
 
-For EasyEDA, import `easyeda/importar-en-easyeda.zip` (KiCad 9 format) and check that the LCSC part numbers match `fabricacion/BOM.csv`. EasyEDA drops some of them on import. It also draws silkscreen text smaller: increase its size by 30%.
+In EasyEDA Pro, open [`easyeda/PM-nRF54-C.2.epro2`](easyeda/PM-nRF54-C.2.epro2), the native project ([what to keep in mind](../../rev-D/D/README.en.md#easyeda)). You can also import `easyeda/importar-en-easyeda.zip` (KiCad 9 format) and check that the LCSC part numbers match `fabricacion/BOM.csv`. EasyEDA drops some of them on import. It also draws silkscreen text smaller: increase its size by 30%.

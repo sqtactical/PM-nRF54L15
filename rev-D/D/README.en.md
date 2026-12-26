@@ -98,6 +98,16 @@ powershell -ExecutionPolicy Bypass -File tools\export.ps1
 
 ## EasyEDA
 
-**The easiest way:** open [`easyeda/PM-nRF54-D.epro2`](easyeda/PM-nRF54-D.epro2), the native project, in EasyEDA Pro. It already has the LCSC part numbers and full-size silkscreen text. Its DRC only reports "Import Changes" between schematic and board: do not import those changes. All 174 connections match KiCad.
+**The easiest way:** open [`easyeda/PM-nRF54-D.epro2`](easyeda/PM-nRF54-D.epro2), the native project, in EasyEDA Pro. It already has the LCSC part numbers and full-size silkscreen text. Every board has its own in its `easyeda/` folder.
+
+EasyEDA's DRC reports the following:
+
+- **All boards:** "Import Changes" between schematic and board. Do not import those changes: the connections already match KiCad.
+- **C.2-ECO:** two extra ground vias with "No Connection". The rest of the ground is connected.
+- **MaxMicro:** four spacing warnings, caused by the outline of bottom-side parts next to the pins. On the MaxMicro-C.2 they are D2 and C21, with 0.32 mm or more between pads.
+
+On the F boards, C19 and R14 are not fitted and stay out of the BOM, even though the schematic shows an LCSC part number for them.
+
+To manufacture, use the gerbers in `fabricacion/`, which come from KiCad.
 
 You can also import the KiCad project. EasyEDA cannot read KiCad 10 files, so use `easyeda/importar-en-easyeda.zip` (KiCad 9 format) and check that the LCSC part numbers match `fabricacion/BOM.csv`. EasyEDA drops some of them on import. It also draws silkscreen text smaller: increase its size by 30%.

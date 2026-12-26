@@ -49,3 +49,7 @@ All 40 contacts are underneath, so an ordinary soldering iron does not reach the
 ## Regenerating
 
 Same as the others, from this folder: `tools\build_sch.ps1`, `tools\build_pcb.ps1 -NoRoute` and `tools\export.ps1`.
+
+## EasyEDA
+
+In EasyEDA Pro, open [`easyeda/PM-nRF54-D-ECO.epro2`](easyeda/PM-nRF54-D-ECO.epro2), the native project ([what to keep in mind](../D/README.en.md#easyeda)).

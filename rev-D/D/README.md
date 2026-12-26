@@ -97,6 +97,16 @@ powershell -ExecutionPolicy Bypass -File tools\export.ps1
 `build_pcb.ps1` borra y rehace el `.kicad_pcb`: no lo ejecutes si has editado la placa a mano. Para rehacer la placa con las pistas ya guardadas en `tools/route_out.json`, usa `tools\build_sch.ps1` y después `tools\check.ps1`.
 ## EasyEDA
 
-**Lo más fácil:** abre en EasyEDA Pro [`easyeda/PM-nRF54-D.epro2`](easyeda/PM-nRF54-D.epro2), el proyecto nativo. Ya lleva las referencias LCSC y la serigrafía a su tamaño. Su DRC solo avisa de «Import Changes» entre esquema y placa: no importes esos cambios. Las 174 conexiones coinciden con las de KiCad.
+**Lo más fácil:** abre en EasyEDA Pro [`easyeda/PM-nRF54-D.epro2`](easyeda/PM-nRF54-D.epro2), el proyecto nativo. Ya lleva las referencias LCSC y la serigrafía a su tamaño. Todas las placas llevan el suyo en su carpeta `easyeda/`.
+
+El DRC de EasyEDA da estos avisos:
+
+- **Todas:** «Import Changes» entre esquema y placa. No importes esos cambios: las conexiones ya coinciden con las de KiCad.
+- **C.2-ECO:** dos vías de masa de refuerzo «sin conexión». El resto de la masa está conectada.
+- **MaxMicro:** cuatro avisos de separación, por el contorno de piezas de la cara inferior junto a los pines. En la MaxMicro-C.2 son D2 y C21, con 0,32 mm o más entre pads.
+
+En las F, C19 y R14 van sin montar y fuera del BOM, aunque el esquema les ponga una referencia LCSC.
+
+Para fabricar, usa los gerbers de `fabricacion/`, que salen de KiCad.
 
 También puedes importar el proyecto de KiCad. EasyEDA no lee KiCad 10, así que usa `easyeda/importar-en-easyeda.zip` (formato KiCad 9) y comprueba que las referencias LCSC coinciden con `fabricacion/BOM.csv`. EasyEDA pierde algunas al importar. También dibuja los textos de la serigrafía más pequeños: aumenta su tamaño un 30 %.

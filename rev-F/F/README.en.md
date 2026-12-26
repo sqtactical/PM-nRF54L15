@@ -95,7 +95,7 @@ Use `fabricacion/gerbers.zip`, `BOM.csv` and `CPL.csv`: 4 layers, 1.6 mm, 48 par
 - It uses **0201** parts and a 0.4 mm pitch QFN. This is not a hand-soldering board.
 - The USB pair (90 Ω) and the antenna line (50 Ω) were sized with approximate formulas. Ask for **controlled impedance** or recalculate them for your manufacturer's stack-up.
 
-For EasyEDA, import `easyeda/importar-en-easyeda.zip` (KiCad 9 format).
+In EasyEDA Pro, open [`easyeda/PM-nRF54-F.epro2`](easyeda/PM-nRF54-F.epro2), the native project ([what to keep in mind](../../rev-D/D/README.en.md#easyeda)). You can also import `easyeda/importar-en-easyeda.zip` (KiCad 9 format).
 
 If you downloaded it before 26/12/2026 at 19:00, get it again: the J5 antenna connector was 0.47 mm out of place. The gerbers were always right.
 

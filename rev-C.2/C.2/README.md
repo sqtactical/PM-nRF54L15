@@ -59,4 +59,4 @@ Internos del nRF: LED P2.00 (activo alto), batería/2 en P1.04 (AIN0), consola c
 
 Igual que la [variante CH32V203](../../rev-D/D/README.md#fabricación), con los archivos de esta carpeta: `fabricacion/gerbers.zip`, `BOM.csv` y `CPL.csv`. Lee también su lista de [comprobaciones antes de pedir](../../rev-D/D/README.md#comprobar-antes-de-pedir).
 
-Para EasyEDA, importa `easyeda/importar-en-easyeda.zip` (formato KiCad 9) y comprueba que las referencias LCSC coinciden con `fabricacion/BOM.csv`. EasyEDA pierde algunas al importar. También dibuja los textos de la serigrafía más pequeños: aumenta su tamaño un 30 %.
+En EasyEDA Pro, abre [`easyeda/PM-nRF54-C.2.epro2`](easyeda/PM-nRF54-C.2.epro2), el proyecto nativo ([qué tener en cuenta](../../rev-D/D/README.md#easyeda)). También puedes importar `easyeda/importar-en-easyeda.zip` (formato KiCad 9) y comprueba que las referencias LCSC coinciden con `fabricacion/BOM.csv`. EasyEDA pierde algunas al importar. También dibuja los textos de la serigrafía más pequeños: aumenta su tamaño un 30 %.

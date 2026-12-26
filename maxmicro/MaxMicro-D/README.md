@@ -64,7 +64,7 @@ Usa `fabricacion/gerbers.zip`, `BOM.csv` y `CPL.csv`: 4 capas, 1,6 mm, cobre ext
 - Comprueba el giro y las patas de **Y1** con su hoja de datos: 1 y 4 a 3,3 V, 2 a masa, 3 salida.
 - Lee también las [comprobaciones antes de pedir](../../rev-D/D/README.md#comprobar-antes-de-pedir).
 
-Para EasyEDA Pro, importa `easyeda/importar-en-easyeda.zip`.
+En EasyEDA Pro, abre [`easyeda/PM-nRF54-MaxMicro-D.epro2`](easyeda/PM-nRF54-MaxMicro-D.epro2), el proyecto nativo ([qué tener en cuenta](../../rev-D/D/README.md#easyeda)). También puedes importar `easyeda/importar-en-easyeda.zip`.
 
 ## Regenerar
 

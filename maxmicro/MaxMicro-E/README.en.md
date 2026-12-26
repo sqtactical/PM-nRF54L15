@@ -55,7 +55,7 @@ Use `fabricacion/gerbers.zip`, `BOM.csv` and `CPL.csv`: 4 layers, 1.6 mm, 1 oz o
 - Check the rotation of the charger, **U4**, in the preview. I could not compare it with the LCSC footprint.
 - Also read the [checks before ordering](../../rev-D/D/README.en.md#check-before-ordering).
 
-For EasyEDA Pro, import `easyeda/importar-en-easyeda.zip`.
+In EasyEDA Pro, open [`easyeda/PM-nRF54-MaxMicro-E.epro2`](easyeda/PM-nRF54-MaxMicro-E.epro2), the native project ([what to keep in mind](../../rev-D/D/README.en.md#easyeda)). You can also import `easyeda/importar-en-easyeda.zip`.
 
 ## Regenerate
 

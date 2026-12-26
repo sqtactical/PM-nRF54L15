@@ -25,6 +25,7 @@ Es la [variante nRF54LM20A](../E/README.md) **sin el cargador de batería**, par
 ## Archivos
 
 - `fabricacion/`: gerbers, BOM, CPL y esquema en PDF.
+- [`easyeda/PM-nRF54-E-NC.epro2`](easyeda/PM-nRF54-E-NC.epro2): proyecto nativo de EasyEDA Pro.
 - `easyeda/importar-en-easyeda.zip`: para EasyEDA Pro.
 - `hardware/`: proyecto de KiCad 10.
 
