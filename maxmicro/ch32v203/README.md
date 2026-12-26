@@ -1,13 +1,13 @@
-[← Volver al inicio](../README.md) · [🇬🇧 English](README.en.md)
+[← Volver al inicio](../../README.md) · [🇬🇧 English](README.en.md)
 
 # MaxMicro rev D: nRF54L15 y CH32V203
 
 ![Las dos caras de la placa](docs/caras.png)
 
 > [!IMPORTANT]
-> **Versión 2.1.** RAW es la batería, unido a B+, como en el Pro Micro original. Si necesitas una salida de 5 V ahí, fabrica la [versión `-5V`](5v/). En las placas v1.0 (sin número en la serigrafía) **no conectes nunca una batería a RAW**: [por qué](../VERSIONES.md).
+> **Versión 2.1.** RAW es la batería, unido a B+, como en el Pro Micro original. Si necesitas una salida de 5 V ahí, fabrica la [versión `-5V`](5v/). En las placas v1.0 (sin número en la serigrafía) **no conectes nunca una batería a RAW**: [por qué](../../VERSIONES.md).
 
-Es la [rev D](../ch32v203/README.md) con un **cargador conmutado de hasta 2 A** en la cara inferior. Mide lo mismo y tiene los mismos 24 pines.
+Es la [rev D](../../ch32v203/README.md) con un **cargador conmutado de hasta 2 A** en la cara inferior. Mide lo mismo y tiene los mismos 24 pines.
 
 - **Carga**: 0,5 A de fábrica, 1 A o 2 A uniendo un puente.
 - **Firmware**: el mismo que el de la rev D, porque no cambia ningún pin.
@@ -45,7 +45,7 @@ El camino de 2 A está calculado sobre el cobre de la placa: menos de 10 mΩ por
 
 El reloj interno del CH32V203 no cumple la precisión que pide el USB. Esta placa lleva por debajo un oscilador de 8 MHz (Y1), que solo se enciende con el USB conectado.
 
-El DAPLink oficial no lo usa. Para aprovecharlo, graba en el CH32 [`DAPLink-MaxMicro-D-Y1.bin`](firmware/DAPLink-MaxMicro-D-Y1.bin) en lugar de `DAPLink.bin`; el resto del proceso es [el de la rev D](../ch32v203/README.md#programación). Si Y1 no arranca, el programa usa el reloj interno, como el oficial.
+El DAPLink oficial no lo usa. Para aprovecharlo, graba en el CH32 [`DAPLink-MaxMicro-D-Y1.bin`](firmware/DAPLink-MaxMicro-D-Y1.bin) en lugar de `DAPLink.bin`; el resto del proceso es [el de la rev D](../../ch32v203/README.md#programación). Si Y1 no arranca, el programa usa el reloj interno, como el oficial.
 
 **Solo está probado en simulador**, no en una placa. Si falla, graba el oficial. Cómo está hecho: [firmware](firmware/README.md).
 
@@ -53,7 +53,7 @@ El DAPLink oficial no lo usa. Para aprovecharlo, graba en el CH32 [`DAPLink-MaxM
 
 ![Pinout](docs/pinout.png)
 
-La programación y los pads de prueba son como en la [rev D](../ch32v203/README.md).
+La programación y los pads de prueba son como en la [rev D](../../ch32v203/README.md).
 
 ## Fabricarla
 
@@ -62,7 +62,7 @@ Usa `fabricacion/gerbers.zip`, `BOM.csv` y `CPL.csv`: 4 capas, 1,6 mm, cobre ext
 - Pide el montaje **por las dos caras**.
 - Revisa en la previsualización el giro del cargador **U4**. No pude contrastarlo con la huella de LCSC.
 - Comprueba el giro y las patas de **Y1** con su hoja de datos: 1 y 4 a 3,3 V, 2 a masa, 3 salida.
-- Lee también las [comprobaciones antes de pedir](../ch32v203/README.md#comprobar-antes-de-pedir).
+- Lee también las [comprobaciones antes de pedir](../../ch32v203/README.md#comprobar-antes-de-pedir).
 
 Para EasyEDA Pro, importa `easyeda/importar-en-easyeda.zip`.
 

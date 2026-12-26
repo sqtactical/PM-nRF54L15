@@ -30,7 +30,7 @@ Se pinchan donde iba tu Pro Micro nRF52840.
 | Busco… | Placa |
 |---|---|
 | Sustituir un Pro Micro nRF52840 sin complicarme | ⭐ [**Rev D**](ch32v203/) |
-| Cargar una batería grande más rápido, hasta 2 A | [**MaxMicro D**](maxmicro-ch32v203/) |
+| Cargar una batería grande más rápido, hasta 2 A | [**MaxMicro D**](maxmicro/ch32v203/) |
 | Que el montaje en JLCPCB salga barato y soldar yo el módulo | [**Rev D-ECO**](ch32v203-economica/) o [**C.2-ECO**](stm32c071-economica/) |
 | Un nodo completo, con la radio LoRa incluida | [**Rev G**](e80-lr2021/). No se pincha en un zócalo de Pro Micro |
 | USB nativo, sin un segundo chip | [**Rev E**](nrf54lm20a/), en módulo, o [**rev F**](nrf54lm20a-chip/), con el chip desnudo |
@@ -46,10 +46,10 @@ Se pinchan donde iba tu Pro Micro nRF52840.
 | [**E**](nrf54lm20a/) | nRF54LM20A, módulo Minew | Nativo | 100 o 470 mA | 27 |
 | [**F**](nrf54lm20a-chip/) | nRF54LM20A, chip desnudo | Nativo | 100 o 470 mA | 48 |
 | [**G**](e80-lr2021/), con radio LR2021 | nRF54L15, módulo Ebyte E73 | CH32V203 | 100 o 470 mA | 36 |
-| [**MaxMicro D**](maxmicro-ch32v203/) | Como la D | CH32V203 | 0,5, 1 o 2 A | 41 |
-| [**MaxMicro C.2**](maxmicro-stm32c071/) | Como la C.2 | STM32C071 | 0,5, 1 o 2 A | 37 |
-| [**MaxMicro E**](maxmicro-nrf54lm20a/) | Como la E | Nativo | 0,5, 1 o 2 A | 36 |
-| [**MaxMicro F**](maxmicro-nrf54lm20a-chip/) | Como la F | Nativo | 0,5, 1 o 2 A | 56 |
+| [**MaxMicro D**](maxmicro/ch32v203/) | Como la D | CH32V203 | 0,5, 1 o 2 A | 41 |
+| [**MaxMicro C.2**](maxmicro/stm32c071/) | Como la C.2 | STM32C071 | 0,5, 1 o 2 A | 37 |
+| [**MaxMicro E**](maxmicro/nrf54lm20a/) | Como la E | Nativo | 0,5, 1 o 2 A | 36 |
+| [**MaxMicro F**](maxmicro/nrf54lm20a-chip/) | Como la F | Nativo | 0,5, 1 o 2 A | 56 |
 
 La corriente se elige con un puente de estaño; sin tocar nada, es la más baja. Comprueba la que admite tu batería.
 
@@ -80,16 +80,16 @@ La D y la C.2 adaptadas al montaje económico de JLCPCB. Mismos pines y mismo fi
 | Piezas con suplemento en JLCPCB | 5 | 4 |
 | Firmware del chip USB | DAPLink, ya existente | Propio, probado solo en simulador |
 
-### ⚡ MaxMicro
+### ⚡ [MaxMicro](maxmicro/)
 
-<img src="maxmicro-ch32v203/docs/caras.png" alt="Las dos caras de la MaxMicro D, con el cargador por debajo" width="65%">
+<img src="maxmicro/ch32v203/docs/caras.png" alt="Las dos caras de la MaxMicro D, con el cargador por debajo" width="65%">
 
 Pensadas para **nodos portátiles**: el mismo tamaño y los mismos pines, con un cargador de hasta 2 A en la cara inferior.
 
 - Llevan piezas por las dos caras y sobresalen entre 1 y 1,5 mm por debajo.
 - A 2 A necesitan una batería de 2000 mAh o más y un cargador USB de 3 A.
 - No miden la temperatura de la batería: no la cargues a 0 °C o menos.
-- La MaxMicro D lleva un oscilador para el USB, que necesita [su propio DAPLink](maxmicro-ch32v203/README.md#el-oscilador-del-usb).
+- La MaxMicro D lleva un oscilador para el USB, que necesita [su propio DAPLink](maxmicro/ch32v203/README.md#el-oscilador-del-usb).
 
 ### 📻 Rev G: radio incluida
 
@@ -242,7 +242,13 @@ nrf54lm20a-chip/     Rev F
 e80-lr2021/          Rev G
 *-sin-cargador/      Las -NC
 *-economica/         Las -ECO
-maxmicro-*/          Las MaxMicro
+maxmicro/            Las MaxMicro
+  ├─ ch32v203/       MaxMicro D
+  ├─ stm32c071/      MaxMicro C.2
+  ├─ nrf54lm20a/     MaxMicro E
+  └─ nrf54lm20a-chip/  MaxMicro F
+
+Dentro de cada placa:
   ├─ hardware/       Proyecto de KiCad 10
   ├─ fabricacion/    Gerbers, BOM, CPL y esquema en PDF
   ├─ 5v/             La versión -5V

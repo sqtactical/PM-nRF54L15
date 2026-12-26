@@ -1,13 +1,13 @@
-[← Volver al inicio](../README.md) · [🇬🇧 English](README.en.md)
+[← Volver al inicio](../../README.md) · [🇬🇧 English](README.en.md)
 
 # MaxMicro rev C.2: nRF54L15 y STM32C071
 
 ![Las dos caras de la placa](docs/caras.png)
 
 > [!IMPORTANT]
-> **Versión 2.1.** RAW es la batería, unido a B+, como en el Pro Micro original. Si necesitas una salida de 5 V ahí, fabrica la [versión `-5V`](5v/). En las placas v1.0 (sin número en la serigrafía) **no conectes nunca una batería a RAW**: [por qué](../VERSIONES.md).
+> **Versión 2.1.** RAW es la batería, unido a B+, como en el Pro Micro original. Si necesitas una salida de 5 V ahí, fabrica la [versión `-5V`](5v/). En las placas v1.0 (sin número en la serigrafía) **no conectes nunca una batería a RAW**: [por qué](../../VERSIONES.md).
 
-Es la [rev C.2](../stm32c071/README.md) con un **cargador conmutado de hasta 2 A** en la cara inferior. Mide lo mismo y tiene los mismos 24 pines.
+Es la [rev C.2](../../stm32c071/README.md) con un **cargador conmutado de hasta 2 A** en la cara inferior. Mide lo mismo y tiene los mismos 24 pines.
 
 - **Carga**: 0,5 A de fábrica, 1 A o 2 A uniendo un puente.
 - **Firmware**: el mismo que el de la rev C.2, porque no cambia ningún pin.
@@ -45,7 +45,7 @@ El camino de 2 A está calculado sobre el cobre de la placa: menos de 10 mΩ por
 
 ![Pinout](docs/pinout.png)
 
-La programación es como en la [rev C.2](../stm32c071/README.md). En la cara inferior, los pads `SD`, `BT` y `RS` del STM32 cambian de sitio.
+La programación es como en la [rev C.2](../../stm32c071/README.md). En la cara inferior, los pads `SD`, `BT` y `RS` del STM32 cambian de sitio.
 
 ## Fabricarla
 
@@ -53,7 +53,7 @@ Usa `fabricacion/gerbers.zip`, `BOM.csv` y `CPL.csv`: 4 capas, 1,6 mm, cobre ext
 
 - Pide el montaje **por las dos caras**.
 - Revisa en la previsualización el giro del cargador **U4**. No pude contrastarlo con la huella de LCSC.
-- Lee también las [comprobaciones antes de pedir](../ch32v203/README.md#comprobar-antes-de-pedir).
+- Lee también las [comprobaciones antes de pedir](../../ch32v203/README.md#comprobar-antes-de-pedir).
 
 Para EasyEDA Pro, importa `easyeda/importar-en-easyeda.zip`.
 

@@ -30,7 +30,7 @@ They plug in where your Pro Micro nRF52840 used to go.
 | I want… | Board |
 |---|---|
 | To replace a Pro Micro nRF52840 with no fuss | ⭐ [**Rev D**](ch32v203/README.en.md) |
-| To charge a large battery faster, at up to 2 A | [**MaxMicro D**](maxmicro-ch32v203/README.en.md) |
+| To charge a large battery faster, at up to 2 A | [**MaxMicro D**](maxmicro/ch32v203/README.en.md) |
 | Cheap JLCPCB assembly, soldering the module myself | [**Rev D-ECO**](ch32v203-economica/README.en.md) or [**C.2-ECO**](stm32c071-economica/README.en.md) |
 | A complete node, with the LoRa radio included | [**Rev G**](e80-lr2021/README.en.md). It does not plug into a Pro Micro socket |
 | Native USB, with no second chip | [**Rev E**](nrf54lm20a/README.en.md), with a module, or [**rev F**](nrf54lm20a-chip/README.en.md), with the bare chip |
@@ -46,10 +46,10 @@ They plug in where your Pro Micro nRF52840 used to go.
 | [**E**](nrf54lm20a/README.en.md) | nRF54LM20A, Minew module | Native | 100 or 470 mA | 27 |
 | [**F**](nrf54lm20a-chip/README.en.md) | nRF54LM20A, bare chip | Native | 100 or 470 mA | 48 |
 | [**G**](e80-lr2021/README.en.md), with LR2021 radio | nRF54L15, Ebyte E73 module | CH32V203 | 100 or 470 mA | 36 |
-| [**MaxMicro D**](maxmicro-ch32v203/README.en.md) | Same as D | CH32V203 | 0.5, 1 or 2 A | 41 |
-| [**MaxMicro C.2**](maxmicro-stm32c071/README.en.md) | Same as C.2 | STM32C071 | 0.5, 1 or 2 A | 37 |
-| [**MaxMicro E**](maxmicro-nrf54lm20a/README.en.md) | Same as E | Native | 0.5, 1 or 2 A | 36 |
-| [**MaxMicro F**](maxmicro-nrf54lm20a-chip/README.en.md) | Same as F | Native | 0.5, 1 or 2 A | 56 |
+| [**MaxMicro D**](maxmicro/ch32v203/README.en.md) | Same as D | CH32V203 | 0.5, 1 or 2 A | 41 |
+| [**MaxMicro C.2**](maxmicro/stm32c071/README.en.md) | Same as C.2 | STM32C071 | 0.5, 1 or 2 A | 37 |
+| [**MaxMicro E**](maxmicro/nrf54lm20a/README.en.md) | Same as E | Native | 0.5, 1 or 2 A | 36 |
+| [**MaxMicro F**](maxmicro/nrf54lm20a-chip/README.en.md) | Same as F | Native | 0.5, 1 or 2 A | 56 |
 
 You set the current with a solder jumper; if you leave it alone, you get the lowest one. Check how much your battery accepts.
 
@@ -80,16 +80,16 @@ D and C.2 adapted to JLCPCB's economic assembly. Same pins and same firmware.
 | Parts with a surcharge at JLCPCB | 5 | 4 |
 | USB chip firmware | DAPLink, already exists | Our own, tested only in a simulator |
 
-### ⚡ MaxMicro
+### ⚡ [MaxMicro](maxmicro/README.en.md)
 
-<img src="maxmicro-ch32v203/docs/caras.png" alt="Both sides of the MaxMicro D, with the charger underneath" width="65%">
+<img src="maxmicro/ch32v203/docs/caras.png" alt="Both sides of the MaxMicro D, with the charger underneath" width="65%">
 
 Made for **portable nodes**: same size and same pins, with a charger of up to 2 A on the bottom side.
 
 - They have parts on both sides and stick out 1 to 1.5 mm underneath.
 - At 2 A they need a battery of 2000 mAh or more and a 3 A USB charger.
 - They do not measure battery temperature: do not charge it at 0 °C or below.
-- The MaxMicro D has an oscillator for USB, which needs [its own DAPLink build](maxmicro-ch32v203/README.en.md#the-usb-oscillator).
+- The MaxMicro D has an oscillator for USB, which needs [its own DAPLink build](maxmicro/ch32v203/README.en.md#the-usb-oscillator).
 
 ### 📻 Rev G: radio included
 
@@ -242,7 +242,13 @@ nrf54lm20a-chip/     Rev F
 e80-lr2021/          Rev G
 *-sin-cargador/      The -NC boards (no charger)
 *-economica/         The -ECO boards (low cost)
-maxmicro-*/          The MaxMicro boards
+maxmicro/            The MaxMicro boards
+  ├─ ch32v203/       MaxMicro D
+  ├─ stm32c071/      MaxMicro C.2
+  ├─ nrf54lm20a/     MaxMicro E
+  └─ nrf54lm20a-chip/  MaxMicro F
+
+Inside each board:
   ├─ hardware/       KiCad 10 project
   ├─ fabricacion/    Gerbers, BOM, CPL and schematic PDF
   ├─ 5v/             The -5V version

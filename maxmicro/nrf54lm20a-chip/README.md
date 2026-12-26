@@ -1,18 +1,21 @@
-[← Volver al inicio](../README.md) · [🇬🇧 English](README.en.md)
+[← Volver al inicio](../../README.md) · [🇬🇧 English](README.en.md)
 
-# MaxMicro rev E: nRF54LM20A en módulo
+# MaxMicro rev F: nRF54LM20A, chip desnudo
 
 ![Las dos caras de la placa](docs/caras.png)
 
 > [!IMPORTANT]
-> **Versión 2.1.** RAW es la batería, unido a B+, como en el Pro Micro original. Si necesitas una salida de 5 V ahí, fabrica la [versión `-5V`](5v/). En las placas v1.0 (sin número en la serigrafía) **no conectes nunca una batería a RAW**: [por qué](../VERSIONES.md).
+> **Versión 2.1.** RAW es la batería, unido a B+, como en el Pro Micro original. Si necesitas una salida de 5 V ahí, fabrica la [versión `-5V`](5v/). En las placas v1.0 (sin número en la serigrafía) **no conectes nunca una batería a RAW**: [por qué](../../VERSIONES.md).
 
-Es la [rev E](../nrf54lm20a/README.md) con un **cargador conmutado de hasta 2 A** en la cara inferior. Mide lo mismo y tiene los mismos 24 pines.
+Es la [rev F](../../nrf54lm20a-chip/README.md) con un **cargador conmutado de hasta 2 A** en la cara inferior. Mide lo mismo y tiene los mismos 24 pines.
 
 - **Carga**: 0,5 A de fábrica, 1 A o 2 A uniendo un puente.
-- **Firmware**: [el mismo que el de la rev E](../firmware/README.md#nrf54lm20a-rev-e-y-f), que compila pero está sin probar.
-- **Piezas**: 36, montadas **por las dos caras**. La inferior ya no es plana: sobresale entre 1 y 1,5 mm.
+- **Firmware**: [el mismo que el de la rev F](../../firmware/README.md#nrf54lm20a-rev-e-y-f), que compila pero está sin probar.
+- **Piezas**: 56, montadas **por las dos caras**. La inferior ya no es plana: sobresale entre 1 y 1,5 mm.
 - **Estado**: pasa ERC y DRC sin errores. **No fabricada ni probada.**
+
+> [!CAUTION]
+> La radio Bluetooth está **sin ajustar**, y el cargador conmutado añade ruido cerca. Lee el [aviso de RF](../../nrf54lm20a-chip/README.md) antes de fabricarla.
 
 ## Elegir la corriente
 
@@ -35,7 +38,7 @@ Si unes los dos, manda el de 2 A. Comprueba siempre la corriente de carga que ad
 
 - **Cargador**: ETA6003, conmutado a 3 MHz, hasta 4,2 V. Si el puerto USB no da suficiente, baja la corriente solo.
 - **LED rojo**: indica el estado de la carga.
-- **Con batería y sin USB**, la placa se alimenta por un diodo, como en la rev E.
+- **Con batería y sin USB**, la placa se alimenta por un diodo, como en la rev F.
 - **RAW** está unido a B+: conecta la batería a uno de los dos, nunca 5 V.
 - **Ruido**: el cargador solo conmuta con el USB conectado. Está en el lado del USB, lejos de la antena, pero no se ha medido cuánto afecta a la radio.
 
@@ -45,7 +48,7 @@ El camino de 2 A está calculado sobre el cobre de la placa: menos de 10 mΩ por
 
 ![Pinout](docs/pinout.png)
 
-La programación y los pads de prueba son como en la [rev E](../nrf54lm20a/README.md).
+La programación y los pads de prueba son como en la [rev F](../../nrf54lm20a-chip/README.md).
 
 ## Fabricarla
 
@@ -53,7 +56,7 @@ Usa `fabricacion/gerbers.zip`, `BOM.csv` y `CPL.csv`: 4 capas, 1,6 mm, cobre ext
 
 - Pide el montaje **por las dos caras**.
 - Revisa en la previsualización el giro del cargador **U4**. No pude contrastarlo con la huella de LCSC.
-- Lee también las [comprobaciones antes de pedir](../ch32v203/README.md#comprobar-antes-de-pedir).
+- Lee también las [comprobaciones antes de pedir](../../ch32v203/README.md#comprobar-antes-de-pedir).
 
 Para EasyEDA Pro, importa `easyeda/importar-en-easyeda.zip`.
 

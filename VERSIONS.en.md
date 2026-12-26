@@ -79,7 +79,7 @@ New board: C.2 on 2 layers, with basic parts and a USB connector that sits on to
 - New capacitor (C23) 3 mm from the charger, whose own capacitors were 7 mm away or more.
 - **Smaller voltage spike when you plug in USB**: C1 is now 22 µF with a 0.47 Ω resistor in series (R25). By calculation, a live 1 m cable used to give over 7 V and now gives about 5.6 V.
 - MaxMicro D: capacitor at the input of the CH32 regulator (C24).
-- MaxMicro D: **8 MHz oscillator for USB** (Y1), on the bottom side. For it to have any effect you must flash [our DAPLink build](maxmicro-ch32v203/README.en.md#the-usb-oscillator), only tested in a simulator.
+- MaxMicro D: **8 MHz oscillator for USB** (Y1), on the bottom side. For it to have any effect you must flash [our DAPLink build](maxmicro/ch32v203/README.en.md#the-usb-oscillator), only tested in a simulator.
 - MaxMicro E: capacitor next to the module's supply pin (C24).
 - Brighter green LED.
 
