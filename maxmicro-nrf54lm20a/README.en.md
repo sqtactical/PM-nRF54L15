@@ -4,11 +4,14 @@
 
 ![Both sides of the board](docs/caras.png)
 
+> [!IMPORTANT]
+> **Version 2.1.** RAW is the battery, wired to B+, as on the original Pro Micro. If you need a 5 V output there, build the [`-5V` version](5v/). On v1.0 boards (no number on the silkscreen) **never connect a battery to RAW**: [why](../VERSIONS.en.md).
+
 This is [rev E](../nrf54lm20a/README.en.md) with a **switching charger of up to 2 A** on the bottom side. Same size and same 24 pins.
 
 - **Charging**: 0.5 A by default, 1 A or 2 A by closing a jumper.
 - **Firmware**: [the same as rev E](../firmware/README.en.md#nrf54lm20a-rev-e-and-f), which builds but is untested.
-- **Parts**: 33, assembled **on both sides**. The bottom is no longer flat: parts stick out 1 to 1.5 mm.
+- **Parts**: 36, assembled **on both sides**. The bottom is no longer flat: parts stick out 1 to 1.5 mm.
 - **Status**: passes ERC and DRC with no errors. **Not built or tested.**
 
 ## Choosing the current
@@ -33,7 +36,7 @@ If you close both, 2 A wins. Always check the charging current your battery acce
 - **Charger**: ETA6003, switching at 3 MHz, up to 4.2 V. If the USB port cannot supply enough, it lowers the current by itself.
 - **Red LED**: shows the charging status.
 - **On battery without USB**, the board is powered through a diode, as in rev E.
-- **RAW** takes 5.5 V at most and does not charge the battery.
+- **RAW** is wired to B+: connect the battery to either one, never 5 V.
 - **Noise**: the charger only switches while USB is connected. It sits at the USB end, away from the antenna, but its effect on the radio has not been measured.
 
 The 2 A path was calculated on the actual board copper: under 10 mΩ per section and 0.7 A at most per via. These are calculations, not measurements.

@@ -4,6 +4,9 @@
 
 ![Las dos caras de la placa](docs/caras.png)
 
+> [!IMPORTANT]
+> **Versión 2.0.** RAW es la batería, unido a B+, como en el Pro Micro original. Si necesitas una salida de 5 V ahí, fabrica la [versión `-5V`](5v/). En las placas v1.0 (sin número en la serigrafía) **no conectes nunca una batería a RAW**: [por qué](../VERSIONES.md).
+
 El **nRF54LM20A** (nRF54L20) soldado directamente en la placa, **sin módulo**. Lleva USB propio, los dos cristales, la red de RF, una antena cerámica y un conector IPEX. Nada sobresale por debajo: mide 18 × 33 mm.
 
 - **Chip**: nRF54LM20A-QGAA, QFN52 de 6 × 6 mm.
@@ -24,7 +27,7 @@ Hay también una [versión sin cargador](../nrf54lm20a-chip-sin-cargador/README.
 
 | Izquierda | Función | nRF54LM20A | | Derecha | Función | nRF54LM20A |
 |---|---|---|---|---|---|---|
-| 006 | Serial2 RX | P1.05 | | RAW | 5 V del USB o batería, tras diodo |  |
+| 006 | Serial2 RX | P1.05 | | RAW | Batería +, igual que B+ |  |
 | 008 | Serial2 TX | P1.04 | | GND |  |  |
 | GND |  |  | | RST | Reset | nRESET |
 | GND |  |  | | VCC | **3,3 V** |  |
@@ -82,7 +85,7 @@ La zona de la antena, abajo a la izquierda, no lleva cobre en ninguna capa salvo
 
 - Batería LiPo de una celda en **B+** y **B-**. **Sin protección contra polaridad inversa**: usa baterías con protección.
 - **Carga a 100 mA** de fábrica. Con el puente `470mA` (JP1, cara inferior) sube a unos 470 mA, solo para baterías de 500 mAh o más y con un puerto USB de 1 A o más. Si el cargador se calienta, él mismo baja la corriente.
-- RAW admite 5,5 V como máximo. Solo carga desde el USB, no desde RAW.
+- RAW y B+ son el mismo punto: conecta la batería a uno de los dos, nunca 5 V. Solo carga desde el USB.
 
 ## Fabricación
 

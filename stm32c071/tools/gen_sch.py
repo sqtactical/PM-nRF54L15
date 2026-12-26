@@ -171,7 +171,7 @@ for t, x, y in [("USB-C Y PROTECCION ESD", 15, 22), ("MODULO nRF54L15", 75, 22),
     body += f'\t(text "{t}" (exclude_from_sim no) (at {x} {y} 0) (effects (font (size 2 2) (bold yes)) (justify left)) (uuid "{uid("t" + t)}"))\n'
 libs = "".join(re.sub(r"^", "\t", b.rstrip("\n"), flags=re.M) + "\n" for b in used.values())
 w(NAME + ".kicad_sch", f'(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0") (uuid "{root}") (paper "A3")\n'
-  f'\t(title_block (title "Pro Micro nRF54L15 + USB") (rev "C.2") (comment 1 "Modulo Ebyte E73 + STM32C071 como puente USB"))\n\t(lib_symbols\n{libs}\t)\n{body}'
+  f'\t(title_block (title "Pro Micro nRF54L15 + USB") (rev "{REV} v{VER}") (comment 1 "Modulo Ebyte E73 + STM32C071 como puente USB"))\n\t(lib_symbols\n{libs}\t)\n{body}'
   f'\t(sheet_instances (path "/" (page "1")))\n)\n')
 pro = os.path.join(ROOT, NAME + ".kicad_pro")
 rules = {"min_clearance": 0.127, "min_track_width": 0.127, "min_via_diameter": 0.45, "min_via_annular_width": 0.1, "min_through_hole_diameter": 0.2,

@@ -4,6 +4,9 @@
 
 ![Las dos caras de la placa](docs/caras.png)
 
+> [!IMPORTANT]
+> **Versión 2.0.** RAW es la batería, unido a B+, como en el Pro Micro original. Si necesitas una salida de 5 V ahí, fabrica la [versión `-5V`](5v/). En las placas v1.0 (sin número en la serigrafía) **no conectes nunca una batería a RAW**: [por qué](../VERSIONES.md).
+
 Es la rev C (STM32, USB-C empotrado y cara inferior plana) con el **pinout de Meshtastic** en vez del de Arduino. Por fuera tiene los mismos pines que la [variante CH32V203](../ch32v203/README.md); el chip USB es un **STM32C071G8U6**.
 
 - **Módulo**: E73-2G4M54LP(15) (antena PCB) o E73-2G4M08S1FX (conector IPEX). Mismos 40 pads.
@@ -17,7 +20,7 @@ Es la rev C (STM32, USB-C empotrado y cara inferior plana) con el **pinout de Me
 
 | Izquierda | Función | nRF54L15 | | Derecha | Función | nRF54L15 |
 |---|---|---|---|---|---|---|
-| 006 | Serial2 RX | P1.05 | | RAW | 5 V del USB o batería, tras diodo | |
+| 006 | Serial2 RX | P1.05 | | RAW | Batería +, igual que B+ | |
 | 008 | Serial2 TX | P1.06 | | GND | | |
 | GND | | | | RST | Reset | nRESET |
 | GND | | | | VCC | **3,3 V** | |
@@ -50,7 +53,7 @@ Internos del nRF: LED P2.00 (activo alto), batería/2 en P1.04 (AIN0), consola c
 
 - Batería LiPo de una celda en **B+** (encima de RAW) y **B-** (encima de 006). **Sin protección contra polaridad inversa**: usa baterías con protección.
 - **Carga a 100 mA** de fábrica. Con el puente `470mA` (JP1, cara inferior) sube a unos 470 mA, solo para baterías de 500 mAh o más y con un puerto USB de 1 A o más. Si el cargador se calienta, él mismo baja la corriente.
-- RAW admite 5,5 V como máximo. Solo carga desde el USB, no desde RAW.
+- RAW y B+ son el mismo punto: conecta la batería a uno de los dos, nunca 5 V. Solo carga desde el USB.
 
 ## Fabricación
 

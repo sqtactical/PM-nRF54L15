@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "Pro Micro nRF54LM20A")
-		(rev "F")
+		(rev "F v2.0")
 		(comment 1 "nRF54LM20A-QGAA sin modulo, USB nativo, antena ceramica")
 	)
 	(lib_symbols
@@ -8142,7 +8142,7 @@
 			)
 		)
 	)
-	(global_label "VSYS"
+	(global_label "VBAT"
 		(shape passive)
 		(at 207.01 50.8 0)
 		(effects

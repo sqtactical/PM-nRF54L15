@@ -9,6 +9,7 @@ W, H = 18.0, 33.0
 OX, OY = 100.0, 60.0   # esquina de la placa en la hoja
 PCB = os.path.join(ROOT, NAME + ".kicad_pcb")
 JS = os.path.join(HERE, "route_in.json"); JO = os.path.join(HERE, "route_out.json")
+if L2: JO = os.path.join(HERE, "route_2l.json")
 def P(x, y): return VECTOR2I(FromMM(OX + x), FromMM(OY + y))
 
 def text(b, s, x, y, layer, size=0.8, rot=0, th=0.13):
@@ -38,9 +39,9 @@ THERMAL = [("U4", dx, dy) for dx in (-0.5, 0.5) for dy in (-0.35, 0.35)] + [("U2
 
 def place():
     if os.path.exists(PCB): os.remove(PCB)   # lo regenera este mismo script
-    b = pcbnew.CreateEmptyBoard(); b.SetCopperLayerCount(4)
+    b = pcbnew.CreateEmptyBoard(); b.SetCopperLayerCount(2 if L2 else 4)
     ds = b.GetDesignSettings(); ds.SetBoardThickness(FromMM(1.6))
-    b.SetLayerName(pcbnew.In1_Cu, "GND.Cu"); b.SetLayerName(pcbnew.In2_Cu, "3V3.Cu")
+    L2 or (b.SetLayerName(pcbnew.In1_Cu, "GND.Cu"), b.SetLayerName(pcbnew.In2_Cu, "3V3.Cu"))
     root = ET.parse(os.path.join(HERE, "netlist.xml")).getroot()
     nets = {}; pinnet = {}
     for n in root.find("nets"):
@@ -84,7 +85,7 @@ def place():
         else: text(b, nm, 2.72, y - 0.1, FS, 0.7, 90, 0.12)   # bajo el ultimo pad no hay sitio
     text(b, "470", 1.3, 15.22, FS, 0.7, 0, 0.11); text(b, "BOOT", 16.45, 25.2, FS, 0.7, 0, 0.11)
     text(b, "B+", 16.75, 2.57, FS, 0.7, 0, 0.12); text(b, "B-", 1.25, 2.57, FS, 0.7, 0, 0.12)
-    plate(b, "nRF54L15", 5, 12.0, 13, 14.15, 1.02, BS); plate(b, "LR2021", 5, 14.3, 13, 16.45, 1.02, BS); text(b, "rev G", 9, 18.2, BS, 0.9)
+    plate(b, "nRF54L15", 5, 12.0, 13, 14.15, 1.02, BS); plate(b, "LR2021", 5, 14.3, 13, 16.45, 1.02, BS); text(b, f"rev G v{VER}", 9, 18.2, BS, 0.9)
     text(b, "2.4", 11.6, 8.6, BS, 0.7, 0, 0.11); text(b, "868/915", 6.6, 8.6, BS, 0.7, 0, 0.11)
     pcbnew.SaveBoard(PCB, b, True)
     pads = []; fps = []
@@ -114,6 +115,6 @@ def finish():
     tv = [dict(x=c["pcb"][0] + dx, y=c["pcb"][1] + dy, net="GND") for ref, dx, dy in THERMAL for c in COMPS if c["ref"] == ref]
     for v in r["vias"] + tv:
         k = pcbnew.PCB_VIA(b); k.SetPosition(P(v["x"], v["y"])); k.SetWidth(FromMM(0.5)); k.SetDrill(FromMM(0.3)); k.SetNet(b.FindNet(v["net"])); b.Add(k)
-    zone(b, pcbnew.F_Cu, "GND"); zone(b, pcbnew.In1_Cu, "GND"); zone(b, pcbnew.In2_Cu, "+3V3"); zone(b, pcbnew.B_Cu, "GND")
+    zone(b, pcbnew.F_Cu, "GND"); L2 or zone(b, pcbnew.In1_Cu, "GND"); L2 or zone(b, pcbnew.In2_Cu, "+3V3"); zone(b, pcbnew.B_Cu, "GND")
     pcbnew.ZONE_FILLER(b).Fill(b.Zones()); pcbnew.SaveBoard(PCB, b, True); print("pistas", len(r["tracks"]), "vias", len(r["vias"]))
 {"place": place, "finish": finish}[sys.argv[1]]()

@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "Pro Micro nRF54LM20A")
-		(rev "E")
+		(rev "E v2.0")
 		(comment 1 "Modulo Minew ME54BS13 con USB nativo de alta velocidad")
 	)
 	(lib_symbols
@@ -8830,7 +8830,7 @@
 			)
 		)
 	)
-	(global_label "VSYS"
+	(global_label "VBAT"
 		(shape passive)
 		(at 207.01 50.8 0)
 		(effects

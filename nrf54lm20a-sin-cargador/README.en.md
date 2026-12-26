@@ -4,7 +4,10 @@
 
 ![Both sides of the board](docs/caras.png)
 
-This is the [nRF54LM20A variant](../nrf54lm20a/README.en.md) **without the battery charger**, for nodes powered over USB or RAW, or whose battery is charged elsewhere. It has 21 parts to assemble instead of 27.
+> [!IMPORTANT]
+> **Version 2.0.** RAW is the battery, wired to B+, as on the original Pro Micro. If you need a 5 V output there, build the [`-5V` version](5v/). On v1.0 boards (no number on the silkscreen) **never connect a battery to RAW**: [why](../VERSIONS.en.md).
+
+This is the [nRF54LM20A variant](../nrf54lm20a/README.en.md) **without the battery charger**, for nodes powered over USB, or whose battery is charged elsewhere. It has 21 parts to assemble instead of 27.
 
 - **Same as the original**: pins, module, signal routing and USB. Both will share the same firmware.
 - **Removed**: the MCP73831 charger (U4), its resistors (R5, R10), the charge LED (LED2, R7), C4 and the `470mA` jumper (JP1).
@@ -13,7 +16,7 @@ This is the [nRF54LM20A variant](../nrf54lm20a/README.en.md) **without the batte
 ## Power
 
 - **USB**: 5 V from the USB-C connector.
-- **RAW**: 5.5 V at most.
+- **RAW**: wired to B+, it is the battery.
 - **Battery**: B+ and B- are still there and power the board through a diode, but **USB does not charge it**. Use a protected single-cell LiPo and charge it separately.
 
 > [!WARNING]

@@ -4,11 +4,14 @@
 
 ![Las dos caras de la placa](docs/caras.png)
 
+> [!IMPORTANT]
+> **Versión 2.1.** RAW es la batería, unido a B+, como en el Pro Micro original. Si necesitas una salida de 5 V ahí, fabrica la [versión `-5V`](5v/). En las placas v1.0 (sin número en la serigrafía) **no conectes nunca una batería a RAW**: [por qué](../VERSIONES.md).
+
 Es la [rev C.2](../stm32c071/README.md) con un **cargador conmutado de hasta 2 A** en la cara inferior. Mide lo mismo y tiene los mismos 24 pines.
 
 - **Carga**: 0,5 A de fábrica, 1 A o 2 A uniendo un puente.
 - **Firmware**: el mismo que el de la rev C.2, porque no cambia ningún pin.
-- **Piezas**: 35, montadas **por las dos caras**. La inferior ya no es plana: sobresale entre 1 y 1,5 mm.
+- **Piezas**: 37, montadas **por las dos caras**. La inferior ya no es plana: sobresale entre 1 y 1,5 mm.
 - **Estado**: pasa ERC y DRC sin errores. **No fabricada ni probada.**
 
 ## Elegir la corriente
@@ -33,7 +36,7 @@ Si unes los dos, manda el de 2 A. Comprueba siempre la corriente de carga que ad
 - **Cargador**: ETA6003, conmutado a 3 MHz, hasta 4,2 V. Si el puerto USB no da suficiente, baja la corriente solo.
 - **LED rojo**: indica el estado de la carga.
 - **Con batería y sin USB**, la placa se alimenta por un diodo, como en la rev C.2.
-- **RAW** admite 5,5 V como máximo y no carga la batería.
+- **RAW** está unido a B+: conecta la batería a uno de los dos, nunca 5 V.
 - **Ruido**: el cargador solo conmuta con el USB conectado. Está en el lado del USB, lejos de la antena, pero no se ha medido cuánto afecta a la radio.
 
 El camino de 2 A está calculado sobre el cobre de la placa: menos de 10 mΩ por tramo y 0,7 A como mucho por vía. Son cálculos, no medidas.

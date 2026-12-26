@@ -5,7 +5,7 @@ const G = 0.05, NX = Math.round(D.W / G) + 1, NY = Math.round(D.H / G) + 1, N = 
 const CLR = 0.135, VR = 0.25, HOLE = 0.15, EDGE = 0.22, H2H = 0.26;
 const PLANES = new Set(['GND', '+3V3']);
 const width = n => PLANES.has(n) ? 0.25 : /VBUS$|VSYS|VBAT/.test(n) ? 0.3 : /VUSB/.test(n) ? 0.2 : /^(DCC|DECD|DECA|DECRF|DECD_R|RF_ANT|DECUSB)$/.test(n) ? 0.2 : /^RF_/.test(n) ? 0.35 : 0.15;
-const DEADLINE = Date.now() + 50000, SEED = +(process.argv[2] || 0);
+const DEADLINE = Date.now() + (+process.env.SEG || 50000), SEED = +(process.argv[2] || 0);
 let rs = SEED * 7919 + 1; const rnd = () => (rs = (rs * 48271) % 2147483647) / 2147483647;
 
 function segDist(px, py, a, b) {
@@ -21,7 +21,7 @@ function polyDist(px, py, P) {
   }
   return ins ? 0 : d;
 }
-const DONE = new Set(['J1.A4', 'J1.A9', 'J1.B4', 'J1.B9', 'D1.2', 'C1.1', 'R24.1', 'R24.2', 'R23.1', 'R23.2', 'R22.1', 'R22.2', 'R21.1', 'R21.2', 'U4.11', 'U4.12', 'U4.13', 'J1.B6', 'J1.B7', 'R1.2', 'U3.1', 'U4.1', 'U4.2', 'U4.3', 'U4.4', 'U4.5', 'U4.6', 'U4.7', 'U4.8', 'U4.10', 'U4.14', 'U4.15', 'U4.16', 'U4.17', 'L6.1', 'L6.2', 'C4.1', 'C4.2', 'C20.1', 'C21.1', 'C22.1', 'C22.2', 'J3.1', 'U2.19', 'U2.20', 'R2.1', 'R2.2', 'J1.B5', 'U5.4', 'U5.6', 'J1.A7', 'J1.A6', 'U5.3', 'U5.1', 'U5.2', 'U5.5']);   // ya unidos por el par USB fijo (queda un pad de cada red en U5)
+const DONE = new Set(['J1.A4', 'J1.A9', 'J1.B4', 'J1.B9', 'D1.2', 'J1.A12', 'J1.B1', 'C1.1', 'C1.2', 'R25.1', 'C23.1', 'C23.2', 'C24.1', 'R24.1', 'R24.2', 'R23.1', 'R23.2', 'R22.1', 'R22.2', 'R21.1', 'R21.2', 'U4.11', 'U4.12', 'U4.13', 'J1.B6', 'J1.B7', 'R1.2', 'U3.1', 'U4.1', 'U4.2', 'U4.3', 'U4.4', 'U4.5', 'U4.6', 'U4.7', 'U4.8', 'U4.10', 'U4.14', 'U4.15', 'U4.16', 'U4.17', 'L6.1', 'L6.2', 'C4.1', 'C4.2', 'C20.1', 'C21.1', 'C22.1', 'C22.2', 'J3.1', 'U2.19', 'U2.20', 'R2.1', 'R2.2', 'J1.B5', 'U5.4', 'U5.6', 'J1.A7', 'J1.A6', 'U5.3', 'U5.1', 'U5.2', 'U5.5']);   // ya unidos por el par USB fijo (queda un pad de cada red en U5)
 for (const [net, x1, y1, x2, y2, w] of D.fixed) {
   const L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L * w / 2, uy = (y2 - y1) / L * w / 2;
   D.pads.push({ ref: 'fix', num: '', net, layers: [0], th: false, npth: false, x: 0, y: 0, obs: true,
@@ -104,6 +104,7 @@ const DX = [1, 1, 0, -1, -1, -1, 0, 1], DY = [0, 1, 1, 1, 0, -1, -1, -1];
 const dist = new Float32Array(3 * N), from = new Int32Array(3 * N), dirv = new Int8Array(3 * N), done = new Uint8Array(3 * N);
 const bbS = s => [Math.min(s.a[0], s.b[0]), Math.min(s.a[1], s.b[1]), Math.max(s.a[0], s.b[0]), Math.max(s.a[1], s.b[1])];
 
+const FRZ = process.env.FREEZE === '1';
 function route(job, penalty) {
   const { hard, via } = fixedMaps(job.net, job.hw);
   const soft = [new Uint8Array(N), new Uint8Array(N), new Uint8Array(N)], vsoft = new Uint8Array(N), vhard = new Uint8Array(N);
@@ -123,6 +124,11 @@ function route(job, penalty) {
   const src = new Set(); let todo = job.pads.slice(1);
   const addPad = p => { for (const l of p.layers) src.add(l * N + p.cy * NX + p.cx); };
   addPad(job.pads[0]);
+  if (job.from) {
+    src.clear(); todo = [job.pads[0]]; const f = job.from, add = (x, y, l) => src.add(l * N + Math.round(y / G) * NX + Math.round(x / G));
+    for (const s of f.segs) { const L = Math.hypot(s.b[0] - s.a[0], s.b[1] - s.a[1]), n = Math.round(L / G) || 1; for (let i = 0; i <= n; i++) add(s.a[0] + (s.b[0] - s.a[0]) * i / n, s.a[1] + (s.b[1] - s.a[1]) * i / n, s.l); }
+    for (const p of f.pads) addPad(p);
+  }
   const run = () => {
     dist.fill(1e9); done.fill(0); from.fill(-1); dirv.fill(-1);
     const tgt = new Map(); let hx0 = 1e9, hy0 = 1e9, hx1 = -1e9, hy1 = -1e9;
@@ -134,16 +140,16 @@ function route(job, penalty) {
       const u = H.pop(); if (done[u]) continue; done[u] = 1;
       const l = (u / N) | 0, c = u - l * N, x = c % NX, y = (c / NX) | 0;
       if (tgt.has(u)) return { end: u, pad: tgt.get(u) };
-      const canVia = !via[c] && !vhard[c];
+      const canVia = !via[c] && !vhard[c] && !(FRZ && vsoft[c]);
       if (job.plane && canVia && (!vsoft[c] || dist[u] > 0 && penalty < 1e4 && done[u] && false)) return { end: u, planeVia: c };
       for (let d = 0; d < 8; d++) {
         const nx = x + DX[d], ny = y + DY[d]; if (nx < 0 || ny < 0 || nx >= NX || ny >= NY) continue;
-        const nc = ny * NX + nx, v = l * N + nc; if (done[v] || hard[l][nc]) continue;
+        const nc = ny * NX + nx, v = l * N + nc; if (done[v] || hard[l][nc] || (FRZ && soft[l][nc])) continue;
         const pd = dirv[u]; let turn = 0; if (pd >= 0 && pd !== d) { const k = Math.abs(pd - d), kk = Math.min(k, 8 - k); turn = kk === 1 ? 0.6 : kk === 2 ? 3 : 20; }
         const w = (d & 1 ? 1.4142 : 1) * (LC[l] + hist[l][nc]) + turn + (soft[l][nc] ? penalty : 0), g = dist[u] + w;
         if (g < dist[v]) { dist[v] = g; from[v] = u; dirv[v] = d; H.push(g + hfn(nx, ny), v); }
       }
-      let near = false; if (canVia) for (let w = u, k = 0; k < 12 && from[w] >= 0; w = from[w], k++) if (((w / N) | 0) !== ((from[w] / N) | 0)) { near = true; break; } /* dos taladros de la misma pista, separados */ if (canVia && !near) for (let m = 0; m < 3; m++) { if (m === l) continue; const v = m * N + c; if (!done[v] && !hard[m][c]) { const g = dist[u] + 22 + (vsoft[c] ? penalty * 6 : 0); if (g < dist[v]) { dist[v] = g; from[v] = u; dirv[v] = -1; H.push(g + hfn(x, y), v); } } }
+      let near = false; if (canVia) for (let w = u, k = 0; k < 12 && from[w] >= 0; w = from[w], k++) if (((w / N) | 0) !== ((from[w] / N) | 0)) { near = true; break; } /* dos taladros de la misma pista, separados */ if (canVia && !near) for (let m = 0; m < 3; m++) { if (m === l) continue; const v = m * N + c; if (!done[v] && !hard[m][c] && !(FRZ && soft[m][c])) { const g = dist[u] + 22 + (vsoft[c] ? penalty * 6 : 0); if (g < dist[v]) { dist[v] = g; from[v] = u; dirv[v] = -1; H.push(g + hfn(x, y), v); } } }
     }
     return null;
   };
@@ -185,8 +191,71 @@ function conflicts(j) {
   for (const [v, l] of wv) mark([v[0], v[1], v[0], v[1]], VR + CLR, (i, x, y) => { if (Math.hypot(x - v[0], y - v[1]) < VR + CLR) hist[l][i] += HB; });   // sin esto, dos redes que chocan via-pista se expulsan sin fin
   return out;
 }
-const PRI = j => /^(RF_|XC|XL|DCC|DECD|DECA|DECRF|DECUSB|TXR)/.test(j.net) ? 1 : 0;   // RF, cristales y DC/DC primero
-const queue = jobs.slice().sort((a, b) => PRI(b) - PRI(a) || (b.plane ? 1 : 0) - (a.plane ? 1 : 0) || a.len - b.len);
+const PRI = j => /^(CLK_8M|RF_|XC|XL|DCC|DECD|DECA|DECRF|DECUSB|TXR)/.test(j.net) ? 1 : 0;   // RF, cristales y DC/DC primero
+// modo incremental: BASE = trazado anterior; conserva las redes que siguen cumpliendo y rehace masa, 3V3 y las que chocan o van en RIPNET
+if (process.env.BASE) {
+  const B = JSON.parse(fs.readFileSync(process.env.BASE)), rip = new Set((process.env.RIPNET || '').split(',')), seen = new Set(), out = [], nuevos = [];
+  for (const j of jobs) {
+    if (PLANES.has(j.net) || rip.has(j.net) || seen.has(j.net)) continue; seen.add(j.net);
+    const T = B.tracks.filter(t => t.net === j.net), V = B.vias.filter(v => v.net === j.net); let bad = 0;
+    for (const t of T) {
+      const { hard } = fixedMaps(j.net, Math.min(t.w / 2, j.hw)), L = Math.hypot(t.x2 - t.x1, t.y2 - t.y1), n = Math.ceil(L / 0.1);
+      for (let i = 0; i <= n; i++) if (hard[t.l][Math.round((t.y1 + (t.y2 - t.y1) * i / n) / G) * NX + Math.round((t.x1 + (t.x2 - t.x1) * i / n) / G)]) bad++;
+    }
+    const { via } = fixedMaps(j.net, j.hw); for (const v of V) if (D.pads.some(p => p.net !== j.net && polyDist(v.x, v.y, p.poly) < VR + CLR - 0.012)) bad += 9;
+    if (T.length && !process.env.NOSPLIT) {
+      const okT = T.filter(t => { const { hard } = fixedMaps(j.net, Math.min(t.w / 2, j.hw)), L = Math.hypot(t.x2 - t.x1, t.y2 - t.y1), n = Math.ceil(L / 0.1) || 1; for (let i = 0; i <= n; i++) if (hard[t.l][Math.round((t.y1 + (t.y2 - t.y1) * i / n) / G) * NX + Math.round((t.x1 + (t.x2 - t.x1) * i / n) / G)]) return false; return true; });
+      const okV = V.filter(v => !D.pads.some(p => p.net !== j.net && polyDist(v.x, v.y, p.poly) < VR + CLR - 0.012));
+      const el = [...okT.map(t => ({ t })), ...okV.map(v => ({ v })), ...j.pads.map(p => ({ p }))], par = el.map((_, i) => i), f = i => { while (par[i] !== i) i = par[i]; return i; };
+      const sd = (x, y, t) => segDist(x, y, [t.x1, t.y1], [t.x2, t.y2]);
+      const toca = (a, b) => {
+        if (a.t && b.t) return a.t.l === b.t.l && Math.min(sd(a.t.x1, a.t.y1, b.t), sd(a.t.x2, a.t.y2, b.t), sd(b.t.x1, b.t.y1, a.t), sd(b.t.x2, b.t.y2, a.t)) < 0.02;
+        if (a.p) [a, b] = [b, a];
+        if (a.t && b.v) return sd(b.v.x, b.v.y, a.t) < 0.02; if (a.v && b.t) return sd(a.v.x, a.v.y, b.t) < 0.02;
+        if (a.t && b.p) return b.p.layers.includes(a.t.l) && (sd(b.p.cx * G, b.p.cy * G, a.t) < 0.06 || polyDist(a.t.x1, a.t.y1, b.p.poly) < 1e-6 || polyDist(a.t.x2, a.t.y2, b.p.poly) < 1e-6);
+        return false;
+      };
+      for (let a = 0; a < el.length; a++) for (let b = 0; b < a; b++) if (f(a) !== f(b) && toca(el[a], el[b])) par[f(a)] = f(b);
+      const C = {}; el.forEach((e, i) => { const c = C[f(i)] ||= { pads: [], segs: [], vias: [] }; if (e.t) c.segs.push({ a: [e.t.x1, e.t.y1], b: [e.t.x2, e.t.y2], l: e.t.l, hw: e.t.w / 2 }); if (e.v) c.vias.push([e.v.x, e.v.y]); if (e.p) c.pads.push(e.p); });
+      const cs = Object.values(C).filter(c => c.pads.length).sort((a, b) => b.pads.length - a.pads.length || b.segs.length - a.segs.length);
+      if (cs[0].segs.length && (bad > 1 || cs.length > 1)) {
+        j.pads = cs[0].pads; j.segs = cs[0].segs; j.vias = cs[0].vias; out.push(j.net + '(' + (cs.length - 1) + ' cortes)');
+        for (const c of cs.slice(1)) {
+          let own = null; if (c.segs.length) { own = { net: j.net, pads: c.pads, len: 1, segs: c.segs, vias: c.vias, hw: j.hw, rips: 0 }; nuevos.push(own); }
+          nuevos.push({ net: j.net, pads: [c.pads[0]], len: 2, segs: [], vias: [], hw: j.hw, rips: 0, from: j });
+        }
+        continue;
+      }
+    }
+    if (bad > 1 || !T.length) { out.push(j.net); continue; }
+    j.segs = T.map(t => ({ a: [t.x1, t.y1], b: [t.x2, t.y2], l: t.l, hw: t.w / 2 })); j.vias = V.map(v => [v.x, v.y]);
+  }
+  for (const n of nuevos) { n.id = jobs.length; jobs.push(n); }
+  for (const e of (process.env.ADD || '').split(',').filter(Boolean)) { const p = D.pads.find(p => p.ref + '.' + p.num === e), m = jobs.find(j => j.net === p.net && !j.from); m.pads = m.pads.filter(q => q !== p); jobs.push({ id: jobs.length, net: p.net, pads: [p], len: 2, segs: [], vias: [], hw: (+process.env.ADDW || 0.2) / 2, rips: 0, from: m }); }
+  // masa y 3V3: cada pata conserva su tramo hasta la via
+  const usadas = new Set();
+  for (const j of jobs) {
+    if (!PLANES.has(j.net) || j.ep || rip.has(j.net) || rip.has(j.net + ':' + j.pads[0].ref + '.' + j.pads[0].num)) continue;
+    const T = B.tracks.filter(t => t.net === j.net), V = B.vias.filter(v => v.net === j.net), T1 = new Set(), V1 = new Set(), p0 = j.pads[0], eq = (a, b, c, d) => Math.hypot(a - c, b - d) < 0.02;
+    let fr = []; for (const t of T) for (const [x, y] of [[t.x1, t.y1], [t.x2, t.y2]]) if (p0.layers.includes(t.l) && polyDist(x, y, p0.poly) < 1e-6) fr.push([x, y, t.l]);
+    const vis = new Set();
+    while (fr.length) {
+      const [x, y, l] = fr.pop(), k = x.toFixed(3) + ',' + y.toFixed(3) + ',' + l; if (vis.has(k)) continue; vis.add(k);
+      for (const v of V) if (eq(x, y, v.x, v.y)) { V1.add(v); if (!j.plane) fr.push([x, y, 0], [x, y, 1], [x, y, 2]); }
+      if (j.plane && V1.size) continue;
+      for (const t of T) if (t.l === l) { if (eq(x, y, t.x1, t.y1)) { T1.add(t); fr.push([t.x2, t.y2, l]); } if (eq(x, y, t.x2, t.y2)) { T1.add(t); fr.push([t.x1, t.y1, l]); } }
+    }
+    if (!V1.size) { out.push(j.net + ':' + p0.ref + '.' + p0.num); continue; }
+    let bad = 0;
+    for (const t of T1) { const { hard } = fixedMaps(j.net, t.w / 2), n = Math.ceil(Math.hypot(t.x2 - t.x1, t.y2 - t.y1) / 0.1) || 1; for (let i = 0; i <= n; i++) if (hard[t.l][Math.round((t.y1 + (t.y2 - t.y1) * i / n) / G) * NX + Math.round((t.x1 + (t.x2 - t.x1) * i / n) / G)]) bad++; }
+    for (const v of V1) if (D.pads.some(p => p.net !== j.net && polyDist(v.x, v.y, p.poly) < VR + CLR - 0.012)) bad += 9;
+    if (bad > 1) { out.push(j.net + ':' + p0.ref + '.' + p0.num); continue; }
+    j.segs = [...T1].map(t => ({ a: [t.x1, t.y1], b: [t.x2, t.y2], l: t.l, hw: t.w / 2 })); j.vias = [...V1].filter(v => !usadas.has(v)).map(v => { usadas.add(v); return [v.x, v.y]; });
+    if (!j.segs.length) j.segs = [{ a: [p0.cx * G, p0.cy * G], b: [p0.cx * G, p0.cy * G], l: p0.layers[0], hw: 0.05 }];
+  }
+  console.log('REHACE', out.concat([...rip]).join(' '));
+}
+const queue = jobs.filter(j => !j.segs.length).sort((a, b) => PRI(b) - PRI(a) || (b.plane ? 1 : 0) - (a.plane ? 1 : 0) || a.len - b.len);
 const DB = {}; let it = 0; const failed = new Set(), SF = path.join(__dirname, `route_state_${SEED}.json`);
 if (process.argv[3] === "resume" && fs.existsSync(SF)) {   // continua una semilla a medias
   const S = JSON.parse(fs.readFileSync(SF)); S.jobs.forEach((s, i) => Object.assign(jobs[i], s)); queue.splice(0, 1e9, ...S.queue.map(i => jobs[i])); it = S.it;
@@ -194,9 +263,9 @@ if (process.argv[3] === "resume" && fs.existsSync(SF)) {   // continua una semil
   S.hist.forEach((h, l) => h.forEach(([i, v]) => hist[l][i] = v));
 }
 while (queue.length && Date.now() < DEADLINE) {
-  const j = queue.shift(); it++;
-  if (!route(j, [6, 4, 9, 14][SEED % 4] + j.rips * [1.5, 1, 2, 0.8][SEED % 4])) { failed.add(j); j.segs = []; j.vias = []; console.log('SIN RUTA', j.net, j.pads.map(p => p.ref + '.' + p.num).join(' ')); continue; }
-  for (const o of conflicts(j)) { if (process.env.DBG) { const k = [j.net, o.net].sort().join('~'); DB[k] = (DB[k] || 0) + 1; } o.segs = []; o.vias = []; o.rips++; if (!queue.includes(o)) queue.push(o); }
+  const j = queue.shift(); it++; if (process.env.TRZ && it < 45) console.log('>', it, j.net, j.pads.map(p => p.ref + '.' + p.num).slice(0, 2).join('/'), 'cola', queue.length); if (j.from && queue.includes(j.from)) { queue.push(j); continue; }
+  if (!route(j, [6, 4, 9, 14][SEED % 4] * +(process.env.PEN || 1) + j.rips * [1.5, 1, 2, 0.8][SEED % 4])) { failed.add(j); j.segs = []; j.vias = []; console.log('SIN RUTA', j.net, j.pads.map(p => p.ref + '.' + p.num).join(' ')); continue; }
+  for (const o of conflicts(j)) { if (process.env.TRZ && it < 45) console.log('     echa', o.net, o.pads.map(p => p.ref + '.' + p.num).slice(0, 2).join('/')); if (process.env.DBG) { const k = [j.net, o.net].sort().join('~'); DB[k] = (DB[k] || 0) + 1; } o.segs = []; o.vias = []; o.rips++; if (!queue.includes(o)) queue.push(o); for (const c of jobs) if (c.from === o) { c.segs = []; c.vias = []; if (!queue.includes(c)) queue.push(c); } }
 }
 for (const j of queue) console.log('PENDIENTE', j.net);
 if (process.env.DBG) console.log(JSON.stringify(Object.entries(DB).sort((a, b) => b[1] - a[1]).slice(0, 14)));

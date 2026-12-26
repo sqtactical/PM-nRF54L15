@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "Nodo LoRa nRF54L15 + LR2021")
-		(rev "G")
+		(rev "G v2.0")
 		(comment 1 "Modulos Ebyte E73 y E80, CH32V203 como sonda SWD y puerto serie")
 	)
 	(lib_symbols
@@ -5348,7 +5348,7 @@
 				(pin passive line
 					(at 13.97 12.7 180)
 					(length 2.54)
-					(name "RAW"
+					(name "5V"
 						(effects
 							(font
 								(size 1.27 1.27)

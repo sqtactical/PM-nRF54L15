@@ -21,7 +21,7 @@ function polyDist(px, py, P) {
   }
   return ins ? 0 : d;
 }
-const DONE = new Set(['J1.A4', 'J1.A9', 'J1.B4', 'J1.B9', 'D1.2', 'C1.1', 'R24.1', 'R24.2', 'R23.1', 'R23.2', 'R22.1', 'R22.2', 'R21.1', 'R21.2', 'U4.11', 'U4.12', 'U4.13', 'J1.B6', 'J1.B7', 'R1.2', 'U3.1', 'U4.1', 'U4.2', 'U4.3', 'U4.4', 'U4.5', 'U4.6', 'U4.7', 'U4.8', 'U4.10', 'U4.14', 'U4.15', 'U4.16', 'U4.17', 'L6.1', 'L6.2', 'C4.1', 'C4.2', 'C20.1', 'C21.1', 'C22.1', 'C22.2', 'J3.1', 'U1.19', 'U1.20', 'R13.2', 'C19.1', 'AE1.1', 'U1.34', 'L2.1', 'L2.2', 'L3.1', 'C16.1', 'L3.2', 'L4.1', 'C17.1', 'L4.2', 'R13.1', 'R14.1', 'R14.2', 'J5.1', 'U1.36', 'L5.1', 'C15.1', 'L5.2', 'U1.37', 'Y1.1', 'U1.38', 'Y1.3', 'U1.43', 'L1.1', 'U1.44', 'L1.2', 'FB1.2', 'R11.1', 'R11.2', 'C13.1', 'U1.46', 'C14.1', 'FB1.1', 'U1.48', 'Y2.1', 'U1.49', 'Y2.2', 'U1.42', 'C6.1', 'U1.51', 'C10.1', 'U1.6', 'C11.1', 'U1.18', 'C12.1', 'C12.2', 'U1.21', 'R12.1', 'U1.17', 'C7.1', 'U5.2', 'U5.5', 'U1.35', 'U1.45', 'C14.2', 'U1.1', 'U1.2', 'U1.3', 'U1.4', 'U1.7', 'U1.8', 'U1.9', 'U1.10', 'U1.14', 'U1.15', 'U1.22', 'U1.23', 'U1.24', 'U1.25', 'U1.26', 'U1.27', 'U1.28', 'U1.29', 'U1.31', 'U1.32', 'U1.33', 'J1.A7', 'J1.A6', 'U5.3', 'U5.1']);   // ya unidos por el par USB fijo (queda un pad de cada red en U5)
+const DONE = new Set(['J1.A4', 'J1.A9', 'J1.B4', 'J1.B9', 'D1.2', 'J1.A12', 'J1.B1', 'C1.1', 'C1.2', 'R25.1', 'C23.1', 'C23.2', 'R24.1', 'R24.2', 'R23.1', 'R23.2', 'R22.1', 'R22.2', 'R21.1', 'R21.2', 'U4.11', 'U4.12', 'U4.13', 'J1.B6', 'J1.B7', 'R1.2', 'U3.1', 'U4.1', 'U4.2', 'U4.3', 'U4.4', 'U4.5', 'U4.6', 'U4.7', 'U4.8', 'U4.10', 'U4.14', 'U4.15', 'U4.16', 'U4.17', 'L6.1', 'L6.2', 'C4.1', 'C4.2', 'C20.1', 'C21.1', 'C22.1', 'C22.2', 'J3.1', 'U1.19', 'U1.20', 'R13.2', 'C19.1', 'AE1.1', 'U1.34', 'L2.1', 'L2.2', 'L3.1', 'C16.1', 'L3.2', 'L4.1', 'C17.1', 'L4.2', 'R13.1', 'R14.1', 'R14.2', 'J5.1', 'U1.36', 'L5.1', 'C15.1', 'L5.2', 'U1.37', 'Y1.1', 'U1.38', 'Y1.3', 'U1.43', 'L1.1', 'U1.44', 'L1.2', 'FB1.2', 'R11.1', 'R11.2', 'C13.1', 'U1.46', 'C14.1', 'FB1.1', 'U1.48', 'Y2.1', 'U1.49', 'Y2.2', 'U1.42', 'C6.1', 'U1.51', 'C10.1', 'U1.6', 'C11.1', 'U1.18', 'C12.1', 'C12.2', 'U1.21', 'R12.1', 'U1.17', 'C7.1', 'U5.2', 'U5.5', 'U1.35', 'U1.45', 'C14.2', 'U1.1', 'U1.2', 'U1.3', 'U1.4', 'U1.7', 'U1.8', 'U1.9', 'U1.10', 'U1.14', 'U1.15', 'U1.22', 'U1.23', 'U1.24', 'U1.25', 'U1.26', 'U1.27', 'U1.28', 'U1.29', 'U1.31', 'U1.32', 'U1.33', 'J1.A7', 'J1.A6', 'U5.3', 'U5.1']);   // ya unidos por el par USB fijo (queda un pad de cada red en U5)
 for (const [net, x1, y1, x2, y2, w] of D.fixed) {
   const L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L * w / 2, uy = (y2 - y1) / L * w / 2;
   D.pads.push({ ref: 'fix', num: '', net, layers: [0], th: false, npth: false, x: 0, y: 0, obs: true,
@@ -186,7 +186,44 @@ function conflicts(j) {
   return out;
 }
 const PRI = j => /^(RF_|XC|XL|DCC|DECD|DECA|DECRF|DECUSB|TXR)/.test(j.net) ? 1 : 0;   // RF, cristales y DC/DC primero
-const queue = jobs.slice().sort((a, b) => PRI(b) - PRI(a) || (b.plane ? 1 : 0) - (a.plane ? 1 : 0) || a.len - b.len);
+// modo incremental: BASE = trazado anterior; conserva las redes que siguen cumpliendo y rehace masa, 3V3 y las que chocan o van en RIPNET
+if (process.env.BASE) {
+  const B = JSON.parse(fs.readFileSync(process.env.BASE)), rip = new Set((process.env.RIPNET || '').split(',')), seen = new Set(), out = [];
+  for (const j of jobs) {
+    if (PLANES.has(j.net) || rip.has(j.net) || seen.has(j.net)) continue; seen.add(j.net);
+    const T = B.tracks.filter(t => t.net === j.net), V = B.vias.filter(v => v.net === j.net); let bad = 0;
+    for (const t of T) {
+      const { hard } = fixedMaps(j.net, Math.min(t.w / 2, j.hw)), L = Math.hypot(t.x2 - t.x1, t.y2 - t.y1), n = Math.ceil(L / 0.1);
+      for (let i = 0; i <= n; i++) if (hard[t.l][Math.round((t.y1 + (t.y2 - t.y1) * i / n) / G) * NX + Math.round((t.x1 + (t.x2 - t.x1) * i / n) / G)]) bad++;
+    }
+    const { via } = fixedMaps(j.net, j.hw); for (const v of V) if (D.pads.some(p => p.net !== j.net && polyDist(v.x, v.y, p.poly) < VR + CLR - 0.012)) bad += 9;
+    if (bad > 1 || !T.length) { out.push(j.net); continue; }
+    j.segs = T.map(t => ({ a: [t.x1, t.y1], b: [t.x2, t.y2], l: t.l, hw: t.w / 2 })); j.vias = V.map(v => [v.x, v.y]);
+  }
+  // masa y 3V3: cada pata conserva su tramo hasta la via
+  const usadas = new Set();
+  for (const j of jobs) {
+    if (!PLANES.has(j.net) || j.ep || rip.has(j.net)) continue;
+    const T = B.tracks.filter(t => t.net === j.net), V = B.vias.filter(v => v.net === j.net), T1 = new Set(), V1 = new Set(), p0 = j.pads[0], eq = (a, b, c, d) => Math.hypot(a - c, b - d) < 0.02;
+    let fr = []; for (const t of T) for (const [x, y] of [[t.x1, t.y1], [t.x2, t.y2]]) if (p0.layers.includes(t.l) && polyDist(x, y, p0.poly) < 1e-6) fr.push([x, y, t.l]);
+    const vis = new Set();
+    while (fr.length) {
+      const [x, y, l] = fr.pop(), k = x.toFixed(3) + ',' + y.toFixed(3) + ',' + l; if (vis.has(k)) continue; vis.add(k);
+      for (const v of V) if (eq(x, y, v.x, v.y)) { V1.add(v); if (!j.plane) fr.push([x, y, 0], [x, y, 1], [x, y, 2]); }
+      if (j.plane && V1.size) continue;
+      for (const t of T) if (t.l === l) { if (eq(x, y, t.x1, t.y1)) { T1.add(t); fr.push([t.x2, t.y2, l]); } if (eq(x, y, t.x2, t.y2)) { T1.add(t); fr.push([t.x1, t.y1, l]); } }
+    }
+    if (!V1.size) { out.push(j.net + ':' + p0.ref + '.' + p0.num); continue; }
+    let bad = 0;
+    for (const t of T1) { const { hard } = fixedMaps(j.net, t.w / 2), n = Math.ceil(Math.hypot(t.x2 - t.x1, t.y2 - t.y1) / 0.1) || 1; for (let i = 0; i <= n; i++) if (hard[t.l][Math.round((t.y1 + (t.y2 - t.y1) * i / n) / G) * NX + Math.round((t.x1 + (t.x2 - t.x1) * i / n) / G)]) bad++; }
+    for (const v of V1) if (D.pads.some(p => p.net !== j.net && polyDist(v.x, v.y, p.poly) < VR + CLR - 0.012)) bad += 9;
+    if (bad > 1) { out.push(j.net + ':' + p0.ref + '.' + p0.num); continue; }
+    j.segs = [...T1].map(t => ({ a: [t.x1, t.y1], b: [t.x2, t.y2], l: t.l, hw: t.w / 2 })); j.vias = [...V1].filter(v => !usadas.has(v)).map(v => { usadas.add(v); return [v.x, v.y]; });
+    if (!j.segs.length) j.segs = [{ a: [p0.cx * G, p0.cy * G], b: [p0.cx * G, p0.cy * G], l: p0.layers[0], hw: 0.05 }];
+  }
+  console.log('REHACE', out.concat([...rip]).join(' '));
+}
+const queue = jobs.filter(j => !j.segs.length).sort((a, b) => PRI(b) - PRI(a) || (b.plane ? 1 : 0) - (a.plane ? 1 : 0) || a.len - b.len);
 const DB = {}; let it = 0; const failed = new Set(), SF = path.join(__dirname, `route_state_${SEED}.json`);
 if (process.argv[3] === "resume" && fs.existsSync(SF)) {   // continua una semilla a medias
   const S = JSON.parse(fs.readFileSync(SF)); S.jobs.forEach((s, i) => Object.assign(jobs[i], s)); queue.splice(0, 1e9, ...S.queue.map(i => jobs[i])); it = S.it;

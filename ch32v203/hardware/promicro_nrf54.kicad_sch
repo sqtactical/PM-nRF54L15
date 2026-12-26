@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "Pro Micro nRF54L15 + USB")
-		(rev "D")
+		(rev "D v2.0")
 		(comment 1 "Modulo Ebyte E73 + CH32V203 como sonda SWD y puerto serie")
 	)
 	(lib_symbols
@@ -8733,7 +8733,7 @@
 			)
 		)
 	)
-	(global_label "VSYS"
+	(global_label "VBAT"
 		(shape passive)
 		(at 207.01 50.8 0)
 		(effects

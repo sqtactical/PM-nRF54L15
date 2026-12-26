@@ -3,8 +3,8 @@ const fs = require('fs'), path = require('path');
 const D = JSON.parse(fs.readFileSync(path.join(__dirname, 'route_in.json')));
 const G = 0.05, NX = Math.round(D.W / G) + 1, NY = Math.round(D.H / G) + 1, N = NX * NY;
 const CLR = 0.135, VR = 0.25, HOLE = 0.15, EDGE = 0.22, H2H = 0.26;
-const PLANES = new Set(['GND', '+3V3']);
-const width = n => PLANES.has(n) ? 0.25 : /VBUS$|VSYS|VBAT/.test(n) ? 0.3 : /VUSB/.test(n) ? 0.2 : 0.15;
+const PLANES = new Set(process.env.PM_2L === '1' ? ['GND'] : ['GND', '+3V3']);
+const width = n => PLANES.has(n) ? 0.25 : (process.env.PM_2L === '1' ? /VBUS$|VSYS|VBAT|\+3V3/ : /VBUS$|VSYS|VBAT/).test(n) ? 0.3 : /VUSB/.test(n) ? 0.2 : 0.15;
 const DEADLINE = Date.now() + 50000, SEED = +(process.argv[2] || 0);
 let rs = SEED * 7919 + 1; const rnd = () => (rs = (rs * 48271) % 2147483647) / 2147483647;
 
@@ -59,6 +59,7 @@ function fixedMaps(net, hw) {
     const r = p.th ? Math.max(VR + c, 0.3) : same ? VR + 0.03 : VR + c;   // nunca via en pad
     mark(p.bb, r, (i, x, y) => { if (!via[i] && polyDist(x, y, p.poly) < r - 1e-6) via[i] = 1; });
   }
+  if (process.env.PM_2L === '1' && hard[2]) hard[2].fill(1);   // 2 capas: sin interior
   const m = { hard, via }; fixedCache.set(key, m); return m;
 }
 // trabajos
@@ -198,7 +199,7 @@ if (!queue.length) {
   const { via } = fixedMaps('GND', 0.125);
   for (let y = 0.6; y < 32.6; y += 0.2) for (let x = 0.5; x < 17.6; x += 0.2) {
     const cx = Math.round(x / G), cy = Math.round(y / G), X = cx * G, Y = cy * G; if (via[cy * NX + cx]) continue;
-    let ok = !st.vias.some(v => Math.hypot(v[0] - X, v[1] - Y) < 2.2);
+    let ok = !st.vias.some(v => Math.hypot(v[0] - X, v[1] - Y) < (process.env.PM_2L === '1' ? 1.3 : 2.2));
     for (const o of jobs) { if (!ok) break; if (o === st) continue;
       for (const v of o.vias) if (Math.hypot(v[0] - X, v[1] - Y) < (o.net === 'GND' ? 1.5 : 2 * VR + CLR)) { ok = false; break; }
       if (ok && o.net !== 'GND') for (const s of o.segs) if (segDist(X, Y, s.a, s.b) < s.hw + VR + CLR) { ok = false; break; } }

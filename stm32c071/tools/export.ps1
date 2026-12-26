@@ -1,7 +1,7 @@
 # Genera fabricacion\ : gerbers, taladros, BOM, CPL y PDF del esquema
 $k = "C:\Program Files\KiCad\10.0\bin"; $b = "hardware\promicro_nrf54.kicad_pcb"; $o = "fabricacion"
 New-Item -ItemType Directory -Force "$o\gerbers" | Out-Null
-& "$k\kicad-cli.exe" pcb export gerbers --layers "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.Mask,B.Mask,F.SilkS,B.SilkS,Edge.Cuts" --subtract-soldermask -o "$o\gerbers\" $b | Select-Object -Last 1
+& "$k\kicad-cli.exe" pcb export gerbers --layers "F.Cu,$(if ($env:PM_2L -ne '1') { 'In1.Cu,In2.Cu,' })B.Cu,F.Paste,B.Paste,F.Mask,B.Mask,F.SilkS,B.SilkS,Edge.Cuts" --subtract-soldermask -o "$o\gerbers\" $b | Select-Object -Last 1
 & "$k\kicad-cli.exe" pcb export drill --format excellon --excellon-separate-th -o "$o\gerbers\" $b | Select-Object -Last 1
 & "$k\kicad-cli.exe" pcb export pos --format csv --units mm --side both --exclude-dnp -o "$env:TEMP\pos.csv" $b | Select-Object -Last 1
 & "$k\kicad-cli.exe" sch export pdf -o "$o\esquema.pdf" hardware\promicro_nrf54.kicad_sch | Select-Object -Last 1

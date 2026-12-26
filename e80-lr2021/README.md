@@ -22,7 +22,7 @@ La [rev D](../ch32v203/README.md) convertida en un nodo LoRa completo: el mismo 
 | Izquierda | Función | nRF54L15 | | Derecha | Función |
 |---|---|---|---|---|---|
 | B- | Batería, negativo | | | B+ | Batería, positivo |
-| RX2 | Serial2 RX | P1.05 | | RAW | 5 V del USB o batería, tras diodo |
+| RX2 | Serial2 RX | P1.05 | | 5V | Salida: unos 4,7 V con USB, o la batería menos 0,35 V |
 | TX2 | Serial2 TX | P1.06 | | GND | |
 | GND | | | | RST | Reset del nRF |
 | GND | | | | 3V3 | Salida de 3,3 V |
@@ -35,7 +35,7 @@ La [rev D](../ch32v203/README.md) convertida en un nodo LoRa completo: el mismo 
 | SDA | I2C | P0.03 | | | |
 | IO | Libre | P0.00 | | | |
 
-Los pads miden 1,8 × 1,5 mm y conservan el paso de 2,54 mm. Lógica de 3,3 V: ningún pin admite 5 V, y RAW admite 5,5 V como máximo.
+Los pads miden 1,8 × 1,5 mm y conservan el paso de 2,54 mm. Lógica de 3,3 V: ningún pin admite 5 V, y el pad `5V` admite 5,5 V como máximo. **No conectes la batería a `5V`**: va en B+. En las placas v1.0 ese pad pone `RAW` ([versiones](../VERSIONES.md)).
 
 ## Conexión interna de la radio
 

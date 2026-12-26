@@ -4,11 +4,14 @@
 
 ![Both sides of the board](docs/caras.png)
 
+> [!IMPORTANT]
+> **Version 2.1.** RAW is the battery, wired to B+, as on the original Pro Micro. If you need a 5 V output there, build the [`-5V` version](5v/). On v1.0 boards (no number on the silkscreen) **never connect a battery to RAW**: [why](../VERSIONS.en.md).
+
 This is [rev D](../ch32v203/README.en.md) with a **switching charger of up to 2 A** on the bottom side. Same size and same 24 pins.
 
 - **Charging**: 0.5 A by default, 1 A or 2 A by closing a jumper.
 - **Firmware**: the same as rev D, because no pin changes.
-- **Parts**: 36, assembled **on both sides**. The bottom is no longer flat: parts stick out 1 to 1.5 mm.
+- **Parts**: 41, assembled **on both sides**. The bottom is no longer flat: parts stick out 1 to 1.5 mm.
 - **Status**: passes ERC and DRC with no errors. **Not built or tested.**
 
 ## Choosing the current
@@ -33,10 +36,21 @@ If you close both, 2 A wins. Always check the charging current your battery acce
 - **Charger**: ETA6003, switching at 3 MHz, up to 4.2 V. If the USB port cannot supply enough, it lowers the current by itself.
 - **Red LED**: shows the charging status.
 - **On battery without USB**, the board is powered through a diode, as in rev D.
-- **RAW** takes 5.5 V at most and does not charge the battery.
+- **RAW** is wired to B+: connect the battery to either one, never 5 V.
 - **Noise**: the charger only switches while USB is connected. It sits at the USB end, away from the antenna, but its effect on the radio has not been measured.
 
 The 2 A path was calculated on the actual board copper: under 10 mΩ per section and 0.7 A at most per via. These are calculations, not measurements.
+
+## The USB oscillator
+
+The CH32V203's internal clock does not meet the accuracy USB requires. This board has an 8 MHz oscillator (Y1) on the bottom side, powered only while USB is connected.
+
+**The prebuilt DAPLink does not use it**: it works as on rev D, with the internal clock. To take advantage of it you have to build DAPLink yourself:
+
+1. In `system_ch32v20x.c`, comment out `SYSCLK_FREQ_144MHz_HSI` and enable `SYSCLK_FREQ_144MHz_HSE`.
+2. Enable external clock mode (`HSEBYP`) before turning on the HSE (`HSEON`), because Y1 is an oscillator and not a crystal.
+
+We have not built or tested this.
 
 ## Pinout
 
@@ -53,6 +67,8 @@ Use `fabricacion/gerbers.zip`, `BOM.csv` and `CPL.csv`: 4 layers, 1.6 mm, 1 oz o
 - Also read the [checks before ordering](../ch32v203/README.en.md#check-before-ordering).
 
 For EasyEDA Pro, import `easyeda/importar-en-easyeda.zip`.
+
+Check the rotation and pins of **Y1** against its datasheet: 1 and 4 to 3.3 V, 2 to ground, 3 output.
 
 ## Regenerate
 

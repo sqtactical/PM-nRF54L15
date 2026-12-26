@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "Pro Micro nRF54L15 + USB")
-		(rev "C.2")
+		(rev "C.2 v2.0")
 		(comment 1 "Modulo Ebyte E73 + STM32C071 como puente USB")
 	)
 	(lib_symbols
@@ -8208,7 +8208,7 @@
 			)
 		)
 	)
-	(global_label "VSYS"
+	(global_label "VBAT"
 		(shape passive)
 		(at 207.01 50.8 0)
 		(effects

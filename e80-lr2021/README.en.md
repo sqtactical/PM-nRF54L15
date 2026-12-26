@@ -22,7 +22,7 @@
 | Left | Function | nRF54L15 | | Right | Function |
 |---|---|---|---|---|---|
 | B- | Battery, negative | | | B+ | Battery, positive |
-| RX2 | Serial2 RX | P1.05 | | RAW | 5 V from USB or battery, after a diode |
+| RX2 | Serial2 RX | P1.05 | | 5V | Output: about 4.7 V with USB, or the battery minus 0.35 V |
 | TX2 | Serial2 TX | P1.06 | | GND | |
 | GND | | | | RST | nRF reset |
 | GND | | | | 3V3 | 3.3 V output |
@@ -35,7 +35,7 @@
 | SDA | I2C | P0.03 | | | |
 | IO | Free | P0.00 | | | |
 
-The pads are 1.8 × 1.5 mm and keep the 2.54 mm pitch. 3.3 V logic: no pin tolerates 5 V, and RAW takes 5.5 V at most.
+The pads are 1.8 × 1.5 mm and keep the 2.54 mm pitch. 3.3 V logic: no pin tolerates 5 V, and the `5V` pad takes 5.5 V at most. **Do not connect the battery to `5V`**: it goes to B+. On v1.0 boards that pad reads `RAW` ([versions](../VERSIONS.en.md)).
 
 ## Internal radio wiring
 

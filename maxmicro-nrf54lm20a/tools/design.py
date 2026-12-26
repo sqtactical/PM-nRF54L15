@@ -1,6 +1,9 @@
 """Datos del diseno: unica fuente para esquema y PCB."""
 import os
 NAME = "promicro_nrf54"
+VER = "2.1"   # ver VERSIONES.md: el primer numero cambia si cambia lo que hace algun pin
+V5 = os.environ.get("PM_5V") == "1"   # variante -5V: el pin RAW pasa a ser la salida de 5 V
+REV = "MaxMicro E" + ("-5V" if V5 else "")
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "hardware"))
 KSYM = r"C:\Program Files\KiCad\10.0\share\kicad\symbols"
 KFP = r"C:\Program Files\KiCad\10.0\share\kicad\footprints"
@@ -23,7 +26,7 @@ for _c, _r in GRID.items():
 HDR = {1: ("006/SER2_RX", "SER2_RX"), 2: ("008/SER2_TX", "SER2_TX"), 3: ("GND", "GND"), 4: ("GND", "GND"),
        5: ("017/RXEN", "LORA_RXEN"), 6: ("020/GPS_TX", "GPS_TX"), 7: ("022/GPS_RX", "GPS_RX"), 8: ("024/GPS_EN", "GPS_EN"),
        9: ("100/BUTTON", "BUTTON"), 10: ("011/SCL", "I2C_SCL"), 11: ("104/SDA", "I2C_SDA"), 12: ("106/IO", "IO_106"),
-       13: ("RAW", "VSYS"), 14: ("GND", "GND"), 15: ("RST", "NRF_RST"), 16: ("VCC", "+3V3"),
+       13: ("5V", "VSYS") if V5 else ("RAW", "VBAT"), 14: ("GND", "GND"), 15: ("RST", "NRF_RST"), 16: ("VCC", "+3V3"),
        17: ("031/BATT", "BATT_ADC"), 18: ("029/BUSY", "LORA_BUSY"), 19: ("002/MISO", "LORA_MISO"), 20: ("115/MOSI", "LORA_MOSI"),
        21: ("113/CS", "LORA_CS"), 22: ("111/SCK", "LORA_SCK"), 23: ("010/DIO1", "LORA_DIO1"), 24: ("009/LRST", "LORA_RST")}
 R4 = "Resistor_SMD:R_0402_1005Metric"
@@ -66,12 +69,13 @@ COMPS = [
  two("R1", "Device:R", "5.1k", R4, "CC1", "GND", (75, 165), (10.48, 8.9, 270, "F")),
  two("R2", "Device:R", "5.1k", R4, "CC2", "GND", (90, 165), (7.075, 8.9, 90, "F")),
  two("R3", "Device:R", "100k", R4, "VBUS", "GND", (35, 200), (3.4, 9.75, 0, "F"), "descarga VBUS: la fuga de D1 no simula un USB conectado"),
- two("R6", "Device:R", "1k", R4, "LED_USER", "LED_USER_A", (165, 145), (3.4, 18.8, 0, "F")),
+ two("R6", "Device:R", "330", R4, "LED_USER", "LED_USER_A", (165, 145), (3.4, 18.8, 0, "F")),
  two("R8", "Device:R", "1M", R4, "VBAT", "BAT_SENSE", (240, 150), (10.9, 17.5, 0, "F")),
  two("R9", "Device:R", "1M", R4, "BAT_SENSE", "GND", (240, 190), (10.9, 16.4, 180, "F")),
  # LED: K=1, A=2
  two("LED1", "Device:LED", "Verde", L4, "GND", "LED_USER_A", (165, 185), (3.4, 19.9, 0, "F"), "LED 0402 verde"),
- two("C1", "Device:C", "4.7u", C6, "VBUS", "GND", (260, 150), (4.0, 8.25, 0, "F"), "X5R 10V"),
+ two("C1", "Device:C", "22u", C6, "VBUS", "VBUS_RC", (260, 150), (3.65, 8.25, 0, "F"), "X5R 10V; con R25 amortigua el pico al enchufar el USB"),
+ two("R25", "Device:R", "0.47", R4, "VBUS_RC", "GND", (245, 150), (5.6, 8.9, 270, "F"), "1%, en serie con C1"),
  two("C2", "Device:C", "4.7u", C6, "VSYS", "GND", (275, 150), (13.7, 16.3, 180, "B"), "X5R 10V"),
  two("C3", "Device:C", "10u", C6, "+3V3", "GND", (290, 150), (13.85, 20.55, 0, "B"), "X5R 6.3V"),
  two("C5", "Device:C", "10u", C6, "+3V3", "GND", (320, 150), (9.2, 18.85, 0, "F"), "X5R 6.3V"),
@@ -83,15 +87,17 @@ COMPS = [
  dict(ref="U4", sym=LIB + ":ETA6003", val="ETA6003Q3Q", fp=LIB + ":QFN-16_3x3_ETA6003", mpn="ETA6003Q3Q", sch=(345, 60), pcb=(4.75, 13.2, 180, "B"),
       nets={"1": "CHG_SYS", "15": "CHG_SYS", "2": "VBUS", "3": "CHG_SW", "4": "CHG_SW", "5": "GND", "6": "GND", "7": "GND", "8": "GND", "9": "CHG_STAT",
             "10": "GND", "11": "ISET1", "12": "ISET2", "13": "CHG_2A", "14": "VBAT", "16": "VBAT", "17": "GND"}),
- two("L6", "Device:L", "1u", "Inductor_SMD:L_1008_2520Metric", "CHG_SYS", "CHG_SW", (380, 60), (11.25, 13.0, 270, "B"), "DFE252012F-1R0M=P2, Isat 4.7 A"),
+ two("L6", "Device:L", "1u", "Inductor_SMD:L_1008_2520Metric", "CHG_SYS", "CHG_SW", (380, 60), (11.35, 13.0, 270, "B"), "DFE252012F-1R0M=P2, Isat 4.7 A"),
  two("C4", "Device:C", "10u", "Capacitor_SMD:C_0805_2012Metric", "VBUS", "GND", (330, 110), (7.98, 13.7, 270, "B"), "X5R 25V, entrada del convertidor"),
  two("C20", "Device:C", "22u", C6, "CHG_SYS", "GND", (345, 110), (13.45, 12.9, 270, "B"), "X5R 6.3V"),
  two("C21", "Device:C", "22u", C6, "CHG_SYS", "GND", (360, 110), (15.02, 12.9, 270, "B"), "X5R 6.3V"),
- two("C22", "Device:C", "22u", C6, "VBAT", "GND", (375, 110), (7.4, 9.82, 0, "B"), "X5R 6.3V"),
+ two("C22", "Device:C", "22u", C6, "VBAT", "GND", (375, 110), (7.3, 9.82, 0, "B"), "X5R 6.3V"),
+ two("C23", "Device:C", "10u", C4, "CHG_SYS", "GND", (390, 110), (9.44, 11.0, 90, "B"), "X5R 6.3V, cerca de la salida del cargador"),
+ two("C24", "Device:C", "10u", C4, "+3V3", "GND", (225, 190), (3.65, 30.45, 180, "B"), "X5R 6.3V, bajo la pata VDD del modulo"),
  two("R21", "Device:R", "510", R4, "ISET1", "GND", (330, 150), (3.5, 8.62, 0, "B"), "1%, 2 A = 1000/R"),
  two("R22", "Device:R", "2k", R4, "ISET2", "GND", (345, 150), (3.5, 9.56, 0, "B"), "1%, 0.5 A = 1000/R"),
  two("R23", "Device:R", "2k", R4, "ISET2", "CHG_1A", (360, 150), (3.5, 10.5, 0, "B"), "1%, suma 0.5 A con JP1"),
- two("R24", "Device:R", "100k", R4, "VBUS", "CHG_2A", (375, 150), (3.5, 7.68, 0, "B")),
+ two("R24", "Device:R", "10k", R4, "VBUS", "CHG_2A", (375, 150), (3.5, 7.68, 0, "B"), "fuerte: USB_DET es bajo por defecto y en bajo carga a 2 A"),
  two("JP1", "Jumper:SolderJumper_2_Open", "1A", "Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm", "CHG_1A", "GND", (345, 185), (13.6, 22.9, 0, "B"), "(puente de soldadura)"),
  two("JP3", "Jumper:SolderJumper_2_Open", "2A", "Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm", "CHG_2A", "GND", (345, 205), (13.6, 25.6, 0, "B"), "(puente de soldadura)"),
  two("R7", "Device:R", "1k", R4, "VBUS", "LED_CHG_A", (390, 150), (3.4, 16.05, 180, "F")),
@@ -105,10 +111,10 @@ for ref, net, x, sx in (("J3", "VBAT", 16.62, 255), ("J4", "GND", 1.38, 270)):
     COMPS.append(dict(ref=ref, sym="Connector:TestPoint", val="BAT+" if net == "VBAT" else "BAT-",
                       fp=LIB + ":BatHole", mpn="(agujero)", sch=(sx, 235), pcb=(x, 1.25, 0, "F"), nets={"1": net}))
 # Referencias LCSC para el montaje
-LCSC = {"U4": "C5455585", "L6": "C435392", "C4": "C15850", "C20": "C59461", "C21": "C59461", "C22": "C59461", "R21": "C25123", "R22": "C4109", "R23": "C4109", "R24": "C25741", "R7": "C11702", "LED2": "C25503345",
+LCSC = {"C23": "C15525", "R25": "C2089288", "C24": "C15525", "U4": "C5455585", "L6": "C435392", "C4": "C15850", "C20": "C59461", "C21": "C59461", "C22": "C59461", "R21": "C25123", "R22": "C4109", "R23": "C4109", "R24": "C25744", "R7": "C11702", "LED2": "C25503345",
         "U3": "C2861750", "U5": "C15999", "D1": "C509936", "D2": "C323857",
         "J1": "C2906290", "LED1": "C965793", "R1": "C25905", "R2": "C25905", "R3": "C25741", 
-        "R6": "C11702", "R8": "C26083", "R9": "C26083", "C1": "C19666", "C2": "C19666", 
+        "R6": "C25104", "R8": "C26083", "R9": "C26083", "C1": "C86295", "C2": "C19666", 
         "C3": "C1691", "C5": "C1691", "C6": "C1525", "C7": "C52923", "C8": "C1525", "C9": "C1525"}
 EASY = os.environ.get("EASY") == "1"   # variante para importar en EasyEDA: sin PWR_FLAG ni redes "unconnected-"
 # Par USB de alta velocidad (480 Mb/s) trazado a mano en F.Cu sobre el plano GND: 0.22 mm, separacion 0.15 mm (unos 90 ohm)
@@ -122,9 +128,9 @@ def _pair():
     path("USB_DM", [(8.26, 9.35), (8.26, 12.08), (a - c, 20.34 - a + c), (a - c, y - 1 + k), (a + 1 - k, y + c), (x - 0.6 - k, y + c), (x - c, y + 0.6 + k), (x - c, 25.05 - 0.4), (x - c + 0.4, 25.05), (15.0, 25.05)])
     path("USB_DP", [(9.25, 6.8), (9.25, 8.9), (9.34, 8.99), (9.34, 9.35)]); path("USB_DM", [(8.75, 6.8), (8.75, 8.5), (8.26, 8.99), (8.26, 9.35)])
     return [[n] + [round(v, 4) for v in r] for n, *r in o]
-FIXV = [["GND", 8.8, 9.82], ["VBUS", 8.8, 10.55]]
+FIXV = [["GND", 8.8, 9.82], ["VBUS", 8.75, 10.55]]
 KEEP = [0, 60, 1, 61]   # el modulo lleva su propia antena
-def _fixed(): return _pair() + [["GND", 8.8, 9.28, 8.8, 9.82, 0.2], ["VBUS", 8.8, 11.12, 8.8, 10.55, 0.2]]
+def _fixed(): return _pair() + [["GND", 8.8, 9.28, 8.8, 9.82, 0.2], ["VBUS", 8.8, 11.12, 8.75, 10.55, 0.2]]
 FIXED = _fixed()
 FIXED += [["VBUS", 11.4, 6.8, 11.4, 8.4, 0.6], ["GND", 10.48, 9.41, 9.95, 9.3, 0.2]]
 # cruce de los pares duplicados del USB-C (A6/B6 y A7/B7)
@@ -152,10 +158,16 @@ FIXB = [["GND", x, 14.725, x, 13.6, 0.25] for x in (5.0, 4.5, 4.0)] + [["GND", 3
 # resistencias de corriente junto al cargador
 def _pb(net, w, *pts): FIXB.extend([net, *a, *b, w] for a, b in zip(pts, pts[1:]))
 _pb("ISET2", 0.15, (3.1, 12.45), (2.99, 12.2), (2.99, 9.56)); _pb("ISET1", 0.15, (3.0, 12.95), (2.45, 12.95), (2.45, 8.87), (2.7, 8.62), (2.99, 8.62))
-_pb("GND", 0.25, (4.01, 9.56), (4.01, 8.62), (4.27, 8.62), (4.65, 9.0)); _pb("CHG_1A", 0.15, (4.01, 10.5), (3.6, 10.5), (3.5, 10.4), (3.5, 6.88))
+_pb("GND", 0.25, (4.01, 9.56), (4.01, 8.62), (4.27, 8.62), (4.6, 9.15)); _pb("CHG_1A", 0.15, (4.01, 10.5), (3.6, 10.5), (3.5, 10.4), (3.5, 6.88))
 _pb("CHG_2A", 0.15, (4.0, 11.5), (3.55, 11.45)); _pb("CHG_2A", 0.15, (4.01, 7.68), (4.32, 7.68), (4.65, 7.35)); _pb("VBUS", 0.25, (2.99, 7.68), (2.55, 7.2))
 FIXED += [["VBUS", 2.55, 7.2, 3.0, 7.95, 0.3]]
-CHGV += [["CHG_2A", 3.55, 11.45], ["CHG_2A", 4.65, 7.35], ["CHG_1A", 3.5, 6.88], ["GND", 4.65, 9.0], ["VBUS", 2.55, 7.2]]
+CHGV += [["CHG_2A", 3.55, 11.45], ["CHG_2A", 4.65, 7.35], ["CHG_1A", 3.5, 6.88], ["GND", 4.6, 9.15], ["VBUS", 2.55, 7.2]]
 FIXB += [["USB_DM", 8.75, 7.7, 9.75, 7.7, 0.15], ["USB_DP", 8.1, 7.7, 8.1, 8.25, 0.15], ["USB_DP", 8.1, 8.25, 9.27, 8.25, 0.15]]
 CHGV += [["USB_DM", 8.75, 7.7], ["USB_DM", 9.75, 7.7], ["USB_DP", 8.1, 7.7], ["USB_DP", 9.27, 8.25]]
+# red amortiguadora del USB (C1 + R25) y condensador junto al cargador (C23)
+FIXED += [["VBUS_RC", 4.425, 8.25, 5.6, 8.39, 0.4], ["GND", 5.6, 9.41, 4.6, 9.15, 0.4]]
+FIXB += [["GND", 9.44, 10.52, 9.44, 10.1, 0.3], ["GND", 9.44, 10.1, 9.16, 9.82, 0.3], ["GND", 9.16, 9.82, 8.8, 9.82, 0.3]]
+# J1.A12: via fija de masa
+FIXED += [["GND", 5.8, 6.8, 5.2, 7.0, 0.25]]
+CHGV += [["GND", 5.2, 7.0]]
 NOPOUR = [(3.6, 14.07), (5.75, 14.07), (5.75, 14.24), (5.34, 14.24), (5.34, 15.4), (5.16, 15.4), (5.16, 14.24), (3.6, 14.24)]

@@ -1,6 +1,10 @@
 """Datos del diseno: unica fuente para esquema y PCB."""
 import os
 NAME = "promicro_nrf54"
+VER = "2.0"   # ver VERSIONES.md: el primer numero cambia si cambia lo que hace algun pin
+V5 = os.environ.get("PM_5V") == "1"   # variante -5V: el pin RAW pasa a ser la salida de 5 V
+L2 = __import__("os").environ.get("PM_2L") == "1"   # version de 2 capas
+REV = "E-NC" + ("-5V" if V5 else "") + ("-2L" if L2 else "")
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "hardware"))
 KSYM = r"C:\Program Files\KiCad\10.0\share\kicad\symbols"
 KFP = r"C:\Program Files\KiCad\10.0\share\kicad\footprints"
@@ -23,7 +27,7 @@ for _c, _r in GRID.items():
 HDR = {1: ("006/SER2_RX", "SER2_RX"), 2: ("008/SER2_TX", "SER2_TX"), 3: ("GND", "GND"), 4: ("GND", "GND"),
        5: ("017/RXEN", "LORA_RXEN"), 6: ("020/GPS_TX", "GPS_TX"), 7: ("022/GPS_RX", "GPS_RX"), 8: ("024/GPS_EN", "GPS_EN"),
        9: ("100/BUTTON", "BUTTON"), 10: ("011/SCL", "I2C_SCL"), 11: ("104/SDA", "I2C_SDA"), 12: ("106/IO", "IO_106"),
-       13: ("RAW", "VSYS"), 14: ("GND", "GND"), 15: ("RST", "NRF_RST"), 16: ("VCC", "+3V3"),
+       13: ("5V", "VSYS") if V5 else ("RAW", "VBAT"), 14: ("GND", "GND"), 15: ("RST", "NRF_RST"), 16: ("VCC", "+3V3"),
        17: ("031/BATT", "BATT_ADC"), 18: ("029/BUSY", "LORA_BUSY"), 19: ("002/MISO", "LORA_MISO"), 20: ("115/MOSI", "LORA_MOSI"),
        21: ("113/CS", "LORA_CS"), 22: ("111/SCK", "LORA_SCK"), 23: ("010/DIO1", "LORA_DIO1"), 24: ("009/LRST", "LORA_RST")}
 R4 = "Resistor_SMD:R_0402_1005Metric"
@@ -62,8 +66,8 @@ COMPS = [
  # K=1, A=2
  two("D1", "Device:D_Schottky", "RB168MM-40", "Diode_SMD:D_SOD-123", "VSYS", "VBUS", (300, 60), (13.4, 8.68, 180, "F"), "RB168MM-40TR (SOD-123FL, baja fuga)"),
  two("D2", "Device:D_Schottky", "RB160MM-30", "Diode_SMD:D_SOD-123", "VSYS", "VBAT", (300, 80), (13.3, 17.55, 180, "F"), "RB160MM-30TR (SOD-123FL)"),
- two("R1", "Device:R", "5.1k", R4, "CC1", "GND", (75, 165), (10.48, 8.9, 90, "F")),
- two("R2", "Device:R", "5.1k", R4, "CC2", "GND", (90, 165), (7.075, 8.9, 90, "F")),
+ two("R1", "Device:R", "5.1k", R4, "CC1", "GND", (75, 165), (10.48, 8.9, 270, "F")),
+ two("R2", "Device:R", "5.1k", R4, "CC2", "GND", (90, 165), (7.075, 8.9, 270, "F")),
  two("R3", "Device:R", "100k", R4, "VBUS", "GND", (35, 200), (10.5, 11.7, 90, "F"), "descarga VBUS: la fuga de D1 no simula un USB conectado"),
  two("R6", "Device:R", "1k", R4, "LED_USER", "LED_USER_A", (165, 145), (3.4, 18.8, 0, "F")),
  two("R8", "Device:R", "1M", R4, "VBAT", "BAT_SENSE", (240, 150), (6.4, 17.5, 0, "F")),

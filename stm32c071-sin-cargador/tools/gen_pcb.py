@@ -8,7 +8,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 W, H = 18.0, 33.0
 OX, OY = 100.0, 60.0   # esquina de la placa en la hoja
 PCB = os.path.join(ROOT, NAME + ".kicad_pcb")
-JS = os.path.join(HERE, "route_in.json"); JO = os.path.join(HERE, "route_out.json")
+JS = os.path.join(HERE, "route_in.json"); JO = os.path.join(HERE, "route_5v.json" if V5 else "route_out.json")
+if L2: JO = os.path.join(HERE, "route_2l.json")
 def P(x, y): return VECTOR2I(FromMM(OX + x), FromMM(OY + y))
 
 def text(b, s, x, y, layer, size=0.8, rot=0, th=0.13):
@@ -38,9 +39,9 @@ THERMAL = []
 
 def place():
     if os.path.exists(PCB): os.remove(PCB)   # lo regenera este mismo script
-    b = pcbnew.CreateEmptyBoard(); b.SetCopperLayerCount(4)
+    b = pcbnew.CreateEmptyBoard(); b.SetCopperLayerCount(2 if L2 else 4)
     ds = b.GetDesignSettings(); ds.SetBoardThickness(FromMM(1.6))
-    b.SetLayerName(pcbnew.In1_Cu, "GND.Cu"); b.SetLayerName(pcbnew.In2_Cu, "3V3.Cu")
+    L2 or (b.SetLayerName(pcbnew.In1_Cu, "GND.Cu"), b.SetLayerName(pcbnew.In2_Cu, "3V3.Cu"))
     root = ET.parse(os.path.join(HERE, "netlist.xml")).getroot()
     nets = {}; pinnet = {}
     for n in root.find("nets"):
@@ -87,7 +88,7 @@ def place():
         else: text(b, s, 9 - m * 5.6, y - (0.3 if i == 11 else 0), BS, 0.75, -45 * m, 0.13)
     plate(b, "ProMicro", 5, 10.6, 13, 12.75, 1.02, BS); plate(b, "nRF54L15", 5, 12.9, 13, 15.05, 1.02, BS)
     text(b, "NO CHG", 6.2, 19.0, BS, 0.7, 0, 0.11)
-    text(b, "rev C.2-NC", 9, 28.6, BS, 0.9); text(b, "VCC = 3.3V", 9, 30.2, BS, 0.8)
+    text(b, "rev " + REV, 9, 28.6, BS, 0.8); text(b, f"v{VER}  3.3V", 9, 30.2, BS, 0.8)
     for ly in (FS, BS): text(b, "B+", 16.62, 2.52, ly, 0.7, 0, 0.12); text(b, "B-", 1.38, 2.52, ly, 0.7, 0, 0.12)
     for s, x, y in (("DIO", 4.8, 23.1), ("CLK", 6.9, 23.1), ("SD", 8.6, 21.5), ("BT", 10.7, 21.5), ("RS", 12.8, 21.5)): text(b, s, x, y, pcbnew.B_SilkS, 0.7, 0, 0.11)
     text(b, "nRF", 5.85, 24.2, pcbnew.B_SilkS, 0.7, 0, 0.11); text(b, "STM", 10.7, 22.6, pcbnew.B_SilkS, 0.7, 0, 0.11)
@@ -119,6 +120,6 @@ def finish():
     tv = [dict(x=c["pcb"][0] + dx, y=c["pcb"][1] + dy, net="GND") for ref, dx, dy in THERMAL for c in COMPS if c["ref"] == ref]
     for v in r["vias"] + tv:
         k = pcbnew.PCB_VIA(b); k.SetPosition(P(v["x"], v["y"])); k.SetWidth(FromMM(0.5)); k.SetDrill(FromMM(0.3)); k.SetNet(b.FindNet(v["net"])); b.Add(k)
-    zone(b, pcbnew.F_Cu, "GND"); zone(b, pcbnew.In1_Cu, "GND"); zone(b, pcbnew.In2_Cu, "+3V3"); zone(b, pcbnew.B_Cu, "GND")
+    zone(b, pcbnew.F_Cu, "GND"); L2 or zone(b, pcbnew.In1_Cu, "GND"); L2 or zone(b, pcbnew.In2_Cu, "+3V3"); zone(b, pcbnew.B_Cu, "GND")
     pcbnew.ZONE_FILLER(b).Fill(b.Zones()); pcbnew.SaveBoard(PCB, b, True); print("pistas", len(r["tracks"]), "vias", len(r["vias"]))
 {"place": place, "finish": finish}[sys.argv[1]]()

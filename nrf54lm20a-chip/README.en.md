@@ -4,6 +4,9 @@
 
 ![Both sides of the board](docs/caras.png)
 
+> [!IMPORTANT]
+> **Version 2.0.** RAW is the battery, wired to B+, as on the original Pro Micro. If you need a 5 V output there, build the [`-5V` version](5v/). On v1.0 boards (no number on the silkscreen) **never connect a battery to RAW**: [why](../VERSIONS.en.md).
+
 The **nRF54LM20A** (nRF54L20) soldered straight onto the board, **with no module**. It has its own USB, both crystals, the RF network, a ceramic antenna and an IPEX connector. Nothing sticks out at the bottom: it measures 18 × 33 mm.
 
 - **Chip**: nRF54LM20A-QGAA, 6 × 6 mm QFN52.
@@ -24,7 +27,7 @@ There is also a [version without a charger](../nrf54lm20a-chip-sin-cargador/READ
 
 | Left | Function | nRF54LM20A | | Right | Function | nRF54LM20A |
 |---|---|---|---|---|---|---|
-| 006 | Serial2 RX | P1.05 | | RAW | 5 V from USB or battery, after a diode |  |
+| 006 | Serial2 RX | P1.05 | | RAW | Battery +, same as B+ |  |
 | 008 | Serial2 TX | P1.04 | | GND |  |  |
 | GND |  |  | | RST | Reset | nRESET |
 | GND |  |  | | VCC | **3.3 V** |  |
@@ -82,7 +85,7 @@ The antenna area, bottom left, has no copper on any layer except its own feed li
 
 - Single-cell LiPo on **B+** and **B-**. **No reverse polarity protection**: use protected batteries.
 - **Charges at 100 mA** by default. Closing the `470mA` jumper (JP1, bottom side) raises it to about 470 mA, only for batteries of 500 mAh or more and with a USB port rated for 1 A or more. If the charger gets hot, it lowers the current by itself.
-- RAW takes 5.5 V at most. It charges from USB only, not from RAW.
+- RAW and B+ are the same point: connect the battery to either one, never 5 V. It charges from USB only.
 
 ## Manufacturing
 

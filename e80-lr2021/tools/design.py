@@ -1,6 +1,9 @@
 """Datos del diseno: unica fuente para esquema y PCB."""
 import os
 NAME = "promicro_nrf54"
+VER = "2.0"   # ver VERSIONES.md: el primer numero cambia si cambia lo que hace algun pin
+L2 = __import__("os").environ.get("PM_2L") == "1"   # version de 2 capas
+REV = "G" + ("-2L" if L2 else "")
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "hardware"))
 KSYM = r"C:\Program Files\KiCad\10.0\share\kicad\symbols"
 KFP = r"C:\Program Files\KiCad\10.0\share\kicad\footprints"
@@ -23,7 +26,7 @@ E80 = {1: "GND", 2: "DIO5", 3: "MISO", 4: "MOSI", 5: "SCK", 6: "NSS", 7: "BUSY",
 HDR = {1: ("RX2", "SER2_RX", "L", 0), 2: ("TX2", "SER2_TX", "L", 1), 3: ("GND", "GND", "L", 2), 4: ("GND", "GND", "L", 3),
        5: ("GTX", "GPS_TX", "L", 5), 6: ("GRX", "GPS_RX", "L", 6), 7: ("GEN", "GPS_EN", "L", 7), 8: ("BTN", "BUTTON", "L", 8),
        9: ("SCL", "I2C_SCL", "L", 9), 10: ("SDA", "I2C_SDA", "L", 10), 11: ("IO", "IO_106", "L", 11),
-       12: ("RAW", "VSYS", "R", 0), 13: ("GND", "GND", "R", 1), 14: ("RST", "NRF_RST", "R", 2), 15: ("3V3", "+3V3", "R", 3),
+       12: ("5V", "VSYS", "R", 0), 13: ("GND", "GND", "R", 1), 14: ("RST", "NRF_RST", "R", 2), 15: ("3V3", "+3V3", "R", 3),
        16: ("GND", "GND", "R", 4), 17: ("3V3", "+3V3", "R", 5), 18: ("DIO", "NRF_SWDIO", "R", 6), 19: ("CLK", "NRF_SWCLK", "R", 7)}
 PADX = {"L": 1.25, "R": 16.75}
 def pad_y(row): return round(3.79 + 2.54 * row, 2)
@@ -78,8 +81,8 @@ COMPS = [
  # K=1, A=2
  two("D1", "Device:D_Schottky", "RB168MM-40", "Diode_SMD:D_SOD-123", "VSYS", "VBUS", (300, 60), (13.4, 8.68, 180, "F"), "RB168MM-40TR (SOD-123FL, baja fuga)"),
  two("D2", "Device:D_Schottky", "RB160MM-30", "Diode_SMD:D_SOD-123", "VSYS", "VBAT", (300, 80), (13.4, 18.0, 180, "F"), "RB160MM-30TR (SOD-123FL)"),
- two("R1", "Device:R", "5.1k", R4, "CC1", "GND", (75, 105), (10.45, 8.9, 90, "F")),
- two("R2", "Device:R", "5.1k", R4, "CC2", "GND", (90, 105), (7.075, 8.9, 90, "F")),
+ two("R1", "Device:R", "5.1k", R4, "CC1", "GND", (75, 105), (10.45, 8.9, 270, "F")),
+ two("R2", "Device:R", "5.1k", R4, "CC2", "GND", (90, 105), (7.075, 8.9, 270, "F")),
  two("R3", "Device:R", "10k", R4, "BOOT0", "GND", (35, 185), (3.4, 17.4, 0, "F")),
  two("JP2", "Jumper:SolderJumper_2_Open", "BOOT", "promicro_nrf54:Puente", "BOOT0", "VUSB_3V3", (35, 145), (16.5, 24.05, 0, "F"), "(puente para grabar el CH32)"),
  two("R5", "Device:R", "10k", R4, "PROG", "GND", (290, 110), (5.95, 13.0, 90, "F")),

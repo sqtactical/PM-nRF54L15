@@ -4,6 +4,9 @@
 
 ![Las dos caras de la placa](docs/caras.png)
 
+> [!IMPORTANT]
+> **Versión 2.0.** RAW es la batería, unido a B+, como en el Pro Micro original. Si necesitas una salida de 5 V ahí, fabrica la [versión `-5V`](5v/). En las placas v1.0 (sin número en la serigrafía) **no conectes nunca una batería a RAW**: [por qué](../VERSIONES.md).
+
 Placa de 18 × 33 mm (38,2 mm con la antena del 54LP), 4 capas, con las filas de pines a 15,24 mm. Los pines siguen el orden del **Pro Micro nRF52840** (nice!nano, SuperMini) y las funciones de la variante `nrf52_promicro_diy_tcxo` de Meshtastic, la que usan las placas fakeTec.
 
 - **Módulo**: E73-2G4M54LP(15) (antena PCB) o E73-2G4M08S1FX (conector IPEX). Mismos 40 pads.
@@ -19,7 +22,7 @@ El número es el de la serigrafía del Pro Micro nRF52840 (`006` = P0.06, `104` 
 
 | Izquierda | Función | nRF54L15 | | Derecha | Función | nRF54L15 |
 |---|---|---|---|---|---|---|
-| 006 | Serial2 RX | P1.05 | | RAW | 5 V del USB o batería, tras diodo | |
+| 006 | Serial2 RX | P1.05 | | RAW | Batería +, igual que B+ | |
 | 008 | Serial2 TX | P1.06 | | GND | | |
 | GND | | | | RST | Reset | nRESET |
 | GND | | | | VCC | **3,3 V** | |
@@ -40,7 +43,7 @@ Internos: LED P2.00 (activo alto), consola y DFU con el CH32 en P1.04 (TX del nR
 - **VCC está siempre encendido.** En el original se puede cortar con P0.13.
 - **RXEN, GPS EN y el reset de la radio** están en el puerto P2, que no genera interrupciones. Son salidas, así que no afecta.
 - **La placa no mide la batería por dentro.** Usa el divisor que lleva la placa base en el pin 031, como espera Meshtastic. Sin ese divisor no hay lectura.
-- **RAW admite 5,5 V como máximo.** Lógica de 3,3 V; ningún pin admite 5 V.
+- **RAW es la batería** (4,2 V como máximo): no metas 5 V por ahí. Lógica de 3,3 V; ningún pin admite 5 V.
 
 ## Firmware de Meshtastic
 
@@ -68,7 +71,7 @@ El CH32 solo se alimenta del USB. Con batería queda apagado, y U6 y Q1 lo separ
 
 - Batería LiPo de una celda en **B+** (encima de RAW) y **B-** (encima de 006). **Sin protección contra polaridad inversa**: usa baterías con protección.
 - **Carga a 100 mA** de fábrica. Con el puente `470mA` (JP1, cara inferior) sube a unos 470 mA, solo para baterías de 500 mAh o más y con un puerto USB de 1 A o más. Si el cargador se calienta, él mismo baja la corriente.
-- Solo carga desde el USB, no desde RAW.
+- RAW y B+ son el mismo punto: conecta la batería a uno de los dos. Solo carga desde el USB.
 
 ## Fabricación
 

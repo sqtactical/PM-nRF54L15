@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "Pro Micro nRF54L15 + USB")
-		(rev "MaxMicro C.2")
+		(rev "MaxMicro C.2 v2.1")
 		(comment 1 "Modulo Ebyte E73 + STM32C071 como puente USB")
 	)
 	(lib_symbols
@@ -6044,6 +6044,16 @@
 	)
 	(wire
 		(pts
+			(xy 389.89 114.3) (xy 389.89 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2d3bfa37-4698-5768-840b-eaa0dc4bbf34")
+	)
+	(wire
+		(pts
 			(xy 105.41 194.31) (xy 105.41 196.85)
 		)
 		(stroke
@@ -6134,6 +6144,26 @@
 	)
 	(wire
 		(pts
+			(xy 245.11 153.67) (xy 245.11 156.21)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4926c323-43df-5732-aecb-34d729e6297c")
+	)
+	(wire
+		(pts
+			(xy 389.89 106.68) (xy 389.89 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "499e2d41-d3fc-541f-874e-63171f1aa0ca")
+	)
+	(wire
+		(pts
 			(xy 176.53 60.96) (xy 173.99 60.96)
 		)
 		(stroke
@@ -6211,6 +6241,16 @@
 			(type default)
 		)
 		(uuid "5276434b-bb21-5ac8-aad9-5d95b9c7fdfa")
+	)
+	(wire
+		(pts
+			(xy 245.11 146.05) (xy 245.11 143.51)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "53e0a8b8-5fcd-5d31-9093-7014cac2bc90")
 	)
 	(wire
 		(pts
@@ -7936,6 +7976,28 @@
 			)
 		)
 	)
+	(global_label "VBUS_RC"
+		(shape passive)
+		(at 245.11 143.51 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "2f40561a-267e-5461-bca5-cdae518680a8")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 245.11 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
 	(global_label "LED_USER"
 		(shape passive)
 		(at 86.36 83.82 180)
@@ -8706,6 +8768,28 @@
 			)
 		)
 	)
+	(global_label "CHG_SYS"
+		(shape passive)
+		(at 389.89 104.14 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "55ebaf13-fe21-5c58-8447-2205bc324e7b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 389.89 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
 	(global_label "LORA_MOSI"
 		(shape passive)
 		(at 124.46 45.72 0)
@@ -8992,7 +9076,7 @@
 			)
 		)
 	)
-	(global_label "VSYS"
+	(global_label "VBAT"
 		(shape passive)
 		(at 207.01 50.8 0)
 		(effects
@@ -9334,6 +9418,28 @@
 		(uuid "884d92c6-8bc6-5c3f-91de-bdc667f2b849")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 118.11 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "VBUS_RC"
+		(shape passive)
+		(at 260.35 156.21 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "8b26f755-9db7-543b-ac16-deb3b594307b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 260.35 156.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10811,6 +10917,119 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C")
+		(at 389.89 110.49 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "05d12db7-8a78-5cf1-af82-59f2c75738a8")
+		(property "Reference" "C23"
+			(at 392.43 109.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10u"
+			(at 392.43 111.76 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 389.89 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 389.89 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 389.89 110.49 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "X5R 6.3V, cerca de la salida del cargador"
+			(at 389.89 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 389.89 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier Part" "C15525"
+			(at 389.89 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2d6d36d6-e48f-5a04-9023-9d6e5ba333d5")
+		)
+		(pin "2"
+			(uuid "6a1d6ba0-76be-5d47-9625-6068cc44fe72")
+		)
+		(instances
+			(project "promicro_nrf54"
+				(path "/ef2b67f3-4bd0-51fc-b4c8-fe99be7b0b93"
+					(reference "C23")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 374.65 149.86 0)
 		(unit 1)
@@ -10832,7 +11051,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "10k"
 			(at 377.19 151.13 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10875,6 +11094,17 @@
 				)
 			)
 		)
+		(property "MPN" "fuerte: USB_DET es bajo por defecto y en bajo carga a 2 A"
+			(at 374.65 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Supplier" "LCSC"
 			(at 374.65 149.86 0)
 			(hide yes)
@@ -10886,7 +11116,7 @@
 				)
 			)
 		)
-		(property "Supplier Part" "C25741"
+		(property "Supplier Part" "C25744"
 			(at 374.65 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -10914,7 +11144,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 260.35 156.21 0)
+		(at 245.11 156.21 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10924,7 +11154,7 @@
 		(dnp no)
 		(uuid "0b72bcc6-0947-5fb8-ba41-d464b752060f")
 		(property "Reference" "#PWR011"
-			(at 260.35 156.21 0)
+			(at 245.11 156.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10935,7 +11165,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 260.35 161.29 0)
+			(at 245.11 161.29 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10945,7 +11175,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 260.35 156.21 0)
+			(at 245.11 156.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10956,7 +11186,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 260.35 156.21 0)
+			(at 245.11 156.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10967,7 +11197,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 260.35 156.21 0)
+			(at 245.11 156.21 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12784,7 +13014,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 345.44 156.21 0)
+		(at 330.2 156.21 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12794,7 +13024,7 @@
 		(dnp no)
 		(uuid "4924675a-b018-5379-9d42-2d94c88de639")
 		(property "Reference" "#PWR028"
-			(at 345.44 156.21 0)
+			(at 330.2 156.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12805,7 +13035,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 345.44 161.29 0)
+			(at 330.2 161.29 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12815,7 +13045,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 345.44 156.21 0)
+			(at 330.2 156.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12826,7 +13056,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 345.44 156.21 0)
+			(at 330.2 156.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12837,7 +13067,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 345.44 156.21 0)
+			(at 330.2 156.21 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13617,7 +13847,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4.7u"
+		(property "Value" "22u"
 			(at 262.89 151.13 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13660,7 +13890,7 @@
 				)
 			)
 		)
-		(property "MPN" "X5R 10V"
+		(property "MPN" "X5R 10V; con R25 amortigua el pico al enchufar el USB"
 			(at 260.35 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -13682,7 +13912,7 @@
 				)
 			)
 		)
-		(property "Supplier Part" "C19666"
+		(property "Supplier Part" "C86295"
 			(at 260.35 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -13710,7 +13940,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 270.51 237.49 0)
+		(at 345.44 156.21 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13720,7 +13950,7 @@
 		(dnp no)
 		(uuid "62f674cb-c39b-50e5-9871-f1f8563b494b")
 		(property "Reference" "#PWR029"
-			(at 270.51 237.49 0)
+			(at 345.44 156.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13731,7 +13961,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 270.51 242.57 0)
+			(at 345.44 161.29 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13741,7 +13971,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 270.51 237.49 0)
+			(at 345.44 156.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13752,7 +13982,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 270.51 237.49 0)
+			(at 345.44 156.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13763,7 +13993,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 270.51 237.49 0)
+			(at 345.44 156.21 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14729,8 +14959,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "859951ed-3d94-5322-b833-c24d42cfc1d8")
-		(property "Reference" "#PWR030"
+		(uuid "82968be9-7fad-54b7-a265-8f9d3031d200")
+		(property "Reference" "#PWR031"
 			(at 330.2 237.49 0)
 			(hide yes)
 			(show_name no)
@@ -14775,6 +15005,82 @@
 		)
 		(property "Description" ""
 			(at 330.2 237.49 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d99cf213-5f64-5d3b-8fc6-a0609d0163ab")
+		)
+		(instances
+			(project "promicro_nrf54"
+				(path "/ef2b67f3-4bd0-51fc-b4c8-fe99be7b0b93"
+					(reference "#PWR031")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 270.51 237.49 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "859951ed-3d94-5322-b833-c24d42cfc1d8")
+		(property "Reference" "#PWR030"
+			(at 270.51 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 270.51 242.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 270.51 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 270.51 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 270.51 237.49 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14873,7 +15179,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 330.2 156.21 0)
+		(at 389.89 116.84 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14883,7 +15189,7 @@
 		(dnp no)
 		(uuid "8a555700-d420-5e8b-9abf-3b3f13c6d31d")
 		(property "Reference" "#PWR027"
-			(at 330.2 156.21 0)
+			(at 389.89 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14894,7 +15200,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 330.2 161.29 0)
+			(at 389.89 121.92 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14904,7 +15210,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 330.2 156.21 0)
+			(at 389.89 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14915,7 +15221,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 330.2 156.21 0)
+			(at 389.89 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14926,7 +15232,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 330.2 156.21 0)
+			(at 389.89 116.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16862,7 +17168,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "330"
 			(at 167.64 146.05 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16916,7 +17222,7 @@
 				)
 			)
 		)
-		(property "Supplier Part" "C11702"
+		(property "Supplier Part" "C25104"
 			(at 165.1 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -17908,6 +18214,119 @@
 			(project "promicro_nrf54"
 				(path "/ef2b67f3-4bd0-51fc-b4c8-fe99be7b0b93"
 					(reference "R23")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 245.11 149.86 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f50c6715-2696-553d-b028-0c434a4e82b6")
+		(property "Reference" "R25"
+			(at 247.65 148.59 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0.47"
+			(at 247.65 151.13 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 245.11 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 245.11 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 245.11 149.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1%, en serie con C1"
+			(at 245.11 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
+			(at 245.11 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier Part" "C2089288"
+			(at 245.11 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0c455cf8-03a8-56fb-ae04-947847ed26de")
+		)
+		(pin "2"
+			(uuid "ec3b21ac-5e29-5cb8-9c68-9ec88c708f18")
+		)
+		(instances
+			(project "promicro_nrf54"
+				(path "/ef2b67f3-4bd0-51fc-b4c8-fe99be7b0b93"
+					(reference "R25")
 					(unit 1)
 				)
 			)

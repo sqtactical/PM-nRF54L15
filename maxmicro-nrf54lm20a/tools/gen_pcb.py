@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 W, H = 18.0, 33.0
 OX, OY = 100.0, 60.0   # esquina de la placa en la hoja
 PCB = os.path.join(ROOT, NAME + ".kicad_pcb")
-JS = os.path.join(HERE, "route_in.json"); JO = os.path.join(HERE, "route_out.json")
+JS = os.path.join(HERE, "route_in.json"); JO = os.path.join(HERE, "route_5v.json" if V5 else "route_out.json")
 def P(x, y): return VECTOR2I(FromMM(OX + x), FromMM(OY + y))
 
 def text(b, s, x, y, layer, size=0.8, rot=0, th=0.13):
@@ -86,7 +86,7 @@ def place():
         if i < 11: text(b, s, xc + FX.get(n, 0), y + 1.27, BS, 0.7, 0, 0.12)
         else: text(b, s, 9 - m * 5.6, y, BS, 0.7, 0, 0.12)
     plate(b, "MaxMicro", 4.6, 28.9, 13.4, 31.0, 1.02, BS)
-    text(b, "nRF54LM20  rev E", 9, 27.7, BS, 0.75, 0, 0.12); text(b, "LiPo >500mAh", 7.2, 24.4, BS, 0.7, 0, 0.11)
+    text(b, f"nRF54LM20 {REV[9:]} v{VER}", 9, 27.7, BS, 0.7, 0, 0.12); text(b, "LiPo >500mAh", 7.2, 24.4, BS, 0.7, 0, 0.11)
     for s, x, y in (("1A", 11.2, 22.9), ("2A", 11.2, 25.9)): text(b, s, x, y, BS, 0.8, 0, 0.13)
     for s, x, y in (("DIO", 7.9, 21.8), ("CLK", 10.1, 21.8), ("SWD", 9, 22.9)): text(b, s, x, y, BS, 0.7, 0, 0.11)
     for ly in (FS, BS): text(b, "B+", 16.62, 2.52, ly, 0.7, 0, 0.12); text(b, "B-", 1.38, 2.52, ly, 0.7, 0, 0.12)
