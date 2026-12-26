@@ -27,7 +27,7 @@ The same goes for rev G v1.0: its `RAW` pad is not for the battery.
 | `-NC` | No battery charger |
 | `-5V` | The RAW pin outputs 5 V. Without this, RAW is the battery |
 | `-2L` | 2-layer board instead of 4 |
-| `-ECO` | Made for JLCPCB's economic assembly. Only the [C.2-ECO](stm32c071-economica/README.en.md) exists, always with 2 layers |
+| `-ECO` | Made for JLCPCB's economic assembly. The [D-ECO](ch32v203-economica/README.en.md) has 4 layers and the [C.2-ECO](stm32c071-economica/README.en.md) has 2 |
 | `v2.0` | The version |
 
 In the version, the **first number** goes up when the job of any pin changes: do not assume you can swap one for the other. The **second** goes up with fixes that leave the pins alone.
@@ -65,6 +65,10 @@ D and G do not fit on 2 layers with their parts where they are. F and the MaxMic
 
 ## Changes
 
+### D-ECO v1.0 (not built or tested)
+
+New board: D on 4 layers, with basic parts and a USB connector that sits on top. Its RAW is the battery. Its v1.0 does **not** have the fault of the other v1.0 boards.
+
 ### C.2-ECO v1.0 (not built or tested)
 
 New board: C.2 on 2 layers, with basic parts and a USB connector that sits on top. Its RAW is the battery. Its v1.0 does **not** have the fault of the other v1.0 boards.
@@ -92,7 +96,7 @@ The pins are the same as on v2.0.
 
 | Fault | Boards |
 |---|---|
-| The CH32V203 has no crystal, and its internal clock does not meet the accuracy USB requires | D, D-NC and G. The MaxMicro D v2.1 already has an oscillator |
+| The CH32V203 has no crystal, and its internal clock does not meet the accuracy USB requires | D, D-NC, D-ECO and G. The MaxMicro D v2.1 already has an oscillator |
 | The ME54BS13 module has no capacitor next to its supply pin | E and E-NC. Fixed on the MaxMicro E v2.1 |
 | The USB 5 V line can spike above 6 V when you plug in a USB-A cable that is already live. This does not happen with a USB-C to C charger | All. Reduced on the MaxMicro v2.1, although a short, good cable would still reach about 6 V |
 | The 0.5 A setting might be misread, charging at 2 A with no jumper closed. Measure the current before using a small battery | MaxMicro v2.0. Fixed in v2.1 |

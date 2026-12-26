@@ -27,7 +27,7 @@ En la rev G v1.0 vale lo mismo: el pad `RAW` no es para la batería.
 | `-NC` | Sin cargador de batería |
 | `-5V` | El pin RAW saca 5 V. Sin esto, RAW es la batería |
 | `-2L` | Placa de 2 capas en vez de 4 |
-| `-ECO` | Pensada para el montaje económico de JLCPCB. Solo existe la [C.2-ECO](stm32c071-economica/), siempre de 2 capas |
+| `-ECO` | Pensada para el montaje económico de JLCPCB. La [D-ECO](ch32v203-economica/) es de 4 capas y la [C.2-ECO](stm32c071-economica/), de 2 |
 | `v2.0` | La versión |
 
 En la versión, el **primer número** sube cuando cambia lo que hace algún pin: no des por hecho que puedes sustituir una por otra. El **segundo** sube con arreglos que no cambian los pines.
@@ -65,6 +65,10 @@ La D y la G no caben en 2 capas con las piezas donde están. En la F y las MaxMi
 
 ## Cambios
 
+### D-ECO v1.0 (sin fabricar ni probar)
+
+Placa nueva: la D en 4 capas, con piezas básicas y USB apoyado encima. Su RAW es la batería. Su v1.0 **no tiene** el fallo de las demás v1.0.
+
 ### C.2-ECO v1.0 (sin fabricar ni probar)
 
 Placa nueva: la C.2 en 2 capas, con piezas básicas y USB apoyado encima. Su RAW es la batería. Su v1.0 **no tiene** el fallo de las demás v1.0.
@@ -92,7 +96,7 @@ Los pines no cambian respecto a la v2.0.
 
 | Fallo | Placas |
 |---|---|
-| El CH32V203 no lleva cristal, y su reloj interno no cumple la precisión que pide el USB | D, D-NC y G. La MaxMicro D v2.1 ya lleva un oscilador |
+| El CH32V203 no lleva cristal, y su reloj interno no cumple la precisión que pide el USB | D, D-NC, D-ECO y G. La MaxMicro D v2.1 ya lleva un oscilador |
 | El módulo ME54BS13 no tiene un condensador junto a su alimentación | E y E-NC. Corregido en la MaxMicro E v2.1 |
 | Los 5 V del USB pueden dar un pico de más de 6 V al enchufar un cable USB-A ya encendido. Con un cargador USB-C a C no ocurre | Todas. Reducido en las MaxMicro v2.1, aunque con un cable corto y bueno aún rondaría los 6 V |
 | La selección de 0,5 A podría no leerse bien y cargar a 2 A sin unir ningún puente. Mide la corriente antes de usar una batería pequeña | Las MaxMicro v2.0. Corregido en la v2.1 |
