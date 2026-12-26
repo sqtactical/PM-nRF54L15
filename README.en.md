@@ -60,9 +60,25 @@ They share pins and firmware with the normal one. The full name is on the bottom
 | In the name | What changes | Where it is |
 |---|---|---|
 | *(nothing)* | RAW is the battery, as on the Pro Micro nRF52840. **If in doubt, this one** | The board's own folder |
-| **`-5V`** | RAW outputs about 4.7 V when USB is connected. Does not replace a Pro Micro | `5v/`, on all except G |
+| **`-5V`** | RAW outputs about 4.7 V when USB is connected. Does not replace a Pro Micro | `5v/`, on all except G and the low-cost ones |
 | **`-NC`** | No charger: USB does not charge the battery | [D](ch32v203-sin-cargador/README.en.md), [C.2](stm32c071-sin-cargador/README.en.md), [E](nrf54lm20a-sin-cargador/README.en.md) and [F](nrf54lm20a-chip-sin-cargador/README.en.md) |
 | **`-2L`** | 2 layers instead of 4: cheaper, and experimental | `2capas/`, on C.2, C.2-NC, D-NC, E and E-NC. [Read this first](VERSIONS.en.md#2-layer-versions) |
+
+### 💶 Low cost: D-ECO and C.2-ECO
+
+<img src="ch32v203-economica/docs/caras.png" alt="Both sides of the D-ECO, with the USB connector sitting on top" width="65%">
+
+D and C.2 adapted to JLCPCB's economic assembly. Same pins and same firmware.
+
+- **You solder the nRF module yourself**, with hot air or a hot plate: its contacts are underneath.
+- Assembly has fixed costs of about $22 to $25 per order, against about $64 for the normal ones. Parts, board and shipping are not included.
+- The USB connector sits on top, so they are taller on that side.
+
+| | [**D-ECO**](ch32v203-economica/README.en.md) | [**C.2-ECO**](stm32c071-economica/README.en.md) |
+|---|---|---|
+| Layers | 4 | 2 |
+| Parts with a surcharge at JLCPCB | 5 | 4 |
+| USB chip firmware | DAPLink, already exists | Our own, tested only in a simulator |
 
 ### ⚡ MaxMicro
 
@@ -73,6 +89,7 @@ Made for **portable nodes**: same size and same pins, with a charger of up to 2 
 - They have parts on both sides and stick out 1 to 1.5 mm underneath.
 - At 2 A they need a battery of 2000 mAh or more and a 3 A USB charger.
 - They do not measure battery temperature: do not charge it at 0 °C or below.
+- The MaxMicro D has an oscillator for USB, which needs [its own DAPLink build](maxmicro-ch32v203/README.en.md#the-usb-oscillator).
 
 ### 📻 Rev G: radio included
 
@@ -153,7 +170,7 @@ Every board and every version has its own `fabricacion/` folder:
 
 | File | What it is for |
 |---|---|
-| `gerbers.zip` | The board: 1.6 mm and 4 layers, or 2 on the `-2L` ones |
+| `gerbers.zip` | The board: 1.6 mm and 4 layers, or 2 on the `-2L` ones and the C.2-ECO |
 | `BOM.csv` and `CPL.csv` | Assembly, with LCSC part numbers |
 | `esquema.pdf` | The schematic, without KiCad |
 
@@ -161,31 +178,33 @@ Before you order:
 
 1. **Get the module or main chip.**
    - D, C.2 and G: reserve the E73 at JLCPCB with "Pre-order". The E80 for rev G is bought separately.
+   - D-ECO and C.2-ECO: buy the E73 separately and [solder it yourself](ch32v203-economica/README.en.md#soldering-the-module). It is not in the BOM.
    - E and F: buy the Minew module or the nRF54LM20A separately and send it to the assembler.
 2. **Check stock** for the rest of the BOM, and the rotations in the assembly preview.
 3. **Print the board at 1:1 scale** and compare it with your module and your Pro Micro.
-4. **Try the USB connector on a sample**: its drawing recommends a 0.8 mm board and this one is 1.6 mm.
+4. **Try the USB connector on a sample**: its drawing recommends a 0.8 mm board and this one is 1.6 mm. The low-cost boards do not need this: they use another connector.
 
-For rev F, read the [warning about the radio](nrf54lm20a-chip/README.en.md) first. For EasyEDA Pro, import `easyeda/importar-en-easyeda.zip`; the `-2L` versions do not include it.
+For rev F, read the [warning about the radio](nrf54lm20a-chip/README.en.md) first. For EasyEDA Pro, import `easyeda/importar-en-easyeda.zip`; the `-2L` versions and the low-cost boards do not include it.
 
 ## 💾 Flash it
 
 | Boards | First time | Afterwards |
 |---|---|---|
-| D, G and MaxMicro D | Over USB: first the CH32V203 chip, then the nRF ([steps](ch32v203/README.en.md#programming)) | Serial port or Bluetooth |
-| C.2 and MaxMicro C.2 | Over USB: first [the STM32](stm32c071/firmware/README.en.md#flash-it), then the nRF | Serial port or Bluetooth |
+| D, D-ECO, G and MaxMicro D | Over USB: first the CH32V203 chip, then the nRF ([steps](ch32v203/README.en.md#programming)) | Serial port or Bluetooth |
+| C.2, C.2-ECO and MaxMicro C.2 | Over USB: first [the STM32](stm32c071/firmware/README.en.md#flash-it), then the nRF | Serial port or Bluetooth |
 | E, F and their MaxMicro | With an external SWD probe ([steps](firmware/README.en.md#nrf54lm20a-rev-e-and-f)) | USB |
 
 The firmware is in [`firmware/`](firmware/README.en.md): Meshtastic, Jentastic and the bootloader. Binaries for other nRF54L15 boards will not work.
 
 ## 🚧 Status
 
-**Done, not tested on a real board:** all schematics, boards and manufacturing files. The Meshtastic and Jentastic firmware builds for all of them. The STM32C071 firmware passes its tests in a simulator.
+**Done, not tested on a real board:** all schematics, boards and manufacturing files. The Meshtastic and Jentastic firmware builds for all of them. The STM32C071 firmware and the MaxMicro D's DAPLink pass their tests in a simulator.
 
 **Still to do:**
 
 - [ ] Build and test the first board, and the firmware on it
 - [ ] Fix the [known faults](VERSIONS.en.md#changes)
+- [ ] Confirm the assembly rotations of the low-cost boards at JLCPCB
 - [ ] Measure charging, heat and noise on the MaxMicro
 - [ ] Confirm the E80 antenna switch on rev G
 - [ ] Tune the rev F radio with an analyser
@@ -222,6 +241,7 @@ nrf54lm20a/          Rev E
 nrf54lm20a-chip/     Rev F
 e80-lr2021/          Rev G
 *-sin-cargador/      The -NC boards (no charger)
+*-economica/         The -ECO boards (low cost)
 maxmicro-*/          The MaxMicro boards
   ├─ hardware/       KiCad 10 project
   ├─ fabricacion/    Gerbers, BOM, CPL and schematic PDF
