@@ -39,8 +39,8 @@ Se pinchan donde iba tu Pro Micro nRF52840.
 
 | Revisión | Micro | USB | Placas que hay dentro |
 |---|---|---|---|
-| ⭐ [**Rev D**](rev-D/) | nRF54L15, módulo Ebyte E73 | CH32V203 | [D](rev-D/D/) · [D-5V](rev-D/D-5V/) · [D-NC](rev-D/D-NC/) · [D-NC-2L](rev-D/D-NC-2L/) · [D-NC-5V](rev-D/D-NC-5V/) · [D-ECO](rev-D/D-ECO/) · [D-ECO-2L](rev-D/D-ECO-2L/) |
-| [**Rev C.2**](rev-C.2/) | nRF54L15, módulo Ebyte E73 | STM32C071 | [C.2](rev-C.2/C.2/) · [C.2-2L](rev-C.2/C.2-2L/) · [C.2-5V](rev-C.2/C.2-5V/) · [C.2-NC](rev-C.2/C.2-NC/) · [C.2-NC-2L](rev-C.2/C.2-NC-2L/) · [C.2-NC-5V](rev-C.2/C.2-NC-5V/) · [C.2-ECO](rev-C.2/C.2-ECO/) |
+| ⭐ [**Rev D**](rev-D/) | nRF54L15, módulo Ebyte E73 | CH32V203 | [D](rev-D/D/) · [D-5V](rev-D/D-5V/) · [D-NC](rev-D/D-NC/) · [D-NC-2L](rev-D/D-NC-2L/) · [D-NC-5V](rev-D/D-NC-5V/) · [D-ECO](rev-D/D-ECO/) · [D-ECO-2L](rev-D/D-ECO-2L/) · [D-ECO-LM](rev-D/D-ECO-LM/) · [D-ECO-LM-2L](rev-D/D-ECO-LM-2L/) |
+| [**Rev C.2**](rev-C.2/) | nRF54L15, módulo Ebyte E73 | STM32C071 | [C.2](rev-C.2/C.2/) · [C.2-2L](rev-C.2/C.2-2L/) · [C.2-5V](rev-C.2/C.2-5V/) · [C.2-NC](rev-C.2/C.2-NC/) · [C.2-NC-2L](rev-C.2/C.2-NC-2L/) · [C.2-NC-5V](rev-C.2/C.2-NC-5V/) · [C.2-ECO](rev-C.2/C.2-ECO/) · [C.2-ECO-LM](rev-C.2/C.2-ECO-LM/) |
 | [**Rev E**](rev-E/) | nRF54LM20A, módulo Minew | Nativo | [E](rev-E/E/) · [E-2L](rev-E/E-2L/) · [E-5V](rev-E/E-5V/) · [E-NC](rev-E/E-NC/) · [E-NC-2L](rev-E/E-NC-2L/) · [E-NC-5V](rev-E/E-NC-5V/) |
 | [**Rev F**](rev-F/) | nRF54LM20A, chip desnudo | Nativo | [F](rev-F/F/) · [F-5V](rev-F/F-5V/) · [F-NC](rev-F/F-NC/) · [F-NC-5V](rev-F/F-NC-5V/) |
 | [**Rev G**](rev-G/) | nRF54L15, módulo Ebyte E73, y radio LR2021 | CH32V203 | [G](rev-G/G/) |
@@ -60,6 +60,7 @@ La letra es la revisión: qué chips lleva. El resto dice qué cambia respecto a
 | **`-5V`** | RAW saca unos 4,7 V con el USB conectado. No reemplaza a un Pro Micro | C.2, D, E y F |
 | **`-NC`** | Sin cargador: el USB no carga la batería | C.2, D, E y F |
 | **`-ECO`** | Montaje barato en JLCPCB. El módulo lo sueldas tú | C.2 y D |
+| **`-LM`** | Un LM66200 elige entre USB y batería, en vez de dos diodos: aprovecha más la batería | C.2-ECO y D-ECO |
 | **`-2L`** | 2 capas en vez de 4: más barata y experimental. [Léelo antes](VERSIONES.md#versiones-de-2-capas) | C.2, D y E |
 | **`MaxMicro`** | Cargador de hasta 2 A por debajo | C.2, D, E y F, en [su propia carpeta](maxmicro/) |
 
@@ -169,7 +170,7 @@ Cada placa y cada versión tienen su carpeta `fabricacion/`:
 
 | Archivo | Para qué |
 |---|---|
-| `gerbers.zip` | La placa: 1,6 mm y 4 capas, o 2 en las `-2L` y la C.2-ECO |
+| `gerbers.zip` | La placa: 1,6 mm y 4 capas, o 2 en las `-2L`, la C.2-ECO y la C.2-ECO-LM |
 | `BOM.csv` y `CPL.csv` | El montaje, con referencias LCSC |
 | `esquema.pdf` | Ver el esquema sin KiCad |
 
@@ -183,7 +184,7 @@ Antes de pedir:
 3. **Imprime la placa a escala 1:1** y compárala con tu módulo y tu Pro Micro.
 4. **Prueba el conector USB con una muestra**: su plano recomienda placa de 0,8 mm y aquí se usa 1,6 mm. En las económicas no hace falta: llevan otro conector.
 
-En la rev F, lee antes el [aviso sobre la radio](rev-F/F/README.md). Para EasyEDA Pro, abre el proyecto nativo, `easyeda/PM-nRF54-….epro2`, que llevan todas. [Qué tener en cuenta](rev-D/D/README.md#easyeda).
+En la rev F, lee antes el [aviso sobre la radio](rev-F/F/README.md). Para EasyEDA Pro, abre el proyecto nativo, `easyeda/PM-nRF54-….epro2`. Las `-LM` solo llevan el zip para importar. [Qué tener en cuenta](rev-D/D/README.md#easyeda).
 
 ## 💾 Grabarla
 

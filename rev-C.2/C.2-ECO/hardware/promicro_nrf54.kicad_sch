@@ -14760,7 +14760,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "330"
+		(property "Value" "10k"
 			(at 167.64 146.05 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14814,7 +14814,7 @@
 				)
 			)
 		)
-		(property "Supplier Part" "C25104"
+		(property "Supplier Part" "C25744"
 			(at 165.1 144.78 0)
 			(hide yes)
 			(show_name no)

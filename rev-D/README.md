@@ -17,6 +17,8 @@ Cada carpeta lleva el nombre de su placa, el mismo que está escrito en la cara 
 | [**D-NC-5V**](D-NC-5V/) | Sin cargador de batería. El pin RAW saca 5 V | No | 4 | 24 |
 | [**D-ECO**](D-ECO/) | Montaje económico de JLCPCB; el módulo lo sueldas tú | 100 o 400 mA | 4 | 30 |
 | [**D-ECO-2L**](D-ECO-2L/) | Montaje económico de JLCPCB; el módulo lo sueldas tú. 2 capas, experimental | 100 o 400 mA | 2 | 30 |
+| [**D-ECO-LM**](D-ECO-LM/) | La D-ECO con LM66200: aprovecha más la batería | 100 o 400 mA | 4 | 29 |
+| [**D-ECO-LM-2L**](D-ECO-LM-2L/) | La D-ECO-LM en 2 capas, experimental | 100 o 400 mA | 2 | 29 |
 
 Con cargador de hasta 2 A: [**MaxMicro-D**](../maxmicro/README.md).
 

@@ -17,6 +17,7 @@ Each folder has the name of its board, the same one written on the bottom side.
 | [**C.2-NC-2L**](C.2-NC-2L/README.en.md) | No battery charger. 2 layers, experimental | No | 2 | 23 |
 | [**C.2-NC-5V**](C.2-NC-5V/README.en.md) | No battery charger. The RAW pin outputs 5 V | No | 4 | 23 |
 | [**C.2-ECO**](C.2-ECO/README.en.md) | JLCPCB economic assembly; you solder the module | 100 or 400 mA | 2 | 29 |
+| [**C.2-ECO-LM**](C.2-ECO-LM/README.en.md) | C.2-ECO with an LM66200: uses more of the battery | 100 or 400 mA | 2 | 28 |
 
 With a charger of up to 2 A: [**MaxMicro-C.2**](../maxmicro/README.en.md).
 

@@ -81,7 +81,7 @@ COMPS = [
  two("R5", "Device:R", "10k", R4, "PROG", "GND", (290, 110), (6.05, 13.66, 90, "F")),
  two("R10", "Device:R", "3.3k", R4, "PROG", "PROG_400", (320, 110), (3.25, 15.95, 0, "F")),
  two("JP1", "Jumper:SolderJumper_2_Open", "400mA", "Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm", "PROG_400", "GND", (350, 110), (4.8, 17.95, 0, "B"), "(puente de soldadura)"),
- two("R6", "Device:R", "330", R4, "LED_USER", "LED_USER_A", (165, 145), (3.25, 18.4, 0, "F")),
+ two("R6", "Device:R", "10k", R4, "LED_USER", "LED_USER_A", (165, 145), (3.25, 18.4, 0, "F")),
  two("R7", "Device:R", "1k", R4, "VBUS", "LED_CHG_A", (215, 145), (3.25, 17.1, 180, "F")),
  # LED: K=1, A=2
  two("LED1", "Device:LED", "Blanco", L6, "GND", "LED_USER_A", (165, 185), (3.7, 19.85, 180, "F"), "LED 0603 blanco KT-0603W"),
@@ -106,6 +106,6 @@ for ref, net, x, sx in (("J3", "VBAT", 16.62, 255), ("J4", "GND", 1.38, 270)):
 # Referencias LCSC para el montaje
 LCSC = {"U2": "C5142280", "U6": "C2673275", "U7": "C2861750", "U3": "C2861750", "Q1": "C28646265", "U4": "C32574", "U5": "C15999", "D1": "C7420360", "D2": "C7420331",
         "J1": "C165948", "LED1": "C2290", "LED2": "C2286", "R1": "C25905", "R2": "C25905", "R10": "C25890", "R3": "C25744",
-        "R5": "C25744", "R6": "C25104", "R7": "C11702", "C1": "C19666", "C2": "C19666", "C4": "C15525",
+        "R5": "C25744", "R6": "C25744", "R7": "C11702", "C1": "C19666", "C2": "C19666", "C4": "C15525",
         "C3": "C19702", "C5": "C15525", "C6": "C1525", "C7": "C1525", "C8": "C1525", "C10": "C52923", "C11": "C1525"}
 EASY = os.environ.get("EASY") == "1"   # variante para importar en EasyEDA: sin PWR_FLAG ni redes "unconnected-"

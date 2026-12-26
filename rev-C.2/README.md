@@ -17,6 +17,7 @@ Cada carpeta lleva el nombre de su placa, el mismo que está escrito en la cara 
 | [**C.2-NC-2L**](C.2-NC-2L/) | Sin cargador de batería. 2 capas, experimental | No | 2 | 23 |
 | [**C.2-NC-5V**](C.2-NC-5V/) | Sin cargador de batería. El pin RAW saca 5 V | No | 4 | 23 |
 | [**C.2-ECO**](C.2-ECO/) | Montaje económico de JLCPCB; el módulo lo sueldas tú | 100 o 400 mA | 2 | 29 |
+| [**C.2-ECO-LM**](C.2-ECO-LM/) | La C.2-ECO con LM66200: aprovecha más la batería | 100 o 400 mA | 2 | 28 |
 
 Con cargador de hasta 2 A: [**MaxMicro-C.2**](../maxmicro/README.md).
 

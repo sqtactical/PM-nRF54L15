@@ -39,8 +39,8 @@ They plug in where your Pro Micro nRF52840 used to go.
 
 | Revision | Micro | USB | Boards inside |
 |---|---|---|---|
-| ⭐ [**Rev D**](rev-D/README.en.md) | nRF54L15, Ebyte E73 module | CH32V203 | [D](rev-D/D/README.en.md) · [D-5V](rev-D/D-5V/README.en.md) · [D-NC](rev-D/D-NC/README.en.md) · [D-NC-2L](rev-D/D-NC-2L/README.en.md) · [D-NC-5V](rev-D/D-NC-5V/README.en.md) · [D-ECO](rev-D/D-ECO/README.en.md) · [D-ECO-2L](rev-D/D-ECO-2L/README.en.md) |
-| [**Rev C.2**](rev-C.2/README.en.md) | nRF54L15, Ebyte E73 module | STM32C071 | [C.2](rev-C.2/C.2/README.en.md) · [C.2-2L](rev-C.2/C.2-2L/README.en.md) · [C.2-5V](rev-C.2/C.2-5V/README.en.md) · [C.2-NC](rev-C.2/C.2-NC/README.en.md) · [C.2-NC-2L](rev-C.2/C.2-NC-2L/README.en.md) · [C.2-NC-5V](rev-C.2/C.2-NC-5V/README.en.md) · [C.2-ECO](rev-C.2/C.2-ECO/README.en.md) |
+| ⭐ [**Rev D**](rev-D/README.en.md) | nRF54L15, Ebyte E73 module | CH32V203 | [D](rev-D/D/README.en.md) · [D-5V](rev-D/D-5V/README.en.md) · [D-NC](rev-D/D-NC/README.en.md) · [D-NC-2L](rev-D/D-NC-2L/README.en.md) · [D-NC-5V](rev-D/D-NC-5V/README.en.md) · [D-ECO](rev-D/D-ECO/README.en.md) · [D-ECO-2L](rev-D/D-ECO-2L/README.en.md) · [D-ECO-LM](rev-D/D-ECO-LM/README.en.md) · [D-ECO-LM-2L](rev-D/D-ECO-LM-2L/README.en.md) |
+| [**Rev C.2**](rev-C.2/README.en.md) | nRF54L15, Ebyte E73 module | STM32C071 | [C.2](rev-C.2/C.2/README.en.md) · [C.2-2L](rev-C.2/C.2-2L/README.en.md) · [C.2-5V](rev-C.2/C.2-5V/README.en.md) · [C.2-NC](rev-C.2/C.2-NC/README.en.md) · [C.2-NC-2L](rev-C.2/C.2-NC-2L/README.en.md) · [C.2-NC-5V](rev-C.2/C.2-NC-5V/README.en.md) · [C.2-ECO](rev-C.2/C.2-ECO/README.en.md) · [C.2-ECO-LM](rev-C.2/C.2-ECO-LM/README.en.md) |
 | [**Rev E**](rev-E/README.en.md) | nRF54LM20A, Minew module | Native | [E](rev-E/E/README.en.md) · [E-2L](rev-E/E-2L/README.en.md) · [E-5V](rev-E/E-5V/README.en.md) · [E-NC](rev-E/E-NC/README.en.md) · [E-NC-2L](rev-E/E-NC-2L/README.en.md) · [E-NC-5V](rev-E/E-NC-5V/README.en.md) |
 | [**Rev F**](rev-F/README.en.md) | nRF54LM20A, bare chip | Native | [F](rev-F/F/README.en.md) · [F-5V](rev-F/F-5V/README.en.md) · [F-NC](rev-F/F-NC/README.en.md) · [F-NC-5V](rev-F/F-NC-5V/README.en.md) |
 | [**Rev G**](rev-G/README.en.md) | nRF54L15, Ebyte E73 module, and LR2021 radio | CH32V203 | [G](rev-G/G/README.en.md) |
@@ -60,6 +60,7 @@ The letter is the revision: which chips it has. The rest says what changes from 
 | **`-5V`** | RAW outputs about 4.7 V when USB is connected. Does not replace a Pro Micro | C.2, D, E and F |
 | **`-NC`** | No charger: USB does not charge the battery | C.2, D, E and F |
 | **`-ECO`** | Cheap JLCPCB assembly. You solder the module yourself | C.2 and D |
+| **`-LM`** | An LM66200 chooses between USB and battery, instead of two diodes: uses more of the battery | C.2-ECO and D-ECO |
 | **`-2L`** | 2 layers instead of 4: cheaper, and experimental. [Read this first](VERSIONS.en.md#2-layer-versions) | C.2, D and E |
 | **`MaxMicro`** | Charger of up to 2 A underneath | C.2, D, E and F, in [their own folder](maxmicro/README.en.md) |
 
@@ -169,7 +170,7 @@ Every board and every version has its own `fabricacion/` folder:
 
 | File | What it is for |
 |---|---|
-| `gerbers.zip` | The board: 1.6 mm and 4 layers, or 2 on the `-2L` ones and the C.2-ECO |
+| `gerbers.zip` | The board: 1.6 mm and 4 layers, or 2 on the `-2L` ones, the C.2-ECO and the C.2-ECO-LM |
 | `BOM.csv` and `CPL.csv` | Assembly, with LCSC part numbers |
 | `esquema.pdf` | The schematic, without KiCad |
 
@@ -183,7 +184,7 @@ Before you order:
 3. **Print the board at 1:1 scale** and compare it with your module and your Pro Micro.
 4. **Try the USB connector on a sample**: its drawing recommends a 0.8 mm board and this one is 1.6 mm. The low-cost boards do not need this: they use another connector.
 
-For rev F, read the [warning about the radio](rev-F/F/README.en.md) first. For EasyEDA Pro, open the native project, `easyeda/PM-nRF54-….epro2`, included with every board. [What to keep in mind](rev-D/D/README.en.md#easyeda).
+For rev F, read the [warning about the radio](rev-F/F/README.en.md) first. For EasyEDA Pro, open the native project, `easyeda/PM-nRF54-….epro2`. The `-LM` boards only include the zip to import. [What to keep in mind](rev-D/D/README.en.md#easyeda).
 
 ## 💾 Flash it
 

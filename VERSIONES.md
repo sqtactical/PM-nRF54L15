@@ -28,6 +28,7 @@ En la rev G v1.0 vale lo mismo: el pad `RAW` no es para la batería.
 | `-5V` | El pin RAW saca 5 V. Sin esto, RAW es la batería |
 | `-2L` | Placa de 2 capas en vez de 4 |
 | `-ECO` | Pensada para el montaje económico de JLCPCB. La [D-ECO](rev-D/D-ECO/) es de 4 capas, con versión `-2L`, y la [C.2-ECO](rev-C.2/C.2-ECO/), de 2 |
+| `-LM` | Usa un LM66200 en vez de dos diodos para elegir entre USB y batería |
 | `v2.0` | La versión |
 
 En la versión, el **primer número** sube cuando cambia lo que hace algún pin: no des por hecho que puedes sustituir una por otra. El **segundo** sube con arreglos que no cambian los pines.
@@ -54,7 +55,7 @@ Mismas piezas, pines y firmware que la versión normal, en una placa de 2 capas,
 | Placa | Ten en cuenta |
 |---|---|
 | [**D-NC-2L**](rev-D/D-NC-2L/) | USB a 12 Mbit/s: poco sensible al trazado |
-| [**D-ECO-2L**](rev-D/D-ECO-2L/) | USB a 12 Mbit/s: poco sensible al trazado |
+| [**D-ECO-2L**](rev-D/D-ECO-2L/) y [**D-ECO-LM-2L**](rev-D/D-ECO-LM-2L/) | USB a 12 Mbit/s: poco sensible al trazado |
 | [**C.2-2L**](rev-C.2/C.2-2L/) | USB a 12 Mbit/s: poco sensible al trazado |
 | [**C.2-NC-2L**](rev-C.2/C.2-NC-2L/) | USB a 12 Mbit/s: poco sensible al trazado |
 | [**E-2L**](rev-E/E-2L/) | USB a 480 Mbit/s: **puede fallar** |
@@ -65,6 +66,14 @@ Al perder las dos capas interiores, la masa queda cortada por las pistas. Puede 
 La D normal y la G no caben en 2 capas con las piezas donde están. En la F y las MaxMicro no se ha intentado: necesitan las capas interiores para la antena o para la corriente de carga.
 
 ## Cambios
+
+### D-ECO-LM y C.2-ECO-LM v1.0 (sin fabricar ni probar)
+
+Placas nuevas: las económicas con un LM66200 en lugar de los dos diodos. La D-ECO-LM también tiene versión de 2 capas.
+
+### Resistencia del LED blanco, 26/12/2026
+
+En la D-ECO, la D-ECO-2L y la C.2-ECO, R6 pasa de 330 Ω a **10 kΩ**: con 330 Ω el LED brillaría demasiado y gastaría de más. Solo cambia la BOM; los gerbers son los mismos. Si ya las has pedido, funcionan igual.
 
 ### D-ECO v1.0 (sin fabricar ni probar)
 

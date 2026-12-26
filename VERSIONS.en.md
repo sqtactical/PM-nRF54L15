@@ -28,6 +28,7 @@ The same goes for rev G v1.0: its `RAW` pad is not for the battery.
 | `-5V` | The RAW pin outputs 5 V. Without this, RAW is the battery |
 | `-2L` | 2-layer board instead of 4 |
 | `-ECO` | Made for JLCPCB's economic assembly. The [D-ECO](rev-D/D-ECO/README.en.md) has 4 layers, with a `-2L` version, and the [C.2-ECO](rev-C.2/C.2-ECO/README.en.md) has 2 |
+| `-LM` | Uses an LM66200 instead of two diodes to choose between USB and battery |
 | `v2.0` | The version |
 
 In the version, the **first number** goes up when the job of any pin changes: do not assume you can swap one for the other. The **second** goes up with fixes that leave the pins alone.
@@ -54,7 +55,7 @@ Same parts, pins and firmware as the normal version, on a 2-layer board, which i
 | Board | Keep in mind |
 |---|---|
 | [**D-NC-2L**](rev-D/D-NC-2L/README.en.md) | 12 Mbit/s USB: not very sensitive to routing |
-| [**D-ECO-2L**](rev-D/D-ECO-2L/README.en.md) | 12 Mbit/s USB: not very sensitive to routing |
+| [**D-ECO-2L**](rev-D/D-ECO-2L/README.en.md) and [**D-ECO-LM-2L**](rev-D/D-ECO-LM-2L/README.en.md) | 12 Mbit/s USB: not very sensitive to routing |
 | [**C.2-2L**](rev-C.2/C.2-2L/README.en.md) | 12 Mbit/s USB: not very sensitive to routing |
 | [**C.2-NC-2L**](rev-C.2/C.2-NC-2L/README.en.md) | 12 Mbit/s USB: not very sensitive to routing |
 | [**E-2L**](rev-E/E-2L/README.en.md) | 480 Mbit/s USB: **may fail** |
@@ -65,6 +66,14 @@ Without the two inner layers, the tracks cut the ground plane into pieces. There
 The normal D and G do not fit on 2 layers with their parts where they are. F and the MaxMicro boards were not attempted: they need the inner layers for the antenna or for the charging current.
 
 ## Changes
+
+### D-ECO-LM and C.2-ECO-LM v1.0 (not built or tested)
+
+New boards: the low-cost ones with an LM66200 instead of the two diodes. The D-ECO-LM also has a 2-layer version.
+
+### White LED resistor, 26/12/2026
+
+On the D-ECO, D-ECO-2L and C.2-ECO, R6 goes from 330 Ω to **10 kΩ**: with 330 Ω the LED would be too bright and use more current than needed. Only the BOM changes; the gerbers are the same. If you have already ordered them, they work just the same.
 
 ### D-ECO v1.0 (not built or tested)
 
