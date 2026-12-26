@@ -26,7 +26,7 @@ La [rev D](../ch32v203/README.md) adaptada al **montaje económico de JLCPCB**: 
 
 ## Pedirla
 
-1. Sube `fabricacion/gerbers.zip`: 4 capas, 1,6 mm.
+1. Sube `fabricacion/gerbers.zip`: 4 capas, 1,6 mm. Hay una [versión experimental de 2 capas](2capas/), la D-ECO-2L: usa los tres archivos de su carpeta, sin mezclarlos. [Qué se pierde](../VERSIONES.md#versiones-de-2-capas).
 2. Elige montaje **Economic**, cara superior, y sube `BOM.csv` y `CPL.csv`. El módulo U1 no está en la lista, a propósito.
 3. **Revisa en la previsualización el giro de U2 a U7, Q1, D1, D2, J1, LED1 y LED2.** No hemos podido comprobarlo con las huellas de JLCPCB.
 4. Compra aparte el módulo E73-2G4M54LP(15) o E73-2G4M08S1FX.

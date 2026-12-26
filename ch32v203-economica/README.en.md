@@ -26,7 +26,7 @@
 
 ## Ordering it
 
-1. Upload `fabricacion/gerbers.zip`: 4 layers, 1.6 mm.
+1. Upload `fabricacion/gerbers.zip`: 4 layers, 1.6 mm. There is an [experimental 2-layer version](2capas/), the D-ECO-2L: use the three files in its folder, without mixing them. [What you lose](../VERSIONS.en.md#2-layer-versions).
 2. Choose **Economic** assembly, top side, and upload `BOM.csv` and `CPL.csv`. Module U1 is left out of the list on purpose.
 3. **Check the rotation of U2 to U7, Q1, D1, D2, J1, LED1 and LED2 in the preview.** We could not check it against JLCPCB's footprints.
 4. Buy the E73-2G4M54LP(15) or E73-2G4M08S1FX module separately.

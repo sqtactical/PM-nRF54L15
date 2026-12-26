@@ -27,7 +27,7 @@ The same goes for rev G v1.0: its `RAW` pad is not for the battery.
 | `-NC` | No battery charger |
 | `-5V` | The RAW pin outputs 5 V. Without this, RAW is the battery |
 | `-2L` | 2-layer board instead of 4 |
-| `-ECO` | Made for JLCPCB's economic assembly. The [D-ECO](ch32v203-economica/README.en.md) has 4 layers and the [C.2-ECO](stm32c071-economica/README.en.md) has 2 |
+| `-ECO` | Made for JLCPCB's economic assembly. The [D-ECO](ch32v203-economica/README.en.md) has 4 layers, with a `-2L` version, and the [C.2-ECO](stm32c071-economica/README.en.md) has 2 |
 | `v2.0` | The version |
 
 In the version, the **first number** goes up when the job of any pin changes: do not assume you can swap one for the other. The **second** goes up with fixes that leave the pins alone.
@@ -54,6 +54,7 @@ Same parts, pins and firmware as the normal version, on a 2-layer board, which i
 | Board | Files | Keep in mind |
 |---|---|---|
 | **D-NC-2L** | [ch32v203-sin-cargador/2capas](ch32v203-sin-cargador/2capas/) | 12 Mbit/s USB: not very sensitive to routing |
+| **D-ECO-2L** | [ch32v203-economica/2capas](ch32v203-economica/2capas/) | 12 Mbit/s USB: not very sensitive to routing |
 | **C.2-2L** | [stm32c071/2capas](stm32c071/2capas/) | 12 Mbit/s USB: not very sensitive to routing |
 | **C.2-NC-2L** | [stm32c071-sin-cargador/2capas](stm32c071-sin-cargador/2capas/) | 12 Mbit/s USB: not very sensitive to routing |
 | **E-2L** | [nrf54lm20a/2capas](nrf54lm20a/2capas/) | 480 Mbit/s USB: **may fail** |
@@ -61,13 +62,13 @@ Same parts, pins and firmware as the normal version, on a 2-layer board, which i
 
 Without the two inner layers, the tracks cut the ground plane into pieces. There may be more noise and slightly less radio range than with 4 layers. On rev E, the USB lines are also about 30 mm long and only half of that runs over ground. **If in doubt, build the 4-layer one.**
 
-D and G do not fit on 2 layers with their parts where they are. F and the MaxMicro boards were not attempted: they need the inner layers for the antenna or for the charging current.
+The normal D and G do not fit on 2 layers with their parts where they are. F and the MaxMicro boards were not attempted: they need the inner layers for the antenna or for the charging current.
 
 ## Changes
 
 ### D-ECO v1.0 (not built or tested)
 
-New board: D on 4 layers, with basic parts and a USB connector that sits on top. Its RAW is the battery. Its v1.0 does **not** have the fault of the other v1.0 boards.
+New board: D on 4 layers, with basic parts and a USB connector that sits on top. Its RAW is the battery. Its v1.0 does **not** have the fault of the other v1.0 boards. There is also a 2-layer version, the D-ECO-2L.
 
 ### C.2-ECO v1.0 (not built or tested)
 

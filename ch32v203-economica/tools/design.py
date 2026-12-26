@@ -3,8 +3,8 @@ import os
 NAME = "promicro_nrf54"
 VER = "1.0"   # ver VERSIONES.md: el primer numero cambia si cambia lo que hace algun pin
 V5 = False
-L2 = False   # solo existe en 4 capas
-REV = "D-ECO"   # piezas basicas y montaje economico de JLC; el modulo se suelda aparte
+L2 = __import__("os").environ.get("PM_2L") == "1"   # version de 2 capas
+REV = "D-ECO" + ("-2L" if L2 else "")   # piezas basicas y montaje economico de JLC; el modulo se suelda aparte
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "hardware"))
 KSYM = r"C:\Program Files\KiCad\10.0\share\kicad\symbols"
 KFP = r"C:\Program Files\KiCad\10.0\share\kicad\footprints"

@@ -62,7 +62,7 @@ Comparten pines y firmware con la normal. El nombre completo va en la cara infer
 | *(nada)* | RAW es la batería, como en el Pro Micro nRF52840. **Si dudas, esta** | La carpeta de la placa |
 | **`-5V`** | RAW saca unos 4,7 V con el USB conectado. No reemplaza a un Pro Micro | `5v/`, en todas menos la G y las económicas |
 | **`-NC`** | Sin cargador: el USB no carga la batería | [D](ch32v203-sin-cargador/), [C.2](stm32c071-sin-cargador/), [E](nrf54lm20a-sin-cargador/) y [F](nrf54lm20a-chip-sin-cargador/) |
-| **`-2L`** | 2 capas en vez de 4: más barata y experimental | `2capas/`, en la C.2, C.2-NC, D-NC, E y E-NC. [Léelo antes](VERSIONES.md#versiones-de-2-capas) |
+| **`-2L`** | 2 capas en vez de 4: más barata y experimental | `2capas/`, en la C.2, C.2-NC, D-NC, D-ECO, E y E-NC. [Léelo antes](VERSIONES.md#versiones-de-2-capas) |
 
 ### 💶 Económicas: D-ECO y C.2-ECO
 
@@ -76,7 +76,7 @@ La D y la C.2 adaptadas al montaje económico de JLCPCB. Mismos pines y mismo fi
 
 | | [**D-ECO**](ch32v203-economica/) | [**C.2-ECO**](stm32c071-economica/) |
 |---|---|---|
-| Capas | 4 | 2 |
+| Capas | 4, o [2 en la `-2L`](ch32v203-economica/2capas/) | 2 |
 | Piezas con suplemento en JLCPCB | 5 | 4 |
 | Firmware del chip USB | DAPLink, ya existente | Propio, probado solo en simulador |
 

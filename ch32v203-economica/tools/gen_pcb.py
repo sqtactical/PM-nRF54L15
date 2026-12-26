@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 W, H = 18.0, 33.0
 OX, OY = 100.0, 60.0   # esquina de la placa en la hoja
 PCB = os.path.join(ROOT, NAME + ".kicad_pcb")
-JS = os.path.join(HERE, "route_in.json"); JO = os.path.join(HERE, "route_out.json")
+JS = os.path.join(HERE, "route_in.json"); JO = os.path.join(HERE, "route_2l.json" if L2 else "route_out.json")
 def P(x, y): return VECTOR2I(FromMM(OX + x), FromMM(OY + y))
 
 def text(b, s, x, y, layer, size=0.8, rot=0, th=0.13):

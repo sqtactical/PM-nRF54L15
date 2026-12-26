@@ -62,7 +62,7 @@ They share pins and firmware with the normal one. The full name is on the bottom
 | *(nothing)* | RAW is the battery, as on the Pro Micro nRF52840. **If in doubt, this one** | The board's own folder |
 | **`-5V`** | RAW outputs about 4.7 V when USB is connected. Does not replace a Pro Micro | `5v/`, on all except G and the low-cost ones |
 | **`-NC`** | No charger: USB does not charge the battery | [D](ch32v203-sin-cargador/README.en.md), [C.2](stm32c071-sin-cargador/README.en.md), [E](nrf54lm20a-sin-cargador/README.en.md) and [F](nrf54lm20a-chip-sin-cargador/README.en.md) |
-| **`-2L`** | 2 layers instead of 4: cheaper, and experimental | `2capas/`, on C.2, C.2-NC, D-NC, E and E-NC. [Read this first](VERSIONS.en.md#2-layer-versions) |
+| **`-2L`** | 2 layers instead of 4: cheaper, and experimental | `2capas/`, on C.2, C.2-NC, D-NC, D-ECO, E and E-NC. [Read this first](VERSIONS.en.md#2-layer-versions) |
 
 ### 💶 Low cost: D-ECO and C.2-ECO
 
@@ -76,7 +76,7 @@ D and C.2 adapted to JLCPCB's economic assembly. Same pins and same firmware.
 
 | | [**D-ECO**](ch32v203-economica/README.en.md) | [**C.2-ECO**](stm32c071-economica/README.en.md) |
 |---|---|---|
-| Layers | 4 | 2 |
+| Layers | 4, or [2 on the `-2L`](ch32v203-economica/2capas/) | 2 |
 | Parts with a surcharge at JLCPCB | 5 | 4 |
 | USB chip firmware | DAPLink, already exists | Our own, tested only in a simulator |
 

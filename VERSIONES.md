@@ -27,7 +27,7 @@ En la rev G v1.0 vale lo mismo: el pad `RAW` no es para la batería.
 | `-NC` | Sin cargador de batería |
 | `-5V` | El pin RAW saca 5 V. Sin esto, RAW es la batería |
 | `-2L` | Placa de 2 capas en vez de 4 |
-| `-ECO` | Pensada para el montaje económico de JLCPCB. La [D-ECO](ch32v203-economica/) es de 4 capas y la [C.2-ECO](stm32c071-economica/), de 2 |
+| `-ECO` | Pensada para el montaje económico de JLCPCB. La [D-ECO](ch32v203-economica/) es de 4 capas, con versión `-2L`, y la [C.2-ECO](stm32c071-economica/), de 2 |
 | `v2.0` | La versión |
 
 En la versión, el **primer número** sube cuando cambia lo que hace algún pin: no des por hecho que puedes sustituir una por otra. El **segundo** sube con arreglos que no cambian los pines.
@@ -54,6 +54,7 @@ Mismas piezas, pines y firmware que la versión normal, en una placa de 2 capas,
 | Placa | Archivos | Ten en cuenta |
 |---|---|---|
 | **D-NC-2L** | [ch32v203-sin-cargador/2capas](ch32v203-sin-cargador/2capas/) | USB a 12 Mbit/s: poco sensible al trazado |
+| **D-ECO-2L** | [ch32v203-economica/2capas](ch32v203-economica/2capas/) | USB a 12 Mbit/s: poco sensible al trazado |
 | **C.2-2L** | [stm32c071/2capas](stm32c071/2capas/) | USB a 12 Mbit/s: poco sensible al trazado |
 | **C.2-NC-2L** | [stm32c071-sin-cargador/2capas](stm32c071-sin-cargador/2capas/) | USB a 12 Mbit/s: poco sensible al trazado |
 | **E-2L** | [nrf54lm20a/2capas](nrf54lm20a/2capas/) | USB a 480 Mbit/s: **puede fallar** |
@@ -61,13 +62,13 @@ Mismas piezas, pines y firmware que la versión normal, en una placa de 2 capas,
 
 Al perder las dos capas interiores, la masa queda cortada por las pistas. Puede haber más ruido y algo menos de alcance de radio que con 4 capas. En la E, además, las líneas USB miden unos 30 mm y solo la mitad va sobre masa. **Si dudas, fabrica la de 4 capas.**
 
-La D y la G no caben en 2 capas con las piezas donde están. En la F y las MaxMicro no se ha intentado: necesitan las capas interiores para la antena o para la corriente de carga.
+La D normal y la G no caben en 2 capas con las piezas donde están. En la F y las MaxMicro no se ha intentado: necesitan las capas interiores para la antena o para la corriente de carga.
 
 ## Cambios
 
 ### D-ECO v1.0 (sin fabricar ni probar)
 
-Placa nueva: la D en 4 capas, con piezas básicas y USB apoyado encima. Su RAW es la batería. Su v1.0 **no tiene** el fallo de las demás v1.0.
+Placa nueva: la D en 4 capas, con piezas básicas y USB apoyado encima. Su RAW es la batería. Su v1.0 **no tiene** el fallo de las demás v1.0. También hay una versión de 2 capas, la D-ECO-2L.
 
 ### C.2-ECO v1.0 (sin fabricar ni probar)
 
