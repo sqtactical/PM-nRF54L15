@@ -18,6 +18,6 @@ También hay una [versión de 2 capas](../D-ECO-LM-2L/README.md), experimental.
 
 - `fabricacion/`: gerbers, BOM, CPL y esquema en PDF. No los mezcles con los de otras placas.
 - `hardware/`: proyecto de KiCad 10.
-- `easyeda/`: zip para importar el proyecto en EasyEDA Pro.
+- `easyeda/`: proyecto nativo de EasyEDA Pro, [PM-nRF54-D-ECO-LM.epro2](easyeda/PM-nRF54-D-ECO-LM.epro2), y un zip para importar el de KiCad.
 
 Al pedirla, revisa en la previsualización el giro de U2 a U8, Q1, J1, LED1 y LED2. Para lo demás, incluido soldar el módulo, mira la [página de la D-ECO](../D-ECO/README.md#pedirla).

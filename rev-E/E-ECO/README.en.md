@@ -57,4 +57,4 @@ Same as the others, from this folder: `tools\build_sch.ps1`, `tools\build_pcb.ps
 
 ## EasyEDA
 
-In EasyEDA Pro, import `easyeda/importar-en-easyeda.zip` ([what to keep in mind](../../rev-D/D/README.en.md#easyeda)).
+In EasyEDA Pro, open [`easyeda/PM-nRF54-E-ECO.epro2`](easyeda/PM-nRF54-E-ECO.epro2), the native project ([what to keep in mind](../../rev-D/D/README.en.md#easyeda)).

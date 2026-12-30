@@ -57,4 +57,4 @@ Igual que las demás, desde esta carpeta: `tools\build_sch.ps1`, `tools\build_pc
 
 ## EasyEDA
 
-En EasyEDA Pro, importa `easyeda/importar-en-easyeda.zip` ([qué tener en cuenta](../../rev-D/D/README.md#easyeda)).
+En EasyEDA Pro, abre [`easyeda/PM-nRF54-E-ECO.epro2`](easyeda/PM-nRF54-E-ECO.epro2), el proyecto nativo ([qué tener en cuenta](../../rev-D/D/README.md#easyeda)).

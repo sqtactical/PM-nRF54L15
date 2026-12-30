@@ -187,7 +187,7 @@ Antes de pedir:
 3. **Imprime la placa a escala 1:1** y compárala con tu módulo y tu Pro Micro.
 4. **Prueba el conector USB con una muestra**: su plano recomienda placa de 0,8 mm y aquí se usa 1,6 mm. En las económicas no hace falta: llevan otro conector.
 
-En la rev F, lee antes el [aviso sobre la radio](rev-F/F/README.md). Para EasyEDA Pro, abre el proyecto nativo, `easyeda/PM-nRF54-….epro2`. Las `-LM` y la E-ECO solo llevan el zip para importar. [Qué tener en cuenta](rev-D/D/README.md#easyeda).
+En la rev F, lee antes el [aviso sobre la radio](rev-F/F/README.md). Para EasyEDA Pro, abre el proyecto nativo, `easyeda/PM-nRF54-….epro2`, que llevan todas. [Qué tener en cuenta](rev-D/D/README.md#easyeda).
 
 ## 💾 Grabarla
 

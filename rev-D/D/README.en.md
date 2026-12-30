@@ -98,7 +98,7 @@ powershell -ExecutionPolicy Bypass -File tools\export.ps1
 
 ## EasyEDA
 
-**The easiest way:** open [`easyeda/PM-nRF54-D.epro2`](easyeda/PM-nRF54-D.epro2), the native project, in EasyEDA Pro. It already has the LCSC part numbers and full-size silkscreen text. Every board except the `-LM` ones and the E-ECO has its own in its `easyeda/` folder.
+**The easiest way:** open [`easyeda/PM-nRF54-D.epro2`](easyeda/PM-nRF54-D.epro2), the native project, in EasyEDA Pro. It already has the LCSC part numbers and full-size silkscreen text. Every board has its own in its `easyeda/` folder.
 
 EasyEDA's DRC reports the following:
 

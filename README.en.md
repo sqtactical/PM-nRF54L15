@@ -187,7 +187,7 @@ Before you order:
 3. **Print the board at 1:1 scale** and compare it with your module and your Pro Micro.
 4. **Try the USB connector on a sample**: its drawing recommends a 0.8 mm board and this one is 1.6 mm. The low-cost boards do not need this: they use another connector.
 
-For rev F, read the [warning about the radio](rev-F/F/README.en.md) first. For EasyEDA Pro, open the native project, `easyeda/PM-nRF54-….epro2`. The `-LM` boards and the E-ECO only include the zip to import. [What to keep in mind](rev-D/D/README.en.md#easyeda).
+For rev F, read the [warning about the radio](rev-F/F/README.en.md) first. For EasyEDA Pro, open the native project, `easyeda/PM-nRF54-….epro2`, included with every board. [What to keep in mind](rev-D/D/README.en.md#easyeda).
 
 ## 💾 Flash it
 
