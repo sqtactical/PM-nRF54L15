@@ -12,6 +12,7 @@ Cada carpeta lleva el nombre de su placa, el mismo que está escrito en la cara 
 |---|---|---|---|---|
 | ⭐ [**E**](E/) | La normal | 100 o 470 mA | 4 | 27 |
 | [**E-2L**](E-2L/) | 2 capas, experimental | 100 o 470 mA | 2 | 27 |
+| [**E-ECO**](E-ECO/) | Montaje económico de JLCPCB; el módulo lo sueldas tú. 2 capas, experimental | 100 o 400 mA | 2 | 27 |
 | [**E-5V**](E-5V/) | El pin RAW saca 5 V | 100 o 470 mA | 4 | 27 |
 | [**E-NC**](E-NC/) | Sin cargador de batería | No | 4 | 21 |
 | [**E-NC-2L**](E-NC-2L/) | Sin cargador de batería. 2 capas, experimental | No | 2 | 21 |

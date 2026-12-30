@@ -27,7 +27,7 @@ En la rev G v1.0 vale lo mismo: el pad `RAW` no es para la batería.
 | `-NC` | Sin cargador de batería |
 | `-5V` | El pin RAW saca 5 V. Sin esto, RAW es la batería |
 | `-2L` | Placa de 2 capas en vez de 4 |
-| `-ECO` | Pensada para el montaje económico de JLCPCB. La [D-ECO](rev-D/D-ECO/) es de 4 capas, con versión `-2L`, y la [C.2-ECO](rev-C.2/C.2-ECO/), de 2 |
+| `-ECO` | Pensada para el montaje económico de JLCPCB. La [D-ECO](rev-D/D-ECO/) es de 4 capas, con versión `-2L`, y la [C.2-ECO](rev-C.2/C.2-ECO/) y la [E-ECO](rev-E/E-ECO/), de 2 |
 | `-LM` | Usa un LM66200 en vez de dos diodos para elegir entre USB y batería |
 | `v2.0` | La versión |
 
@@ -60,12 +60,17 @@ Mismas piezas, pines y firmware que la versión normal, en una placa de 2 capas,
 | [**C.2-NC-2L**](rev-C.2/C.2-NC-2L/) | USB a 12 Mbit/s: poco sensible al trazado |
 | [**E-2L**](rev-E/E-2L/) | USB a 480 Mbit/s: **puede fallar** |
 | [**E-NC-2L**](rev-E/E-NC-2L/) | USB a 480 Mbit/s: **puede fallar** |
+| [**E-ECO**](rev-E/E-ECO/) | USB a 480 Mbit/s: **puede fallar**, aunque tiene más masa debajo que la E-2L. Lleva otras piezas |
 
 Al perder las dos capas interiores, la masa queda cortada por las pistas. Puede haber más ruido y algo menos de alcance de radio que con 4 capas. En la E, además, las líneas USB miden unos 30 mm y solo la mitad va sobre masa. **Si dudas, fabrica la de 4 capas.**
 
 La D normal y la G no caben en 2 capas con las piezas donde están. En la F y las MaxMicro no se ha intentado: necesitan las capas interiores para la antena o para la corriente de carga.
 
 ## Cambios
+
+### E-ECO v1.0 (sin fabricar ni probar)
+
+Placa nueva: la E en 2 capas, para el montaje económico, con USB apoyado encima. Su RAW es la batería. Su v1.0 **no tiene** el fallo de las demás v1.0.
 
 ### D-ECO-LM y C.2-ECO-LM v1.0 (sin fabricar ni probar)
 
@@ -107,7 +112,7 @@ Los pines no cambian respecto a la v2.0.
 | Fallo | Placas |
 |---|---|
 | El CH32V203 no lleva cristal, y su reloj interno no cumple la precisión que pide el USB | D, D-NC, D-ECO y G. La MaxMicro D v2.1 ya lleva un oscilador |
-| El módulo ME54BS13 no tiene un condensador junto a su alimentación | E y E-NC. Corregido en la MaxMicro E v2.1 |
+| El módulo ME54BS13 no tiene un condensador junto a su alimentación | E, E-NC y E-ECO. Corregido en la MaxMicro E v2.1 |
 | Los 5 V del USB pueden dar un pico de más de 6 V al enchufar un cable USB-A ya encendido. Con un cargador USB-C a C no ocurre | Todas. Reducido en las MaxMicro v2.1, aunque con un cable corto y bueno aún rondaría los 6 V |
 | La selección de 0,5 A podría no leerse bien y cargar a 2 A sin unir ningún puente. Mide la corriente antes de usar una batería pequeña | Las MaxMicro v2.0. Corregido en la v2.1 |
 | La zona libre de la antena cerámica es menor que la recomendada | F, F-NC y MaxMicro F |

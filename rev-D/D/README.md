@@ -97,7 +97,7 @@ powershell -ExecutionPolicy Bypass -File tools\export.ps1
 `build_pcb.ps1` borra y rehace el `.kicad_pcb`: no lo ejecutes si has editado la placa a mano. Para rehacer la placa con las pistas ya guardadas en `tools/route_out.json`, usa `tools\build_sch.ps1` y después `tools\check.ps1`.
 ## EasyEDA
 
-**Lo más fácil:** abre en EasyEDA Pro [`easyeda/PM-nRF54-D.epro2`](easyeda/PM-nRF54-D.epro2), el proyecto nativo. Ya lleva las referencias LCSC y la serigrafía a su tamaño. Todas las placas menos las `-LM` llevan el suyo en su carpeta `easyeda/`.
+**Lo más fácil:** abre en EasyEDA Pro [`easyeda/PM-nRF54-D.epro2`](easyeda/PM-nRF54-D.epro2), el proyecto nativo. Ya lleva las referencias LCSC y la serigrafía a su tamaño. Todas las placas menos las `-LM` y la E-ECO llevan el suyo en su carpeta `easyeda/`.
 
 El DRC de EasyEDA da estos avisos:
 

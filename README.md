@@ -31,7 +31,7 @@ Se pinchan donde iba tu Pro Micro nRF52840.
 |---|---|
 | Sustituir un Pro Micro nRF52840 sin complicarme | ⭐ [**Rev D**](rev-D/D/) |
 | Cargar una batería grande más rápido, hasta 2 A | [**MaxMicro D**](maxmicro/MaxMicro-D/) |
-| Que el montaje en JLCPCB salga barato y soldar yo el módulo | [**Rev D-ECO**](rev-D/D-ECO/) o [**C.2-ECO**](rev-C.2/C.2-ECO/) |
+| Que el montaje en JLCPCB salga barato y soldar yo el módulo | [**Rev D-ECO**](rev-D/D-ECO/), [**C.2-ECO**](rev-C.2/C.2-ECO/) o [**E-ECO**](rev-E/E-ECO/) |
 | Un nodo completo, con la radio LoRa incluida | [**Rev G**](rev-G/G/). No se pincha en un zócalo de Pro Micro |
 | USB nativo, sin un segundo chip | [**Rev E**](rev-E/E/), en módulo, o [**rev F**](rev-F/F/), con el chip desnudo |
 
@@ -41,7 +41,7 @@ Se pinchan donde iba tu Pro Micro nRF52840.
 |---|---|---|---|
 | ⭐ [**Rev D**](rev-D/) | nRF54L15, módulo Ebyte E73 | CH32V203 | [D](rev-D/D/) · [D-5V](rev-D/D-5V/) · [D-NC](rev-D/D-NC/) · [D-NC-2L](rev-D/D-NC-2L/) · [D-NC-5V](rev-D/D-NC-5V/) · [D-ECO](rev-D/D-ECO/) · [D-ECO-2L](rev-D/D-ECO-2L/) · [D-ECO-LM](rev-D/D-ECO-LM/) · [D-ECO-LM-2L](rev-D/D-ECO-LM-2L/) |
 | [**Rev C.2**](rev-C.2/) | nRF54L15, módulo Ebyte E73 | STM32C071 | [C.2](rev-C.2/C.2/) · [C.2-2L](rev-C.2/C.2-2L/) · [C.2-5V](rev-C.2/C.2-5V/) · [C.2-NC](rev-C.2/C.2-NC/) · [C.2-NC-2L](rev-C.2/C.2-NC-2L/) · [C.2-NC-5V](rev-C.2/C.2-NC-5V/) · [C.2-ECO](rev-C.2/C.2-ECO/) · [C.2-ECO-LM](rev-C.2/C.2-ECO-LM/) |
-| [**Rev E**](rev-E/) | nRF54LM20A, módulo Minew | Nativo | [E](rev-E/E/) · [E-2L](rev-E/E-2L/) · [E-5V](rev-E/E-5V/) · [E-NC](rev-E/E-NC/) · [E-NC-2L](rev-E/E-NC-2L/) · [E-NC-5V](rev-E/E-NC-5V/) |
+| [**Rev E**](rev-E/) | nRF54LM20A, módulo Minew | Nativo | [E](rev-E/E/) · [E-2L](rev-E/E-2L/) · [E-5V](rev-E/E-5V/) · [E-NC](rev-E/E-NC/) · [E-NC-2L](rev-E/E-NC-2L/) · [E-NC-5V](rev-E/E-NC-5V/) · [E-ECO](rev-E/E-ECO/) |
 | [**Rev F**](rev-F/) | nRF54LM20A, chip desnudo | Nativo | [F](rev-F/F/) · [F-5V](rev-F/F-5V/) · [F-NC](rev-F/F-NC/) · [F-NC-5V](rev-F/F-NC-5V/) |
 | [**Rev G**](rev-G/) | nRF54L15, módulo Ebyte E73, y radio LR2021 | CH32V203 | [G](rev-G/G/) |
 | ⚡ [**MaxMicro**](maxmicro/), con carga de hasta 2 A | El de su letra | El de su letra | [MaxMicro-D](maxmicro/MaxMicro-D/) · [MaxMicro-D-5V](maxmicro/MaxMicro-D-5V/) · [MaxMicro-C.2](maxmicro/MaxMicro-C.2/) · [MaxMicro-C.2-5V](maxmicro/MaxMicro-C.2-5V/) · [MaxMicro-E](maxmicro/MaxMicro-E/) · [MaxMicro-E-5V](maxmicro/MaxMicro-E-5V/) · [MaxMicro-F](maxmicro/MaxMicro-F/) · [MaxMicro-F-5V](maxmicro/MaxMicro-F-5V/) |
@@ -59,26 +59,28 @@ La letra es la revisión: qué chips lleva. El resto dice qué cambia respecto a
 | *(nada)* | RAW es la batería, como en el Pro Micro nRF52840. **Si dudas, esta** | Todas. En la G, RAW saca 5 V |
 | **`-5V`** | RAW saca unos 4,7 V con el USB conectado. No reemplaza a un Pro Micro | C.2, D, E y F |
 | **`-NC`** | Sin cargador: el USB no carga la batería | C.2, D, E y F |
-| **`-ECO`** | Montaje barato en JLCPCB. El módulo lo sueldas tú | C.2 y D |
+| **`-ECO`** | Montaje barato en JLCPCB. El módulo lo sueldas tú | C.2, D y E |
 | **`-LM`** | Un LM66200 elige entre USB y batería, en vez de dos diodos: aprovecha más la batería | C.2-ECO y D-ECO |
 | **`-2L`** | 2 capas en vez de 4: más barata y experimental. [Léelo antes](VERSIONES.md#versiones-de-2-capas) | C.2, D y E |
 | **`MaxMicro`** | Cargador de hasta 2 A por debajo | C.2, D, E y F, en [su propia carpeta](maxmicro/) |
 
-### 💶 Económicas: D-ECO y C.2-ECO
+### 💶 Económicas: D-ECO, C.2-ECO y E-ECO
 
 <img src="rev-D/D-ECO/docs/caras.png" alt="Las dos caras de la D-ECO, con el USB apoyado encima" width="65%">
 
-La D y la C.2 adaptadas al montaje económico de JLCPCB. Mismos pines y mismo firmware.
+La D, la C.2 y la E adaptadas al montaje económico de JLCPCB. Mismos pines y mismo firmware.
 
 - **El módulo nRF lo sueldas tú**, con aire caliente o placa calefactora: los contactos quedan debajo.
-- El montaje tiene unos costes fijos de 22 a 25 $ por pedido, frente a unos 64 $ de las normales. No incluye piezas, placa ni envío.
+- El montaje tiene unos costes fijos de 19 a 25 $ por pedido, frente a unos 64 $ de las normales. No incluye piezas, placa ni envío.
 - El USB va apoyado encima, así que son más altas por ese lado.
 
-| | [**D-ECO**](rev-D/D-ECO/) | [**C.2-ECO**](rev-C.2/C.2-ECO/) |
-|---|---|---|
-| Capas | 4, o [2 en la `-2L`](rev-D/D-ECO-2L/) | 2 |
-| Piezas con suplemento en JLCPCB | 5 | 4 |
-| Firmware del chip USB | DAPLink, ya existente | Propio, probado solo en simulador |
+| | [**D-ECO**](rev-D/D-ECO/) | [**C.2-ECO**](rev-C.2/C.2-ECO/) | [**E-ECO**](rev-E/E-ECO/) |
+|---|---|---|---|
+| Módulo nRF | Ebyte E73 | Ebyte E73 | Minew ME54BS13 |
+| Capas | 4, o [2 en la `-2L`](rev-D/D-ECO-2L/) | 2 | 2 |
+| Piezas con suplemento en JLCPCB | 5 | 4 | 3 |
+| Firmware del chip USB | DAPLink, ya existente | Propio, probado solo en simulador | No lleva: USB nativo, a 480 Mbit/s. **En 2 capas puede fallar** |
+| Primera grabación | Por USB | Por USB | Con una sonda SWD externa |
 
 ### ⚡ [MaxMicro](maxmicro/)
 
@@ -170,7 +172,7 @@ Cada placa y cada versión tienen su carpeta `fabricacion/`:
 
 | Archivo | Para qué |
 |---|---|
-| `gerbers.zip` | La placa: 1,6 mm y 4 capas, o 2 en las `-2L`, la C.2-ECO y la C.2-ECO-LM |
+| `gerbers.zip` | La placa: 1,6 mm y 4 capas, o 2 en las `-2L`, la C.2-ECO, la C.2-ECO-LM y la E-ECO |
 | `BOM.csv` y `CPL.csv` | El montaje, con referencias LCSC |
 | `esquema.pdf` | Ver el esquema sin KiCad |
 
@@ -179,12 +181,13 @@ Antes de pedir:
 1. **Consigue el módulo o el chip principal.**
    - D, C.2 y G: reserva el E73 en JLCPCB con «Pre-order». El E80 de la G se compra aparte.
    - D-ECO y C.2-ECO: compra aparte el E73 y [suéldalo tú](rev-D/D-ECO/README.md#soldar-el-módulo). No está en la BOM.
+   - E-ECO: lo mismo, con el [módulo Minew](rev-E/E-ECO/README.md#soldar-el-módulo).
    - E y F: compra aparte el módulo Minew o el nRF54LM20A y envíalo al montador.
 2. **Revisa las existencias** del resto de la BOM y las rotaciones en la previsualización del montaje.
 3. **Imprime la placa a escala 1:1** y compárala con tu módulo y tu Pro Micro.
 4. **Prueba el conector USB con una muestra**: su plano recomienda placa de 0,8 mm y aquí se usa 1,6 mm. En las económicas no hace falta: llevan otro conector.
 
-En la rev F, lee antes el [aviso sobre la radio](rev-F/F/README.md). Para EasyEDA Pro, abre el proyecto nativo, `easyeda/PM-nRF54-….epro2`. Las `-LM` solo llevan el zip para importar. [Qué tener en cuenta](rev-D/D/README.md#easyeda).
+En la rev F, lee antes el [aviso sobre la radio](rev-F/F/README.md). Para EasyEDA Pro, abre el proyecto nativo, `easyeda/PM-nRF54-….epro2`. Las `-LM` y la E-ECO solo llevan el zip para importar. [Qué tener en cuenta](rev-D/D/README.md#easyeda).
 
 ## 💾 Grabarla
 
@@ -192,7 +195,7 @@ En la rev F, lee antes el [aviso sobre la radio](rev-F/F/README.md). Para EasyED
 |---|---|---|
 | D, D-ECO, G y MaxMicro D | Por USB: primero el chip CH32V203 y luego el nRF ([pasos](rev-D/D/README.md#programación)) | Puerto serie o Bluetooth |
 | C.2, C.2-ECO y MaxMicro C.2 | Por USB: primero [el STM32](rev-C.2/C.2/firmware/README.md#grabarlo) y luego el nRF | Puerto serie o Bluetooth |
-| E, F y sus MaxMicro | Con una sonda SWD externa ([pasos](firmware/README.md#nrf54lm20a-rev-e-y-f)) | USB |
+| E, E-ECO, F y sus MaxMicro | Con una sonda SWD externa ([pasos](firmware/README.md#nrf54lm20a-rev-e-y-f)) | USB |
 
 El firmware está en [`firmware/`](firmware/README.md): Meshtastic, Jentastic y el cargador de arranque. Los binarios de otras placas nRF54L15 no sirven.
 

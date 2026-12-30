@@ -12,6 +12,7 @@ Each folder has the name of its board, the same one written on the bottom side.
 |---|---|---|---|---|
 | ⭐ [**E**](E/README.en.md) | The normal one | 100 or 470 mA | 4 | 27 |
 | [**E-2L**](E-2L/README.en.md) | 2 layers, experimental | 100 or 470 mA | 2 | 27 |
+| [**E-ECO**](E-ECO/README.en.md) | JLCPCB economic assembly; you solder the module. 2 layers, experimental | 100 or 400 mA | 2 | 27 |
 | [**E-5V**](E-5V/README.en.md) | The RAW pin outputs 5 V | 100 or 470 mA | 4 | 27 |
 | [**E-NC**](E-NC/README.en.md) | No battery charger | No | 4 | 21 |
 | [**E-NC-2L**](E-NC-2L/README.en.md) | No battery charger. 2 layers, experimental | No | 2 | 21 |

@@ -27,7 +27,7 @@ The same goes for rev G v1.0: its `RAW` pad is not for the battery.
 | `-NC` | No battery charger |
 | `-5V` | The RAW pin outputs 5 V. Without this, RAW is the battery |
 | `-2L` | 2-layer board instead of 4 |
-| `-ECO` | Made for JLCPCB's economic assembly. The [D-ECO](rev-D/D-ECO/README.en.md) has 4 layers, with a `-2L` version, and the [C.2-ECO](rev-C.2/C.2-ECO/README.en.md) has 2 |
+| `-ECO` | Made for JLCPCB's economic assembly. The [D-ECO](rev-D/D-ECO/README.en.md) has 4 layers, with a `-2L` version, and the [C.2-ECO](rev-C.2/C.2-ECO/README.en.md) and [E-ECO](rev-E/E-ECO/README.en.md) have 2 |
 | `-LM` | Uses an LM66200 instead of two diodes to choose between USB and battery |
 | `v2.0` | The version |
 
@@ -60,12 +60,17 @@ Same parts, pins and firmware as the normal version, on a 2-layer board, which i
 | [**C.2-NC-2L**](rev-C.2/C.2-NC-2L/README.en.md) | 12 Mbit/s USB: not very sensitive to routing |
 | [**E-2L**](rev-E/E-2L/README.en.md) | 480 Mbit/s USB: **may fail** |
 | [**E-NC-2L**](rev-E/E-NC-2L/README.en.md) | 480 Mbit/s USB: **may fail** |
+| [**E-ECO**](rev-E/E-ECO/README.en.md) | 480 Mbit/s USB: **may fail**, although it has more ground underneath than the E-2L. Its parts are different |
 
 Without the two inner layers, the tracks cut the ground plane into pieces. There may be more noise and slightly less radio range than with 4 layers. On rev E, the USB lines are also about 30 mm long and only half of that runs over ground. **If in doubt, build the 4-layer one.**
 
 The normal D and G do not fit on 2 layers with their parts where they are. F and the MaxMicro boards were not attempted: they need the inner layers for the antenna or for the charging current.
 
 ## Changes
+
+### E-ECO v1.0 (not built or tested)
+
+New board: E on 2 layers, for economic assembly, with a USB connector that sits on top. Its RAW is the battery. Its v1.0 does **not** have the fault of the other v1.0 boards.
 
 ### D-ECO-LM and C.2-ECO-LM v1.0 (not built or tested)
 
@@ -107,7 +112,7 @@ The pins are the same as on v2.0.
 | Fault | Boards |
 |---|---|
 | The CH32V203 has no crystal, and its internal clock does not meet the accuracy USB requires | D, D-NC, D-ECO and G. The MaxMicro D v2.1 already has an oscillator |
-| The ME54BS13 module has no capacitor next to its supply pin | E and E-NC. Fixed on the MaxMicro E v2.1 |
+| The ME54BS13 module has no capacitor next to its supply pin | E, E-NC and E-ECO. Fixed on the MaxMicro E v2.1 |
 | The USB 5 V line can spike above 6 V when you plug in a USB-A cable that is already live. This does not happen with a USB-C to C charger | All. Reduced on the MaxMicro v2.1, although a short, good cable would still reach about 6 V |
 | The 0.5 A setting might be misread, charging at 2 A with no jumper closed. Measure the current before using a small battery | MaxMicro v2.0. Fixed in v2.1 |
 | The clear area around the ceramic antenna is smaller than recommended | F, F-NC and MaxMicro F |
